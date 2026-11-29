@@ -47,8 +47,10 @@
 있는지입니다. 정책 하나를 A등급으로 승격하려면:
 
 1. `data/policy-notes.json`에 서비스ID 키와 해설 문단(문자열 배열)을 추가한다.
-2. `node scripts/build-pages.js`를 실행한다.
-3. 끝. 해설 렌더링·`robots` 메타·애드센스/애드핏 광고·sitemap 등록을 모두
+2. `data/policies.json`에서 그 정책의 `detailUrl`을 `"pages/policy-<서비스ID>"`로 바꾼다
+   (C등급 정책은 `detailUrl: null` — 이걸 안 하면 카드·자가진단이 계속 공식 사이트로만 연결된다).
+3. `node scripts/build-pages.js`를 실행한다.
+4. 끝. 해설 렌더링·`robots` 메타·애드센스/애드핏 광고·sitemap 등록을 모두
    `build-pages.js`가 `pages/policy-*.html`에 이미 심어둔 `AUTOGEN:POLICY_NOTE` /
    `AUTOGEN:POLICY_AD` / `AUTOGEN:POLICY_ADSENSE_HEAD` 마커 사이에 채워 넣습니다.
 
@@ -59,13 +61,35 @@ gov24 원문(CSV·JSON)이 실제로 갱신됐을 때만 쓰는 것이고, 그 �
 164개 페이지 전체가 그 시점 내용으로 되감깁니다. 자세한 내용은 두 스크립트 상단 주석을
 참고하세요.
 
+## 정책 카드 링크 · 복사형(C등급) 페이지 링크 금지
+
+- **C등급(복사형) 정책 페이지로 링크하지 않는다.** 파일(`pages/policy-*.html`)은 보존하지만(noindex, sitemap 제외),
+  `pages/policy-*.html`을 뺀 모든 페이지와 `policies.json`의 `detailUrl`에 C등급 페이지 링크가 있으면 빌드가 실패한다.
+  정책을 가리킬 때는 그 정책의 `sourceUrl`(공식 사이트)로 걸고 `target="_blank" rel="noopener nofollow"`, 글자 끝에 " ↗".
+- 메뉴 페이지 정책 카드 링크(`build-pages.js`가 생성, 카드 전체를 링크로 만들지 않음):
+
+  | 정책 | 주 링크(`.pl-link`) | 보조 링크(`.pl-link-sub`) |
+  |---|---|---|
+  | A등급 상세(`detailUrl` = `pages/policy-<id>`) | "자세히 보기 →" | "공식 사이트 ↗" |
+  | 정리글(`detailUrl` = `pages/article-*`) | "정리글 보기 →" | "공식 사이트 ↗" |
+  | 그 밖(`detailUrl: null`) | "공식 사이트에서 확인 ↗" | 매핑에 정리글이 있으면 "정리글 보기 →" |
+
+- 정책 → 관련 정리글 매핑: `data/policy-article-links.json` (`{ "<정책 id>": "article-<이름>" }`, `detailUrl` 없는 정책만).
+  정리글이 **그 정책 자체를 주제로** 다룰 때만 넣는다(제목·소제목에 공식 명칭이 나오는 경우). 키가 없는 정책 id이거나
+  값이 없는 글이면 빌드 실패. 정리글 하단 "관련 지원 정책"(`AUTOGEN:RELATED_POLICIES`, 최대 3개)은
+  `detailUrl`이 그 글인 정책 + 이 매핑의 역방향으로 자동 생성된다(같은 메뉴 먼저, 그다음 배정표 순서).
+- 카드 링크 가드(숫자 고정이 아니라 규칙): 주 링크는 A등급 상세 / 실제로 있는 `article-*` /
+  `https://`로 시작하는 공식 도메인(`.go.kr`로 끝나거나 정부24 `www.gov.kr`) 중 하나여야 하고, C등급 링크·
+  `detailUrl` 유무와 링크 종류 불일치·보조 링크 규칙 위반이면 실패. 내부/외부 개수는 빌드 로그에만 출력한다.
+
 ## 정리글 추가 · 홈 자동 영역
 
 - 새 정리글 추가 = `pages/article-*.html` + `data/menu-assignment.json`의 `articles`에 1줄.
   메뉴 페이지 "[분야] 지원, 자세히 알아보기" 목록·정리글 모음(`pages/articles.html`)·홈 "최근 정리글"·sitemap 검사는
   `node scripts/build-pages.js`가 자동으로 한다. 글의 보이는 날짜("업데이트 <strong>YYYY.MM.DD</strong>")와
   JSON-LD `dateModified`가 다르면 빌드가 실패한다.
-- 홈 "최근 업데이트"(최신 3건)는 `data/updates.json`에서 자동 생성된다. (`home-cards.json`의 `seasonal`은 더 이상 쓰지 않는다.)
+- 홈 "최근 업데이트"는 `data/updates.json`에서 `scope: "content"` 항목만 최신 3건(적으면 있는 만큼) 자동 생성된다.
+  `scope: "site"` 항목은 업데이트 기록 페이지에만 "사이트 관리" 표시와 함께 나온다. (`home-cards.json`의 `seasonal`은 더 이상 쓰지 않는다.)
 - sitemap lastmod: `scripts/update-sitemap.js`는 전체에 돌리지 않는다. 정리글 lastmod는 빌드가 `dateModified`로 맞춘다.
   그 밖의 페이지는 내용을 실제로 바꾼 페이지만 배포일로 고친다(`?v=`·머리말·꼬리말만 바뀐 페이지는 제외).
 - 공통 머리말(상단 메뉴 9개·모바일 메뉴)·꼬리말(사이트 소개·문의하기·개인정보처리방침·업데이트 기록·정리글 모음)은
@@ -84,7 +108,9 @@ gov24 원문(CSV·JSON)이 실제로 갱신됐을 때만 쓰는 것이고, 그 �
   `invariants` 배열에도 `{ key, fromKey, multiplier }` 형태로 등록하세요.
 - `node scripts/build-pages.js`는 위 선언들을 검사합니다. 선언된 키가 본문에 없거나
   불변식이 어긋나면 빌드가 실패합니다(`exit 1`).
-- 사이트 내용·숫자를 바꾸는 작업은 `data/updates.json`에 한 줄을 추가한다 (날짜·유형·제목·요약·관련 페이지·공식 출처).
+- 사이트 내용·숫자를 바꾸는 작업은 `data/updates.json`에 한 줄을 추가한다 (날짜·유형·`scope`·제목·요약·관련 페이지·공식 출처).
+  `scope`는 필수: `"content"`(정책·정리글·계산기 숫자 등 이용자가 알아야 할 내용) 또는 `"site"`(사이트 구조·표시 방식 변경).
+  빠지거나 다른 값이면 빌드 실패.
 - 정책 값을 새로 넣거나 공식 원문과 대조했으면 `data/value-sources.json`의 해당 그룹 `sourceName`·`sourceUrl`·`verifiedAt`을 갱신한다.
 
 ---
