@@ -21,6 +21,13 @@
       "note": "8단계 초과누진세율표(누진공제 포함)"
     },
     {
+      "id": "law-wage-income-tax-credit",
+      "title": "국가법령정보센터 - 소득세법 제59조(근로소득세액공제)",
+      "url": "https://www.law.go.kr/법령/소득세법/제59조",
+      "checkedDate": null,
+      "note": "2026-11-29 조문 제목만 확인(이전에는 제55조로 잘못 연결). 공제율·한도 값은 아직 원문과 대조하지 않음"
+    },
+    {
       "id": "insurance-rates-2026",
       "title": "국민연금공단·국민건강보험공단 - 2026년 4대보험 요율 고시",
       "url": "https://www.nps.or.kr",
@@ -75,7 +82,7 @@
       { "max": 70000000, "cap": 660000 },
       { "max": null,     "cap": 500000 }
     ],
-    "sourceId": "law-income-tax-rate"
+    "sourceId": "law-wage-income-tax-credit"
   },
   "basicDeductionPerPerson": 1500000,
   "localIncomeTax": {

@@ -1227,7 +1227,7 @@ function renderCalcBasisInner(slug, vs) {
     const parts = [esc(g.label) + (g.sourceName ? ' — ' + esc(g.sourceName) : '')];
     if (g.baseYear != null) parts.push('기준 연도 ' + g.baseYear);
     if (g.verifiedAt) parts.push('확인일 ' + g.verifiedAt);
-    const link = g.sourceUrl ? ' · <a href="' + esc(g.sourceUrl) + '" target="_blank" rel="noopener"' + LINK_STYLE + '>공식 원문 ↗</a>' : '';
+    const link = g.sourceUrl ? ' · <a href="' + esc(g.sourceUrl) + '" target="_blank" rel="noopener"' + LINK_STYLE + '>출처 ↗</a>' : '';
     return '            <li>' + parts.join(' · ') + link + '</li>';
   });
   return (
