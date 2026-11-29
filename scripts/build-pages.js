@@ -18,6 +18,8 @@
  *                  <!-- AUTOGEN:GUIDE_CARDS:START --> ... <!-- AUTOGEN:GUIDE_CARDS:END -->
  *   index.html   : <!-- AUTOGEN:HOME_CARDS:START --> ... <!-- AUTOGEN:HOME_CARDS:END -->
  *                  <!-- AUTOGEN:SEASONAL:START --> ... <!-- AUTOGEN:SEASONAL:END -->
+ *   pages/calc-*.html : <!-- AUTOGEN:CALC_BASIS:START --> ... <!-- AUTOGEN:CALC_BASIS:END -->   (data/value-sources.json)
+ *   pages/updates.html : <!-- AUTOGEN:UPDATES_LIST:START --> ... <!-- AUTOGEN:UPDATES_LIST:END --> (data/updates.json)
  */
 
 'use strict';
@@ -1151,6 +1153,188 @@ function scanHeadDrift(report) {
   return warnings;
 }
 
+/* ── 계산기 기준·확인일 (data/value-sources.json) ───────────────
+   groups 키는 '파일별칭.최상위키'(별칭은 POLICY_FILE_ALIASES). 값은 각 정책 JSON 에 그대로 두고
+   여기에는 출처·확인일만 모은다(값 파일을 객체로 바꾸면 data-policy 경로·관리자·불변식 검사가 깨지므로).
+   검사(실패): pages/calc-*.html 전부가 calculators 에 있는지, 그룹 키가 실제 데이터를 가리키는지, 필드 형식.
+   경고(실패 아님): verifiedAt 이 null 인 그룹, staleDays(기본 180일)보다 오래된 그룹. */
+const VALUE_SOURCES_FILE = 'value-sources.json';
+const DEFAULT_STALE_DAYS = 180;
+/* 이 페이지들의 본문 링크는 전역 스타일이 없어 사이트 소개 페이지와 같은 인라인 색을 쓴다. */
+const LINK_STYLE = ' style="color: var(--primary);"';
+
+function loadValueSources() {
+  const data = readJson(VALUE_SOURCES_FILE);
+  const groups = (data && data.groups) || {};
+  const calculators = (data && data.calculators) || {};
+  const today = todayKst();
+  const errors = [];
+  const fileCache = {};
+
+  Object.keys(groups).forEach((key) => {
+    const g = groups[key] || {};
+    const dot = key.indexOf('.');
+    const alias = dot === -1 ? '' : key.slice(0, dot);
+    const filename = POLICY_FILE_ALIASES[alias];
+    if (!filename) {
+      errors.push(key + ': 알 수 없는 파일 별칭 "' + alias + '" (' + Object.keys(POLICY_FILE_ALIASES).join(', ') + ' 중 하나)');
+    } else {
+      if (!fileCache[alias]) fileCache[alias] = readJson(filename);
+      if (getDeep(fileCache[alias], key.slice(dot + 1)) === undefined) errors.push(key + ': ' + filename + ' 에 해당 키가 없음');
+    }
+    ['label', 'sourceName', 'sourceUrl', 'baseYear', 'verifiedAt'].forEach((f) => {
+      if (!Object.prototype.hasOwnProperty.call(g, f)) errors.push(key + ': ' + f + ' 필드 없음 (모르면 null)');
+    });
+    if (typeof g.label !== 'string' || !g.label.trim()) errors.push(key + ': label 이 비어 있음');
+    if (g.sourceName != null && (typeof g.sourceName !== 'string' || !g.sourceName.trim())) errors.push(key + ': sourceName 은 문자열 또는 null');
+    if (g.sourceUrl != null && !/^https:\/\/\S+$/.test(g.sourceUrl)) errors.push(key + ': sourceUrl 은 https:// 주소 또는 null');
+    if (g.baseYear != null && !Number.isInteger(g.baseYear)) errors.push(key + ': baseYear 는 정수 또는 null');
+    if (g.verifiedAt != null) {
+      if (typeof g.verifiedAt !== 'string' || !isValidDate(g.verifiedAt)) errors.push(key + ': verifiedAt 형식 오류 "' + g.verifiedAt + '" (YYYY-MM-DD 또는 null)');
+      else if (g.verifiedAt > today) errors.push(key + ': verifiedAt 이 미래 날짜 "' + g.verifiedAt + '" (오늘 ' + today + ')');
+    }
+  });
+
+  const calcSlugs = fs.readdirSync(PAGES_DIR).filter((f) => /^calc-.+\.html$/.test(f)).map((f) => f.slice(0, -5)).sort();
+  calcSlugs.forEach((c) => {
+    if (!Array.isArray(calculators[c]) || !calculators[c].length) errors.push('calculators 에 ' + c + ' 가 없거나 그룹 목록이 비어 있음');
+  });
+  Object.keys(calculators).forEach((c) => {
+    if (calcSlugs.indexOf(c) === -1) errors.push('calculators.' + c + ': pages/' + c + '.html 이 없음');
+    (Array.isArray(calculators[c]) ? calculators[c] : []).forEach((gk) => {
+      if (!Object.prototype.hasOwnProperty.call(groups, gk)) errors.push('calculators.' + c + ': groups 에 없는 그룹 "' + gk + '"');
+    });
+  });
+
+  if (errors.length) fail(VALUE_SOURCES_FILE + ' 검증 실패 (' + errors.length + '건):\n  - ' + errors.join('\n  - '));
+
+  const staleDays = (data.meta && Number.isInteger(data.meta.staleDays)) ? data.meta.staleDays : DEFAULT_STALE_DAYS;
+  const cutoff = new Date(new Date(today + 'T00:00:00Z').getTime() - staleDays * 86400000).toISOString().slice(0, 10);
+  const unverified = Object.keys(groups).filter((k) => groups[k].verifiedAt == null);
+  const stale = Object.keys(groups).filter((k) => groups[k].verifiedAt != null && groups[k].verifiedAt < cutoff);
+
+  console.log('\n[build-pages] 출처·확인일 검사 (' + VALUE_SOURCES_FILE + ')');
+  console.log('  그룹 ' + Object.keys(groups).length + '건, 계산기 ' + calcSlugs.length + '개 연결 확인');
+  if (unverified.length) console.warn('[build-pages] 경고: verifiedAt 이 null 인 그룹 ' + unverified.length + '건: ' + unverified.join(', '));
+  if (stale.length) console.warn('[build-pages] 경고: 확인일이 ' + staleDays + '일보다 오래된 그룹 ' + stale.length + '건: ' + stale.join(', '));
+  return { groups, calculators };
+}
+
+/* 계산기 하단 "이 계산기의 기준" 카드. 오늘 날짜에 따라 달라지지 않게 만든다(CI 가 매번 커밋하지 않도록). */
+function renderCalcBasisInner(slug, vs) {
+  const items = vs.calculators[slug].map((gk) => {
+    const g = vs.groups[gk];
+    const parts = [esc(g.label) + (g.sourceName ? ' — ' + esc(g.sourceName) : '')];
+    if (g.baseYear != null) parts.push('기준 연도 ' + g.baseYear);
+    if (g.verifiedAt) parts.push('확인일 ' + g.verifiedAt);
+    const link = g.sourceUrl ? ' · <a href="' + esc(g.sourceUrl) + '" target="_blank" rel="noopener"' + LINK_STYLE + '>공식 원문 ↗</a>' : '';
+    return '            <li>' + parts.join(' · ') + link + '</li>';
+  });
+  return (
+    '        <div class="highlight-box calc-basis">\n' +
+    '          <p><strong>이 계산기의 기준</strong></p>\n' +
+    '          <ul>\n' + items.join('\n') + '\n          </ul>\n' +
+    '          <p style="margin-bottom:0;">계산 결과는 참고용입니다. 바로잡은 내용은 <a href="updates"' + LINK_STYLE + '>업데이트 기록</a>에서 볼 수 있습니다.</p>\n' +
+    '        </div>'
+  );
+}
+
+function renderCalcBasisPages(vs, report) {
+  const missing = [];
+  Object.keys(vs.calculators).sort().forEach((slug) => {
+    const file = path.join(PAGES_DIR, slug + '.html');
+    const raw = fs.readFileSync(file, 'utf8');
+    const eol = detectEol(raw);
+    const next = replaceBetweenMarkers(raw.split('\r\n').join('\n'), 'CALC_BASIS', renderCalcBasisInner(slug, vs));
+    if (next === null) { missing.push(slug + '.html'); return; }
+    writeIfChanged(file, eol === '\r\n' ? next.split('\n').join('\r\n') : next, report);
+  });
+  if (missing.length) fail('AUTOGEN:CALC_BASIS 마커 없음 (' + missing.length + '건):\n  - ' + missing.join('\n  - '));
+  console.log('[build-pages] 계산기 기준 카드 ' + Object.keys(vs.calculators).length + '개 생성');
+}
+
+/* ── 업데이트 기록 (data/updates.json → pages/updates.html) ──────
+   검사(실패): 필수 필드, 날짜 형식·미래 날짜, type 값, pages 경로의 실제 파일, 최신 날짜가 먼저인지. */
+const UPDATES_FILE = 'updates.json';
+const UPDATE_TYPES = ['정정', '변경', '신규', '보강'];
+
+function loadUpdates() {
+  const list = readJson(UPDATES_FILE);
+  if (!Array.isArray(list) || !list.length) fail(UPDATES_FILE + ' 는 비어 있지 않은 배열이어야 합니다.');
+  const today = todayKst();
+  const errors = [];
+  list.forEach((u, i) => {
+    const at = '항목 ' + (i + 1) + (u && u.title ? ' "' + u.title + '"' : '');
+    if (!u || typeof u !== 'object') { errors.push(at + ': 객체가 아님'); return; }
+    ['date', 'type', 'title', 'summary', 'pages', 'source'].forEach((f) => {
+      if (!Object.prototype.hasOwnProperty.call(u, f)) errors.push(at + ': ' + f + ' 필드 없음 (출처가 없으면 source: null)');
+    });
+    if (typeof u.date !== 'string' || !isValidDate(u.date)) errors.push(at + ': date 형식 오류 "' + u.date + '" (YYYY-MM-DD)');
+    else if (u.date > today) errors.push(at + ': date 가 미래 날짜 "' + u.date + '" (오늘 ' + today + ')');
+    if (UPDATE_TYPES.indexOf(u.type) === -1) errors.push(at + ': type "' + u.type + '" — ' + UPDATE_TYPES.join('/') + ' 중 하나');
+    if (typeof u.title !== 'string' || !u.title.trim()) errors.push(at + ': title 이 비어 있음');
+    if (typeof u.summary !== 'string' || !u.summary.trim()) errors.push(at + ': summary 가 비어 있음');
+    if (!Array.isArray(u.pages) || !u.pages.length) errors.push(at + ': pages 는 비어 있지 않은 배열');
+    else u.pages.forEach((p) => {
+      const m = typeof p === 'string' && p.match(/^\/pages\/([a-z0-9-]+)$/);
+      if (!m) errors.push(at + ': pages 경로 형식 오류 "' + p + '" (예: /pages/calc-eitc)');
+      else if (!fs.existsSync(path.join(PAGES_DIR, m[1] + '.html'))) errors.push(at + ': pages/' + m[1] + '.html 파일이 없음');
+    });
+    if (u.source !== null && u.source !== undefined) {
+      if (typeof u.source !== 'object' || typeof u.source.name !== 'string' || !u.source.name.trim()) errors.push(at + ': source 는 null 또는 { name, url }');
+      else if (u.source.url != null && !/^https:\/\/\S+$/.test(u.source.url)) errors.push(at + ': source.url 은 https:// 주소 또는 null');
+    }
+    if (i > 0 && typeof list[i - 1].date === 'string' && typeof u.date === 'string' && list[i - 1].date < u.date) {
+      errors.push(at + ': 최신 날짜가 먼저 와야 함 (' + list[i - 1].date + ' 다음에 ' + u.date + ')');
+    }
+  });
+  if (errors.length) fail(UPDATES_FILE + ' 검증 실패 (' + errors.length + '건):\n  - ' + errors.join('\n  - '));
+  return list;
+}
+
+/* 링크 글자: 그 페이지의 첫 <h1> 에서 "—" 앞부분. */
+function pageLinkTitle(slug) {
+  const html = fs.readFileSync(path.join(PAGES_DIR, slug + '.html'), 'utf8');
+  const m = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
+  const text = m ? m[1].replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').split('—')[0].trim() : '';
+  if (!text) fail('pages/' + slug + '.html 에서 <h1> 제목을 찾지 못했습니다 (업데이트 기록 링크용).');
+  return text;
+}
+
+function renderUpdatesInner(list) {
+  const byDate = [];
+  list.forEach((u) => {
+    const last = byDate[byDate.length - 1];
+    if (last && last.date === u.date) last.items.push(u);
+    else byDate.push({ date: u.date, items: [u] });
+  });
+  return byDate.map((d) => {
+    const [y, mo, da] = d.date.split('-').map(Number);
+    const items = d.items.map((u) => {
+      const links = u.pages.map((p) => '<a href="' + esc(p) + '"' + LINK_STYLE + '>' + esc(pageLinkTitle(p.slice('/pages/'.length))) + '</a>').join(', ');
+      let src = '';
+      if (u.source) {
+        src = ' · 출처: ' + (u.source.url
+          ? '<a href="' + esc(u.source.url) + '" target="_blank" rel="noopener"' + LINK_STYLE + '>' + esc(u.source.name) + ' ↗</a>'
+          : esc(u.source.name));
+      }
+      return '        <li><strong>[' + esc(u.type) + ']</strong> ' + esc(u.title) + ' — ' + esc(u.summary) + ' (관련 페이지: ' + links + ')' + src + '</li>';
+    });
+    return '      <h2>' + y + '년 ' + mo + '월 ' + da + '일</h2>\n      <ul>\n' + items.join('\n') + '\n      </ul>';
+  }).join('\n');
+}
+
+function renderUpdatesPage(list, report) {
+  const file = path.join(PAGES_DIR, 'updates.html');
+  if (!fs.existsSync(file)) fail('pages/updates.html 이 없습니다.');
+  const raw = fs.readFileSync(file, 'utf8');
+  const eol = detectEol(raw);
+  const next = replaceBetweenMarkers(raw.split('\r\n').join('\n'), 'UPDATES_LIST', renderUpdatesInner(list));
+  if (next === null) fail('AUTOGEN:UPDATES_LIST 마커 없음 — pages/updates.html');
+  writeIfChanged(file, eol === '\r\n' ? next.split('\n').join('\r\n') : next, report);
+  console.log('[build-pages] 업데이트 기록 ' + list.length + '건 생성 (pages/updates.html)');
+}
+
 /* ── 메인 ───────────────────────────────────────────────── */
 
 function main() {
@@ -1187,6 +1371,10 @@ function main() {
     fail('등급 가드 검증 실패 (' + gradeViolations.length + '건):\n  - ' +
       gradeViolations.map((v) => '[grade-guard] ' + v.reason).join('\n  - '));
   }
+
+  // 출처·확인일(value-sources.json)·업데이트 기록(updates.json) 검증 — 파일을 쓰기 전에 멈춘다.
+  const valueSources = loadValueSources();
+  const updates = loadUpdates();
 
   const policyData = readJson('policies.json');
   const homeData = readJson('home-cards.json');
@@ -1299,6 +1487,10 @@ function main() {
 
   // 계산기·소상공인(도구 전용 탭)에 정책·일반 글 링크가 섞이지 않았는지 검증.
   validateToolTabs();
+
+  // 계산기 "이 계산기의 기준" 카드(CALC_BASIS)와 업데이트 기록 목록(UPDATES_LIST).
+  renderCalcBasisPages(valueSources, report);
+  renderUpdatesPage(updates, report);
 
   // ── index.html (HOME_CARDS + SEASONAL) ──
   const indexFile = path.join(ROOT, 'index.html');

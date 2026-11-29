@@ -72,6 +72,8 @@ gov24 원문(CSV·JSON)이 실제로 갱신됐을 때만 쓰는 것이고, 그 �
   `invariants` 배열에도 `{ key, fromKey, multiplier }` 형태로 등록하세요.
 - `node scripts/build-pages.js`는 위 선언들을 검사합니다. 선언된 키가 본문에 없거나
   불변식이 어긋나면 빌드가 실패합니다(`exit 1`).
+- 사이트 내용·숫자를 바꾸는 작업은 `data/updates.json`에 한 줄을 추가한다 (날짜·유형·제목·요약·관련 페이지·공식 출처).
+- 정책 값을 새로 넣거나 공식 원문과 대조했으면 `data/value-sources.json`의 해당 그룹 `sourceName`·`sourceUrl`·`verifiedAt`을 갱신한다.
 
 ---
 
