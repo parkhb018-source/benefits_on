@@ -609,7 +609,7 @@
       "sourceUrl": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/134200000046",
       "summary": "중소기업 취창업을 희망하는 대학생 지원, 중소기업 인력난 해소 및 창업문화 조성에 기여",
       "benefit": "중소기업 취업연계 장학금 (희망사다리Ⅰ유형)",
-      "detailUrl": "pages/article-youth-sme-tax",
+      "detailUrl": null,
       "popularity": 0
     },
     {
@@ -2156,7 +2156,7 @@
       "sourceUrl": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/WII000000260",
       "summary": "출산장려 및 연금 수급 기회 확대",
       "benefit": "국민연금출산크레딧",
-      "detailUrl": "pages/article-national-pension",
+      "detailUrl": null,
       "popularity": 0.11
     },
     {
@@ -2173,7 +2173,7 @@
       "sourceUrl": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/134200005031",
       "summary": "가정양육 부모가 긴급·일시적 보육시설 이용이 필요한 경우, 지정된 제공기관(어린이집, 육아종합지원센터 등)에서 시간 단위로 이용할 수 있는 시간제보육 서비스를 지원함으로써 가정양육 부담을 경감하고 다양한 보육수요에 ",
       "benefit": "시간제보육 지원",
-      "detailUrl": "pages/article-childcare",
+      "detailUrl": null,
       "popularity": 0
     },
     {
@@ -3346,7 +3346,7 @@
       "sourceUrl": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/134200005044",
       "summary": "초·중·고 교육비 지원",
       "benefit": "초·중·고 교육비 지원",
-      "detailUrl": "pages/article-child-edu",
+      "detailUrl": null,
       "popularity": 0
     },
     {
