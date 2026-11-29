@@ -848,8 +848,8 @@ if (bannerClose && banner) {
 
     const isExternal = /^https?:\/\//.test(url);
     const linkClass = isExternal ? 'result-link is-external' : 'result-link';
-    const linkAttrs = isExternal ? ' target="_blank" rel="noopener"' : '';
-    const linkText  = isExternal ? '공식 사이트에서 확인 →' : '자세히 보기 →';
+    const linkAttrs = isExternal ? ' target="_blank" rel="noopener nofollow"' : '';
+    const linkText  = isExternal ? '공식 사이트에서 확인 ↗' : '자세히 보기 →';
     const badge = levelBadgeHtml(item.level, item.failed);
 
     return `<div class="result-item">
