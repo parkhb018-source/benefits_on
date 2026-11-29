@@ -76,7 +76,7 @@
       "prevIncomeLimit": 38000000
     },
     "assetLimit": 240000000,
-    "assetReductionThreshold": 140000000,
+    "assetReductionThreshold": 170000000,
     "source": "국세청 2026년 기준"
   },
   "unemployment": {
