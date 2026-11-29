@@ -132,8 +132,8 @@
     },
     "income-tax.basicDeductionPerPerson": {
       "label": "기본공제(1인당)",
-      "sourceName": null,
-      "sourceUrl": null,
+      "sourceName": "국가법령정보센터 - 소득세법 제50조(기본공제)",
+      "sourceUrl": "https://www.law.go.kr/법령/소득세법/제50조",
       "baseYear": 2026,
       "verifiedAt": null
     },
@@ -146,8 +146,8 @@
     },
     "income-tax.wageIncomeTaxCredit": {
       "label": "근로소득세액공제",
-      "sourceName": "국가법령정보센터 - 소득세법 제55조(종합소득세 세율)",
-      "sourceUrl": null,
+      "sourceName": "국가법령정보센터 - 소득세법 제59조(근로소득세액공제)",
+      "sourceUrl": "https://www.law.go.kr/법령/소득세법/제59조",
       "baseYear": 2026,
       "verifiedAt": null
     },
