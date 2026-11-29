@@ -3453,7 +3453,7 @@
     "시간제보육 지원": {
       "icon": "✨",
       "desc": "가정양육 부모가 긴급.일시적으로 보육시설 이용이 필요한 경우 시간제보육 서비스 지원",
-      "url": "pages/article-childcare"
+      "url": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/134200005031"
     },
     "영유아보육료 지원": {
       "icon": "✨",
@@ -3468,7 +3468,7 @@
     "초·중·고 교육비 지원": {
       "icon": "✨",
       "desc": "○ 고교 학비 (입학금, 수업료, 학교운영지원비) ○ 학교급식비 ○ 교육정보화지원비",
-      "url": "pages/article-child-edu"
+      "url": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/134200005044"
     },
     "유아교육비·보육료 추가지원": {
       "icon": "✨",
@@ -3583,7 +3583,7 @@
     "청소년 발달장애인 방과후활동서비스": {
       "icon": "✨",
       "desc": "발달장애학생에게 방과후 돌봄이용권(월 66시간) 제공",
-      "url": "pages/article-after-school"
+      "url": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/135200000132"
     },
     "긴급복지 주거지원": {
       "icon": "✨",
