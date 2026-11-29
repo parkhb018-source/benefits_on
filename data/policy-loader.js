@@ -17,6 +17,32 @@
   window.MATCHING_RULES     = null;
   window.BENEFIT_CONDITIONS = null;
 
+  /* 글 페이지(JSON-LD 에 Article.dateModified 가 있는 페이지)의 .policy-data-badge 는
+     constants.json 기준일이 아니라 그 글의 업데이트 날짜를 보여 준다. 계산기 등 나머지는 기존대로. */
+  var ARTICLE_DATE = (function () {
+    var nodes = document.querySelectorAll('script[type="application/ld+json"]');
+    for (var i = 0; i < nodes.length; i++) {
+      try {
+        var json = JSON.parse(nodes[i].textContent);
+        var items = json['@graph'] || [json];
+        for (var j = 0; j < items.length; j++) {
+          if (items[j] && items[j]['@type'] === 'Article' && items[j].dateModified) {
+            return String(items[j].dateModified).slice(0, 10);
+          }
+        }
+      } catch (e) { /* JSON-LD 파싱 실패 시 기존 동작 */ }
+    }
+    return '';
+  }());
+
+  function setBadges(date) {
+    document.querySelectorAll('.policy-data-badge').forEach(function (el) {
+      el.innerHTML = '✅ <strong>' + date + '</strong> 기준 최신 데이터';
+    });
+  }
+
+  if (ARTICLE_DATE) setBadges(ARTICLE_DATE);
+
   // localStorage keys
   var LS_CONSTANTS = 'htkon_constants';
   var LS_POLICIES  = 'htkon_policies';
@@ -97,12 +123,10 @@
       el.textContent = data.meta && data.meta.lastUpdated ? data.meta.lastUpdated : '';
     });
 
-    // .policy-data-badge 배지 업데이트
-    document.querySelectorAll('.policy-data-badge').forEach(function (el) {
-      if (data.meta && data.meta.lastUpdated) {
-        el.innerHTML = '✅ <strong>' + data.meta.lastUpdated + '</strong> 기준 최신 데이터';
-      }
-    });
+    // .policy-data-badge 배지 업데이트 (글 페이지는 위 ARTICLE_DATE 로 이미 채웠으므로 건너뜀)
+    if (!ARTICLE_DATE && data.meta && data.meta.lastUpdated) {
+      setBadges(data.meta.lastUpdated);
+    }
 
     // 계산기 change 이벤트 발생 (UI 재동기화)
     document.querySelectorAll('[data-policy-default]').forEach(function (el) {

@@ -77,6 +77,8 @@
     },
     "assetLimit": 240000000,
     "assetReductionThreshold": 170000000,
+    "halfYearMinPayment": 150000,
+    "halfYearMinPaymentNote": "반기신청 상반기분 지급액이 이 금액 미만이거나 환수가 예상되면 12월에 지급하지 않고 다음 해 6월 심사 — 국세청 보도참고자료(2026.9.1) 주요 문답 4",
     "source": "국세청 2026년 기준"
   },
   "unemployment": {
@@ -289,6 +291,20 @@
     "callCenter": "1544-3388",
     "source": "보건복지부 보도자료(2025.11.27) 붙임1 2026년 노인 일자리 및 사회활동 지원사업 개요, 정책브리핑(2026.2.2)"
   },
+  "spouseBereavementLeave": {
+    "dailyCap": 84210,
+    "cap2Days": 168420,
+    "cap3Days": 252630,
+    "source": "고용노동부 배우자 지원 3종 세트 발표(2026.9.18 시행) — 기존 글 article-spouse-bereavement-leave 기재값"
+  },
+  "infertilityLeave": {
+    "dailyCap": 84210,
+    "capTotal": 336840,
+    "prevCapTotal": 168420,
+    "noLeaveFineMax": 5000000,
+    "retaliationFineMax": 30000000,
+    "source": "고용노동부 보도자료(2026.8.23) 붙임, 「사업주와 인사담당자를 위한 난임치료휴가 및 급여제도 활용가이드」 4~5·13쪽 (2026.11.27 시행)"
+  },
   "invariants": [
     { "key": "basicPension.nationalPensionLinkThreshold", "fromKey": "basicPension.maxAmountSingle", "multiplier": 1.5 },
     { "key": "basicPension.coupleEachAmount", "fromKey": "basicPension.maxAmountSingle", "multiplier": 0.8 },
@@ -304,6 +320,10 @@
     { "key": "youthTomorrowSavings.selfTotalExample", "fromKey": "youthTomorrowSavings.selfMonthlyMin", "multiplier": 36 },
     { "key": "nationalEmploymentSupport.allowanceTotal", "fromKey": "nationalEmploymentSupport.allowanceMonthly", "multiplier": 6 },
     { "key": "youthMonthlyRent.youthIncomeLimit1p", "fromKey": "medianIncome2026.person1", "multiplier": 0.6 },
-    { "key": "seniorJobs.internSupportMax", "fromKey": "seniorJobs.internMonthly", "multiplier": 6 }
+    { "key": "seniorJobs.internSupportMax", "fromKey": "seniorJobs.internMonthly", "multiplier": 6 },
+    { "key": "spouseBereavementLeave.cap2Days", "fromKey": "spouseBereavementLeave.dailyCap", "multiplier": 2 },
+    { "key": "spouseBereavementLeave.cap3Days", "fromKey": "spouseBereavementLeave.dailyCap", "multiplier": 3 },
+    { "key": "infertilityLeave.capTotal", "fromKey": "infertilityLeave.dailyCap", "multiplier": 4 },
+    { "key": "infertilityLeave.prevCapTotal", "fromKey": "infertilityLeave.dailyCap", "multiplier": 2 }
   ]
 }
