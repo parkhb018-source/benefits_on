@@ -1761,3 +1761,25 @@ ul.article-list a:hover { color: var(--primary); text-decoration: underline; }
 .inner-wrap.menu-articles { padding-top: 32px; } /* pages.css 의 .inner-wrap padding 보다 우선 */
 .page-content h2[id] { scroll-margin-top: 80px; }
 .page-content h2 + ul.article-list { margin-top: 0; border-top: 0; }
+
+/* ===========================
+   정책 카드 링크 — 주 링크(.pl-link, pages.css) + 보조 링크(.pl-link-sub). scripts/build-pages.js 가 생성.
+   보조 링크는 작은 글자로, 좁은 화면에서는 다음 줄로 내려가 겹치지 않는다.
+   =========================== */
+.pl-links { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.pl-links .pl-link { margin-top: 0; }
+.pl-link-sub { font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); text-decoration: underline; text-underline-offset: 2px; }
+.pl-link-sub:hover { color: var(--primary); }
+
+/* 정리글 하단 "관련 지원 정책" (AUTOGEN:RELATED_POLICIES) */
+.article-body .related-policies { margin-top: 36px; }
+.article-body ul.related-policy-list { list-style: none; margin: 0 0 8px; padding: 0; border-top: 1px solid var(--border); }
+.article-body ul.related-policy-list li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; margin: 0; padding: 12px 2px; border-bottom: 1px solid var(--border); }
+.article-body ul.related-policy-list a { flex: 1 1 260px; min-width: 0; color: var(--primary); font-weight: 600; word-break: keep-all; overflow-wrap: break-word; }
+.related-policy-deadline { flex-shrink: 0; font-size: 13px; color: var(--text-muted); }
+
+/* 업데이트 기록 — 사이트 관리(scope: site) 항목 표시 */
+.update-scope-site { display: inline-block; font-size: 12px; font-weight: 600; color: var(--text-muted); border: 1px solid var(--border); border-radius: 10px; padding: 0 8px; line-height: 1.6; vertical-align: 1px; }
+
+/* 빵부스러기 — pages.css 의 .breadcrumb-bar(padding: 14px 0)가 .inner-wrap 좌우 여백을 지워 1080px 미만에서 화면 끝에 붙던 것 */
+.inner-wrap.breadcrumb-bar { padding: 14px 20px; }

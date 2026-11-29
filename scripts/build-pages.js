@@ -21,6 +21,11 @@
  *   pages/articles.html : <!-- AUTOGEN:ARTICLES_HUB:START --> ... <!-- AUTOGEN:ARTICLES_HUB:END --> (정리글 모음)
  *   pages/calc-*.html : <!-- AUTOGEN:CALC_BASIS:START --> ... <!-- AUTOGEN:CALC_BASIS:END -->   (data/value-sources.json)
  *   pages/updates.html : <!-- AUTOGEN:UPDATES_LIST:START --> ... <!-- AUTOGEN:UPDATES_LIST:END --> (data/updates.json)
+ *   pages/article-*.html : <!-- AUTOGEN:RELATED_POLICIES:START --> ... <!-- AUTOGEN:RELATED_POLICIES:END --> ("관련 지원 정책", 최대 3개)
+ *
+ * 정책 카드 링크(renderPolicyCard): A등급 상세(policy-notes.json 에 있는 id) → "자세히 보기 →" + "공식 사이트 ↗",
+ * 정리글(detailUrl=article-*) → "정리글 보기 →" + "공식 사이트 ↗", 그 밖 → "공식 사이트에서 확인 ↗"
+ * (+ data/policy-article-links.json 에 정리글이 있으면 "정리글 보기 →"). 복사형(C등급) 정책 페이지로는 어디서도 링크하지 않는다.
  *
  * 정리글 목록의 유일한 기준: menu-assignment.json 의 articles(slug·menu) + 글 HTML 의 제목(<h1 class="article-h1">)·날짜.
  * 글의 보이는 날짜("업데이트 <strong>YYYY.MM.DD</strong>")와 JSON-LD dateModified 가 다르면 빌드 실패.
@@ -48,6 +53,13 @@ const ARTICLE_LIST_SHOWN = 8;
 /* 홈 "최근 정리글"·"최근 업데이트" 개수 */
 const HOME_RECENT_ARTICLES = 5;
 const HOME_RECENT_UPDATES = 3;
+/* 정리글 하단 "관련 지원 정책" 최대 개수 */
+const RELATED_POLICIES_MAX = 3;
+/* 정책 → 관련 정리글 매핑(detailUrl 이 없는 정책만). 형식 { "<정책 id>": "article-<이름>" } */
+const POLICY_ARTICLE_LINKS_FILE = 'policy-article-links.json';
+/* 카드·관련 정책의 외부 링크는 공식 기관 주소만 허용한다: .go.kr 로 끝나는 도메인 + 정부24(www.gov.kr).
+   (gov.kr 은 .go.kr 로 끝나지 않으므로 따로 적는다.) */
+const OFFICIAL_URL_RE = /^https:\/\/(?:[a-z0-9-]+\.)*(?:go\.kr|gov\.kr)(\/|$)/i;
 
 /* 정책 목록 대상 필터 — data/benefit-conditions.json 의 공식 나이 조건(type:"age", value:[시작, 끝])으로 분류한다.
    규칙 숫자는 여기 한 곳에서만 바꾼다. 한 정책이 여러 대상에 걸릴 수 있고, 나이 조건이 없으면 어느 대상에도 안 걸린다.
@@ -196,10 +208,13 @@ function orderMenuPolicies(entries) {
 
 /* ── 카테고리 카드 렌더 ──────────────────────────────────── */
 
-/* detailUrl(pages/policy-XXX, pages/article-XXX)이 있으면 내부 링크, 없으면 sourceUrl 외부 링크.
+/* 카드 링크 2개: 주 링크(.pl-link)와 보조 링크(.pl-link-sub). 카드 전체를 링크로 만들지 않는다.
+   - detailUrl 있음(A등급 상세 pages/policy-XXX 또는 정리글 pages/article-XXX): 주 = 내부 링크, 보조 = 공식 사이트 ↗
+   - detailUrl 없음: 주 = 공식 사이트(sourceUrl) ↗, 보조 = articleLink(policy-article-links.json)가 있으면 "정리글 보기 →"
    카테고리 페이지는 pages/ 안에 있으므로 앞의 "pages/"는 떼고 상대 경로로 쓴다. .html은 붙이지 않는다.
+   외부 링크는 모두 target="_blank" rel="noopener nofollow" + "↗".
    카드 라벨(pl-cat)은 메뉴 이름. 신규 항목에는 data-added 를 단다. */
-function renderPolicyCard(p, menu, addedAt, targets) {
+function renderPolicyCard(p, menu, addedAt, targets, articleLink) {
   const cat = esc(menu);
   const title = esc(p.title);
   const summary = esc(p.summary);
@@ -209,10 +224,17 @@ function renderPolicyCard(p, menu, addedAt, targets) {
     ? '<div class="pl-deadline">신청기한 ' + esc(p.deadline) + '</div>'
     : '';
 
-  const isInternal = !!p.detailUrl;
-  const href = isInternal ? esc(p.detailUrl.replace(/^pages\//, '')) : esc(p.sourceUrl);
-  const linkAttrs = isInternal ? '' : ' target="_blank" rel="noopener nofollow"';
-  const linkText = isInternal ? '자세히 보기 →' : '공식 사이트에서 확인 →';
+  const official = ' href="' + esc(p.sourceUrl) + '" target="_blank" rel="noopener nofollow"';
+  let primary;
+  let sub = '';
+  if (p.detailUrl) {
+    const text = /^pages\/article-/.test(p.detailUrl) ? '정리글 보기 →' : '자세히 보기 →';
+    primary = '<a class="pl-link" href="' + esc(p.detailUrl.replace(/^pages\//, '')) + '">' + text + '</a>';
+    sub = '<a class="pl-link-sub"' + official + '>공식 사이트 ↗</a>';
+  } else {
+    primary = '<a class="pl-link"' + official + '>공식 사이트에서 확인 ↗</a>';
+    if (articleLink) sub = '<a class="pl-link-sub" href="' + esc(articleLink) + '">정리글 보기 →</a>';
+  }
 
   const addedAttr = addedAt ? ' data-added="' + esc(addedAt) + '"' : '';
   const targetAttr = targets && targets.length ? ' data-target="' + esc(targets.join(' ')) + '"' : '';
@@ -224,14 +246,14 @@ function renderPolicyCard(p, menu, addedAt, targets) {
     '<p class="pl-summary">' + summary + '</p>' +
     '<div class="pl-meta">' + tagHtml + '</div>' +
     deadlineHtml +
-    '<a class="pl-link" href="' + href + '"' + linkAttrs + '>' + linkText + '</a>' +
+    '<div class="pl-links">' + primary + sub + '</div>' +
     '</div>'
   );
 }
 
-function renderCategoryInner(menu, entries, policyTargets) {
+function renderCategoryInner(menu, entries, policyTargets, articleLinks) {
   const ordered = orderMenuPolicies(entries);
-  const cards = ordered.map((e) => renderPolicyCard(e.item, menu, e.addedAt, policyTargets[e.item.id]));
+  const cards = ordered.map((e) => renderPolicyCard(e.item, menu, e.addedAt, policyTargets[e.item.id], articleLinks[e.item.id]));
   // 대상 필터 버튼 — 이 메뉴 안에서 0건인 대상은 버튼을 만들지 않고, 하나도 없으면 묶음 자체를 만들지 않는다.
   // 기본 hidden: JS(main.js 목록 표시부)가 켜야 보이므로 JS 가 꺼져 있으면 모든 카드가 그대로 보인다.
   const filterBtns = TARGET_FILTERS
@@ -368,9 +390,10 @@ function renderRecentArticlesInner(allArticles) {
   );
 }
 
-/* 홈 "최근 업데이트" (index.html, AUTOGEN:RECENT_UPDATES): updates.json 최신 3건, 각 항목 pages 의 첫 페이지로 링크. */
+/* 홈 "최근 업데이트" (index.html, AUTOGEN:RECENT_UPDATES): updates.json 중 scope "content" 최신 3건
+   (3건보다 적으면 있는 만큼), 각 항목 pages 의 첫 페이지로 링크. scope "site"(사이트 관리)는 업데이트 기록 페이지에만 나온다. */
 function renderRecentUpdatesInner(updates) {
-  const items = updates.slice(0, HOME_RECENT_UPDATES).map((u) =>
+  const items = updates.filter((u) => u.scope === 'content').slice(0, HOME_RECENT_UPDATES).map((u) =>
     '        <li class="article-list-item"><a href="' + esc(u.pages[0]) + '">' +
     esc(u.date.replace(/-/g, '.')) + ' · [' + esc(u.type) + '] ' + esc(u.title) + '</a></li>');
   return (
@@ -827,16 +850,46 @@ function validateSitemapGrades() {
   }
 }
 
-/* detailUrl 이 있는 정책의 pl-card 가 실제로 내부 링크를 걸었는지 검증.
-   카테고리 페이지 파일을 디스크에서 다시 읽어(re-read) 확인한다 — 코드 경로 재사용이 아니라
-   최종 산출물을 독립적으로 다시 검사한다. */
-function validateCategoryCardLinks(policyMenus, byMenu) {
+/* 정책 id 가 A등급 상세 페이지(policy-notes.json 에 키가 있음)인지 */
+function isGradeAId(id, notes) {
+  return Object.prototype.hasOwnProperty.call(notes, id);
+}
+
+/* 메뉴 카드 링크 가드(규칙 기반) — 카테고리 페이지 파일을 디스크에서 다시 읽어(re-read) 확인한다.
+   코드 경로 재사용이 아니라 최종 산출물을 독립적으로 다시 검사한다. 위반이 있으면 빌드 실패.
+   ① 주 링크(.pl-link)는 (가) A등급 정책 상세 policy-<id>(policy-notes.json 에 있음) (나) 실제로 있는 article-* 파일
+      (다) https:// 로 시작하는 .go.kr 공식 도메인 중 하나
+   ② 주 링크가 C등급(복사형) 정책 페이지면 실패
+   ③ detailUrl 유무와 주 링크 종류가 어긋나면 실패(내부 ↔ detailUrl 있음, 외부 ↔ detailUrl 없음)
+   ④ 보조 링크(.pl-link-sub): detailUrl 이 있으면 공식 사이트(sourceUrl), 없으면 policy-article-links.json 의 정리글만
+   내부/외부 개수는 실패 조건이 아니라 로그로만 출력한다. */
+function validateCategoryCardLinks(policyMenus, byMenu, articleLinks) {
+  const notes = loadPolicyNotes();
   let totalInternal = 0;
   let totalExternal = 0;
-  const badExternalForDetail = [];
-  const badInternalTarget = [];
-  const badExternalNofollow = [];
-  const missingInternalFiles = [];
+  let totalSub = 0;
+  const errors = [];
+
+  function checkExternal(where, tagAttrs, href, expectUrl) {
+    if (!OFFICIAL_URL_RE.test(href)) errors.push(where + ': 외부 링크가 공식 도메인(https://….go.kr 또는 www.gov.kr)이 아님 — ' + href);
+    if (href !== esc(expectUrl)) errors.push(where + ': 외부 링크가 sourceUrl 과 다름 — ' + href);
+    if (!/target="_blank"/.test(tagAttrs)) errors.push(where + ': 외부 링크에 target="_blank" 없음');
+    const relM = tagAttrs.match(/rel="([^"]*)"/);
+    if (!relM || !/\bnoopener\b/.test(relM[1]) || !/\bnofollow\b/.test(relM[1])) errors.push(where + ': 외부 링크에 rel="noopener nofollow" 없음');
+  }
+
+  function checkInternal(where, tagAttrs, href) {
+    if (/target="_blank"/.test(tagAttrs)) errors.push(where + ': 내부 링크에 target="_blank" 가 있음');
+    const pm = href.match(/^policy-(.+)$/);
+    if (pm) {
+      if (!isGradeAId(pm[1], notes)) errors.push(where + ': C등급(복사형) 정책 페이지로 링크 — ' + href);
+      else if (!fs.existsSync(path.join(PAGES_DIR, href + '.html'))) errors.push(where + ': 링크한 파일이 없음 — ' + href + '.html');
+    } else if (/^article-[a-z0-9-]+$/.test(href)) {
+      if (!fs.existsSync(path.join(PAGES_DIR, href + '.html'))) errors.push(where + ': 링크한 정리글 파일이 없음 — ' + href + '.html');
+    } else {
+      errors.push(where + ': 허용되지 않은 내부 링크 — ' + href + ' (A등급 policy-<id> 또는 article-* 만)');
+    }
+  }
 
   policyMenus.forEach((m) => {
     const pageFile = m.slug + '.html';
@@ -844,59 +897,179 @@ function validateCategoryCardLinks(policyMenus, byMenu) {
     if (!fs.existsSync(file)) return;
     const html = fs.readFileSync(file, 'utf8');
     const sorted = orderMenuPolicies(byMenu[m.name]).map((e) => e.item);
-    const tags = Array.from(html.matchAll(/<a class="pl-link"([^>]*)>/g)).map((x) => x[1]);
+    const cards = html.split('<div class="pl-card"').slice(1);
 
-    if (tags.length !== sorted.length) {
-      fail(pageFile + ' 의 pl-link 개수(' + tags.length + ')가 정책 수(' +
-        sorted.length + ')와 다릅니다.');
+    if (cards.length !== sorted.length) {
+      fail(pageFile + ' 의 정책 카드 수(' + cards.length + ')가 정책 수(' + sorted.length + ')와 다릅니다.');
     }
 
     sorted.forEach((p, i) => {
-      const attrs = tags[i] || '';
+      const where = pageFile + ' "' + p.title + '"';
+      const card = cards[i] || '';
+      const mainTags = Array.from(card.matchAll(/<a class="pl-link"([^>]*)>/g)).map((x) => x[1]);
+      const subTags = Array.from(card.matchAll(/<a class="pl-link-sub"([^>]*)>/g)).map((x) => x[1]);
+      if (mainTags.length !== 1) { errors.push(where + ': 주 링크(.pl-link)가 ' + mainTags.length + '개'); return; }
+      if (subTags.length > 1) errors.push(where + ': 보조 링크(.pl-link-sub)가 ' + subTags.length + '개');
+
+      const attrs = mainTags[0];
       const hrefM = attrs.match(/href="([^"]*)"/);
       const href = hrefM ? hrefM[1] : '';
       const isInternal = href !== '' && !/^https?:\/\//.test(href);
 
       if (isInternal) {
         totalInternal++;
-        if (!p.detailUrl) badExternalForDetail.push(p.title + ' (detailUrl 없는데 내부 링크)');
-        if (/target="_blank"/.test(attrs)) badInternalTarget.push(p.title);
-        const detailFile = path.join(PAGES_DIR, href + '.html');
-        if (!fs.existsSync(detailFile)) missingInternalFiles.push(p.title + ' → ' + href + '.html');
+        if (!p.detailUrl) errors.push(where + ': detailUrl 이 없는데 주 링크가 내부 링크');
+        else if (href !== p.detailUrl.replace(/^pages\//, '')) errors.push(where + ': 주 링크가 detailUrl 과 다름 — ' + href);
+        checkInternal(where + ' 주 링크', attrs, href);
       } else {
         totalExternal++;
-        if (p.detailUrl) badExternalForDetail.push(p.title + ' (detailUrl 있는데 외부 링크)');
-        const relM = attrs.match(/rel="([^"]*)"/);
-        const rel = relM ? relM[1] : '';
-        if (!/nofollow/.test(rel)) badExternalNofollow.push(p.title);
+        if (p.detailUrl) errors.push(where + ': detailUrl 이 있는데 주 링크가 외부 링크');
+        checkExternal(where + ' 주 링크', attrs, href, p.sourceUrl);
       }
+
+      const sub = subTags[0];
+      const subHrefM = sub ? sub.match(/href="([^"]*)"/) : null;
+      const subHref = subHrefM ? subHrefM[1] : '';
+      if (p.detailUrl) {
+        if (!sub) errors.push(where + ': 보조 링크("공식 사이트 ↗")가 없음');
+        else checkExternal(where + ' 보조 링크', sub, subHref, p.sourceUrl);
+      } else if (articleLinks[p.id]) {
+        if (!sub) errors.push(where + ': 매핑된 정리글(' + articleLinks[p.id] + ') 보조 링크가 없음');
+        else if (subHref !== articleLinks[p.id]) errors.push(where + ': 보조 링크가 매핑과 다름 — ' + subHref);
+        else checkInternal(where + ' 보조 링크', sub, subHref);
+      } else if (sub) {
+        errors.push(where + ': 매핑이 없는데 보조 링크가 있음 — ' + subHref);
+      }
+      if (sub) totalSub++;
     });
   });
 
-  if (badExternalForDetail.length) {
-    fail('detailUrl 유무와 카드 링크 종류가 어긋나는 정책 ' + badExternalForDetail.length + '건:\n  - ' +
-      badExternalForDetail.join('\n  - '));
+  if (errors.length) {
+    fail('메뉴 카드 링크 가드 실패 (' + errors.length + '건):\n  - ' + errors.join('\n  - '));
   }
-  if (missingInternalFiles.length) {
-    fail('카테고리 카드 내부 링크가 가리키는 파일이 없습니다 (' + missingInternalFiles.length + '건):\n  - ' +
-      missingInternalFiles.join('\n  - '));
-  }
-  if (badInternalTarget.length) {
-    fail('내부 링크 카드에 target="_blank" 가 있습니다 (' + badInternalTarget.length + '건):\n  - ' +
-      badInternalTarget.join('\n  - '));
-  }
-  if (badExternalNofollow.length) {
-    fail('외부 링크 카드에 rel="nofollow" 가 없습니다 (' + badExternalNofollow.length + '건):\n  - ' +
-      badExternalNofollow.join('\n  - '));
-  }
-  if (totalInternal !== 186) {
-    fail('메뉴 페이지 6개 합계 내부 링크 수가 186이 아닙니다: ' + totalInternal);
-  }
-  if (totalExternal !== 59) {
-    fail('메뉴 페이지 6개 합계 외부 링크 수가 59가 아닙니다: ' + totalExternal);
-  }
+  console.log('[build-pages] 카드 링크 검증 통과(규칙): 주 링크 내부 ' + totalInternal + ' · 외부 ' + totalExternal + ' · 보조 링크 ' + totalSub);
+}
 
-  console.log('[build-pages] 카드 링크 검증 통과: 내부 ' + totalInternal + ' · 외부 ' + totalExternal);
+/* 복사형(C등급) 정책 페이지 링크 금지 — pages/policy-*.html 을 뺀 모든 .html(홈·메뉴·정리글·계산기·도구·정리글 모음·
+   업데이트 기록 등)에서 C등급 정책 페이지(pages/policy-<id>.html 이 있고 policy-notes.json 에 키가 없음)로 가는 링크가
+   하나라도 있으면 빌드 실패. data/policies.json 의 detailUrl 도 같은 규칙으로 본다(자가진단 결과 링크). */
+function validateNoCGradeLinks(policies) {
+  const notes = loadPolicyNotes();
+  const cIds = new Set(fs.readdirSync(PAGES_DIR)
+    .filter((f) => /^policy-.+\.html$/.test(f))
+    .map((f) => f.slice('policy-'.length, -'.html'.length))
+    .filter((id) => !isGradeAId(id, notes)));
+  const bad = [];
+
+  policies.forEach((p) => {
+    const m = p.detailUrl && p.detailUrl.match(/^pages\/policy-(.+)$/);
+    if (m && cIds.has(m[1])) bad.push('data/policies.json "' + p.title + '" detailUrl → ' + p.detailUrl);
+  });
+
+  const files = [];
+  (function walk(dir) {
+    fs.readdirSync(dir, { withFileTypes: true }).forEach((d) => {
+      if (d.name === '.git' || d.name === 'node_modules') return;
+      const full = path.join(dir, d.name);
+      if (d.isDirectory()) walk(full);
+      else if (d.name.endsWith('.html')) files.push(full);
+    });
+  })(ROOT);
+
+  let scanned = 0;
+  files.forEach((full) => {
+    const rel = path.relative(ROOT, full).split(path.sep).join('/');
+    if (/^pages\/policy-[^/]+\.html$/.test(rel)) return;
+    scanned++;
+    const html = fs.readFileSync(full, 'utf8');
+    Array.from(html.matchAll(/href="([^"]*?policy-([0-9A-Za-z]+))(?:\.html)?(?=["#?])/g)).forEach((x) => {
+      if (cIds.has(x[2])) bad.push(rel + ' → ' + x[1]);
+    });
+  });
+
+  if (bad.length) {
+    fail('복사형(C등급) 정책 페이지로 가는 링크가 있습니다 (' + bad.length + '건) — 공식 사이트(sourceUrl)로 바꾸세요:\n  - ' + bad.join('\n  - '));
+  }
+  console.log('[build-pages] C등급 정책 페이지 링크 가드 통과: 페이지 ' + scanned + '개, C등급 ' + cIds.size + '건 링크 0');
+}
+
+/* data/policy-article-links.json — { "<정책 id>": "article-<이름>" }. 키는 실제 정책 id 이고 detailUrl 이 없는 정책이어야 하며,
+   값은 실제로 있는 pages/article-*.html 이어야 한다. 틀리면 빌드 실패. */
+function loadPolicyArticleLinks(policies) {
+  const data = readJson(POLICY_ARTICLE_LINKS_FILE);
+  if (!data || typeof data !== 'object' || Array.isArray(data)) fail(POLICY_ARTICLE_LINKS_FILE + ' 는 { "정책 id": "article-이름" } 객체여야 합니다.');
+  const byId = {};
+  policies.forEach((p) => { byId[p.id] = p; });
+  const errors = [];
+  Object.keys(data).forEach((id) => {
+    const slug = data[id];
+    if (!byId[id]) errors.push(id + ': policies.json 에 없는 정책 id');
+    else if (byId[id].detailUrl) errors.push(id + ': detailUrl 이 있는 정책(' + byId[id].detailUrl + ')은 매핑에 넣지 않습니다');
+    if (typeof slug !== 'string' || !/^article-[a-z0-9-]+$/.test(slug)) errors.push(id + ': 값 "' + slug + '" 는 article-<이름> 형식이어야 함');
+    else if (!fs.existsSync(path.join(PAGES_DIR, slug + '.html'))) errors.push(id + ': pages/' + slug + '.html 파일이 없음');
+  });
+  if (errors.length) fail(POLICY_ARTICLE_LINKS_FILE + ' 검증 실패 (' + errors.length + '건):\n  - ' + errors.join('\n  - '));
+  return data;
+}
+
+/* 정리글 하단 "관련 지원 정책" (AUTOGEN:RELATED_POLICIES). 정리글에 연결된 정책 = detailUrl 이 그 글인 정책 +
+   policy-article-links.json 에서 그 글을 가리키는 정책. 정리글과 같은 메뉴가 먼저, 그다음 배정표(menu-assignment.json) 순서로
+   최대 RELATED_POLICIES_MAX 개. 링크는 A등급이면 내부 상세 페이지, 아니면 공식 사이트 ↗. 0개면 섹션을 출력하지 않는다. */
+function relatedPoliciesFor(slug, articleMenu, policies, articleLinks, policyOrder) {
+  return policies
+    .filter((p) => p.detailUrl === 'pages/' + slug || articleLinks[p.id] === slug)
+    .sort((a, b) => {
+      const sa = policyOrder[a.id].menu === articleMenu ? 0 : 1;
+      const sb = policyOrder[b.id].menu === articleMenu ? 0 : 1;
+      return sa !== sb ? sa - sb : policyOrder[a.id].fileIndex - policyOrder[b.id].fileIndex;
+    })
+    .slice(0, RELATED_POLICIES_MAX);
+}
+
+function renderRelatedPoliciesInner(list, notes) {
+  if (!list.length) return '';
+  const items = list.map((p) => {
+    const m = p.detailUrl && p.detailUrl.match(/^pages\/(policy-(.+))$/);
+    const link = m && isGradeAId(m[2], notes)
+      ? '<a href="' + esc(m[1]) + '">' + esc(p.title) + '</a>'
+      : '<a href="' + esc(p.sourceUrl) + '" target="_blank" rel="noopener nofollow">' + esc(p.title) + ' ↗</a>';
+    const deadline = p.deadline ? '<span class="related-policy-deadline">신청기한 ' + esc(p.deadline) + '</span>' : '';
+    return '                <li>' + link + deadline + '</li>';
+  });
+  return (
+    '            <section class="related-policies">\n' +
+    '              <h2>관련 지원 정책</h2>\n' +
+    '              <ul class="related-policy-list">\n' +
+    items.join('\n') + '\n' +
+    '              </ul>\n' +
+    '            </section>'
+  );
+}
+
+function renderRelatedPoliciesPages(allArticles, policies, articleLinks, policyOrder, report) {
+  const notes = loadPolicyNotes();
+  const missing = [];
+  const counts = {};
+  allArticles.forEach((a) => {
+    const file = path.join(PAGES_DIR, a.slug + '.html');
+    const raw = fs.readFileSync(file, 'utf8');
+    const eol = detectEol(raw);
+    const list = relatedPoliciesFor(a.slug, a.menu, policies, articleLinks, policyOrder);
+    const next = replaceBetweenMarkers(raw.split('\r\n').join('\n'), 'RELATED_POLICIES', renderRelatedPoliciesInner(list, notes));
+    if (next === null) { missing.push(a.slug + '.html'); return; }
+    list.forEach((p) => {
+      if (!(/^pages\/policy-/.test(p.detailUrl || '')) && !OFFICIAL_URL_RE.test(p.sourceUrl)) {
+        fail(a.slug + '.html 관련 지원 정책 "' + p.title + '" 의 sourceUrl 이 공식 도메인(https://….go.kr 또는 www.gov.kr)이 아님: ' + p.sourceUrl);
+      }
+    });
+    counts[a.slug] = list.length;
+    writeIfChanged(file, eol === '\r\n' ? next.split('\n').join('\r\n') : next, report);
+  });
+  if (missing.length) fail('AUTOGEN:RELATED_POLICIES 마커 없음 (' + missing.length + '건):\n  - ' + missing.join('\n  - '));
+  const withList = Object.keys(counts).filter((s) => counts[s] > 0);
+  console.log('[build-pages] 정리글 관련 지원 정책: ' + allArticles.length + '개 중 ' + withList.length + '개에 표시 (' +
+    withList.map((s) => s.replace(/^article-/, '') + ' ' + counts[s]).join(', ') + ')');
+  report.relatedPolicyCounts = counts;
 }
 
 /* 도구 전용 탭 가드 — TOOL_TAB_ALLOW 의 페이지 본문(모바일 메뉴 </nav> 이후 ~ <footer 앞)의 모든 href 와
@@ -1365,6 +1538,9 @@ function renderCalcBasisPages(vs, report) {
    검사(실패): 필수 필드, 날짜 형식·미래 날짜, type 값, pages 경로의 실제 파일, 최신 날짜가 먼저인지. */
 const UPDATES_FILE = 'updates.json';
 const UPDATE_TYPES = ['정정', '변경', '신규', '보강'];
+/* scope: content = 정책·정리글·계산기 숫자 등 이용자가 알아야 할 내용(홈 "최근 업데이트"에 나옴),
+          site = 사이트 구조·표시 방식 변경(업데이트 기록 페이지에만 "사이트 관리" 표시와 함께 나옴) */
+const UPDATE_SCOPES = ['content', 'site'];
 
 function loadUpdates() {
   const list = readJson(UPDATES_FILE);
@@ -1374,12 +1550,15 @@ function loadUpdates() {
   list.forEach((u, i) => {
     const at = '항목 ' + (i + 1) + (u && u.title ? ' "' + u.title + '"' : '');
     if (!u || typeof u !== 'object') { errors.push(at + ': 객체가 아님'); return; }
-    ['date', 'type', 'title', 'summary', 'pages', 'source'].forEach((f) => {
+    ['date', 'type', 'scope', 'title', 'summary', 'pages', 'source'].forEach((f) => {
       if (!Object.prototype.hasOwnProperty.call(u, f)) errors.push(at + ': ' + f + ' 필드 없음 (출처가 없으면 source: null)');
     });
     if (typeof u.date !== 'string' || !isValidDate(u.date)) errors.push(at + ': date 형식 오류 "' + u.date + '" (YYYY-MM-DD)');
     else if (u.date > today) errors.push(at + ': date 가 미래 날짜 "' + u.date + '" (오늘 ' + today + ')');
     if (UPDATE_TYPES.indexOf(u.type) === -1) errors.push(at + ': type "' + u.type + '" — ' + UPDATE_TYPES.join('/') + ' 중 하나');
+    if (Object.prototype.hasOwnProperty.call(u, 'scope') && UPDATE_SCOPES.indexOf(u.scope) === -1) {
+      errors.push(at + ': scope "' + u.scope + '" — ' + UPDATE_SCOPES.join('/') + ' 중 하나');
+    }
     if (typeof u.title !== 'string' || !u.title.trim()) errors.push(at + ': title 이 비어 있음');
     if (typeof u.summary !== 'string' || !u.summary.trim()) errors.push(at + ': summary 가 비어 있음');
     if (!Array.isArray(u.pages) || !u.pages.length) errors.push(at + ': pages 는 비어 있지 않은 배열');
@@ -1427,7 +1606,8 @@ function renderUpdatesInner(list) {
           ? '<a href="' + esc(u.source.url) + '" target="_blank" rel="noopener"' + LINK_STYLE + '>' + esc(u.source.name) + ' ↗</a>'
           : esc(u.source.name));
       }
-      return '        <li><strong>[' + esc(u.type) + ']</strong> ' + esc(u.title) + ' — ' + esc(u.summary) + ' (관련 페이지: ' + links + ')' + src + '</li>';
+      const siteTag = u.scope === 'site' ? ' <span class="update-scope-site">사이트 관리</span>' : '';
+      return '        <li><strong>[' + esc(u.type) + ']</strong>' + siteTag + ' ' + esc(u.title) + ' — ' + esc(u.summary) + ' (관련 페이지: ' + links + ')' + src + '</li>';
     });
     return '      <h2>' + y + '년 ' + mo + '월 ' + da + '일</h2>\n      <ul>\n' + items.join('\n') + '\n      </ul>';
   }).join('\n');
@@ -1524,6 +1704,9 @@ function main() {
   // 메뉴별 분류 — data/menu-assignment.json 기준 (배정표에 없는 정책 id 는 여기서 빌드 실패)
   const { policyMenus, byMenu, articlesByMenu } = loadMenuAssignment(policies);
   const policyTargets = loadPolicyTargets(); // 대상 필터 분류 (benefit-conditions.json 나이 조건, 읽기만)
+  const articleLinks = loadPolicyArticleLinks(policies); // 정책 → 관련 정리글 (detailUrl 없는 정책만)
+  const policyOrder = {}; // 정책 id → { menu, fileIndex } (관련 지원 정책 순서)
+  Object.keys(byMenu).forEach((menu) => byMenu[menu].forEach((e) => { policyOrder[e.item.id] = { menu, fileIndex: e.fileIndex }; }));
 
   // 정리글 목록을 한 번 모은다(제목·주소·메뉴·날짜). 메뉴 목록·정리글 모음·홈·sitemap 이 모두 이것을 쓴다.
   const allArticles = collectArticles(policyMenus, articlesByMenu);
@@ -1559,7 +1742,7 @@ function main() {
         ' 을(를) 비우지 않고 종료합니다. (JSON 손상 방지)');
     }
 
-    const inner = renderCategoryInner(menu, list, policyTargets);
+    const inner = renderCategoryInner(menu, list, policyTargets, articleLinks);
     let replaced = replaceBetweenMarkers(html.split('\r\n').join('\n'), 'POLICY_CARDS', inner);
     if (replaced === null) fail('AUTOGEN:POLICY_CARDS 마커 없음 — ' + path.relative(ROOT, file));
     replaced = replaceBetweenMarkers(replaced, 'GUIDE_CARDS', renderGuideInner(m, articles));
@@ -1597,7 +1780,7 @@ function main() {
 
   // 메뉴 카드가 detailUrl 을 실제로 링크로 걸었는지 검증 (지시 2).
   // 디스크에 쓰여진 최종 파일을 다시 읽어서 확인한다.
-  validateCategoryCardLinks(policyMenus, byMenu);
+  validateCategoryCardLinks(policyMenus, byMenu, articleLinks);
 
   // 계산기·소상공인(도구 전용 탭)에 정책·일반 글 링크가 섞이지 않았는지 검증.
   validateToolTabs();
@@ -1609,6 +1792,9 @@ function main() {
   // 정리글 모음 페이지 + sitemap 정리글 검사(lastmod = dateModified, 빠진 글 추가).
   renderArticlesHubPage(policyMenus, allArticles, report);
   syncSitemapArticles(allArticles, report);
+
+  // 정리글 하단 "관련 지원 정책"(RELATED_POLICIES). 본문 내용 변경이 아니므로 dateModified·sitemap lastmod 는 그대로.
+  renderRelatedPoliciesPages(allArticles, policies, articleLinks, policyOrder, report);
 
   // ── index.html (RECENT_UPDATES + RECENT_ARTICLES) ──
   const indexFile = path.join(ROOT, 'index.html');
@@ -1644,6 +1830,9 @@ function main() {
       writeIfChanged(indexFile, nextText, report);
     }
   }
+
+  // 모든 쓰기가 끝난 뒤, 정책 상세 페이지 밖에서 복사형(C등급) 정책 페이지로 가는 링크가 0개인지 검사.
+  validateNoCGradeLinks(policies);
 
   // ── 결과 출력 ──
   console.log('\n[build-pages] 완료');

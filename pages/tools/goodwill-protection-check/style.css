@@ -593,3 +593,9 @@ button:focus-visible {
   }
 
 }
+
+/* 공통 꼬리말 링크 — 홈 꼬리말(루트 style.css .footer-simple-links)과 같게: 가로 나열, 간격 6px 16px, 13px, 좁은 화면에서 줄바꿈.
+   index.html 안 <style> 의 .footer-simple-links 보다 우선하도록 .footer-simple 아래로 쓴다. */
+.footer-simple .footer-simple-links { display: flex; flex-wrap: wrap; gap: 6px 16px; flex-shrink: 0; }
+.footer-simple .footer-simple-links a { font-size: 13px; color: #4A5568; text-decoration: none; transition: color 0.2s ease; }
+.footer-simple .footer-simple-links a:hover { color: #2E75B6; }
