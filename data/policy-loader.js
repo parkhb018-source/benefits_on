@@ -35,8 +35,10 @@
     return '';
   }());
 
+  /* 날짜 배지(안에 <strong> 이 있음)만 바꾼다. 정책 상세의 대상 정보 배지(📋 …, <strong> 없음)는 그대로 둔다. */
   function setBadges(date) {
     document.querySelectorAll('.policy-data-badge').forEach(function (el) {
+      if (!el.querySelector('strong')) return;
       el.innerHTML = '✅ <strong>' + date + '</strong> 기준 최신 데이터';
     });
   }

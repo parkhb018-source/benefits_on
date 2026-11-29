@@ -295,7 +295,7 @@
     "dailyCap": 84210,
     "cap2Days": 168420,
     "cap3Days": 252630,
-    "source": "고용노동부 배우자 지원 3종 세트 발표(2026.9.18 시행) — 기존 글 article-spouse-bereavement-leave 기재값"
+    "source": "고용노동부고시 제2026-78호 「출산전후휴가 급여등 상한액 고시」(2026.11.25, 2026.11.27 시행, 2026.12.31까지 효력)"
   },
   "infertilityLeave": {
     "dailyCap": 84210,
@@ -303,7 +303,7 @@
     "prevCapTotal": 168420,
     "noLeaveFineMax": 5000000,
     "retaliationFineMax": 30000000,
-    "source": "고용노동부 보도자료(2026.8.23) 붙임, 「사업주와 인사담당자를 위한 난임치료휴가 및 급여제도 활용가이드」 4~5·13쪽 (2026.11.27 시행)"
+    "source": "고용노동부고시 제2026-78호 「출산전후휴가 급여등 상한액 고시」(급여 상한액: 1일 84,210원, 4일분 336,840원) + 고용노동부 보도자료(2026.8.23) 붙임, 「사업주와 인사담당자를 위한 난임치료휴가 및 급여제도 활용가이드」 4~5·13쪽 (과태료 기준, 2026.11.27 시행)"
   },
   "invariants": [
     { "key": "basicPension.nationalPensionLinkThreshold", "fromKey": "basicPension.maxAmountSingle", "multiplier": 1.5 },

@@ -1,0 +1,264 @@
+{
+  "meta": {
+    "note": "정책 값의 출처·확인일 모음. 값 자체는 각 정책 JSON에 있고, 여기는 출처만 적는다. 그룹 키는 '파일별칭.최상위키'(별칭은 scripts/build-pages.js 의 POLICY_FILE_ALIASES). verifiedAt 은 공식 원문과 대조한 날짜(YYYY-MM-DD), 대조 기록이 없으면 null. sourceUrl 은 sourceName 과 같은 문서의 공식 링크만, 확실하지 않으면 null.",
+    "staleDays": 180
+  },
+  "groups": {
+    "constants.minimumWage": {
+      "label": "최저임금",
+      "sourceName": "고용노동부 2025.08.05 고시",
+      "sourceUrl": null,
+      "baseYear": 2026,
+      "verifiedAt": null
+    },
+    "constants.basicPension": {
+      "label": "기초연금 지급액·선정기준",
+      "sourceName": "보건복지부 2026년 고시",
+      "sourceUrl": null,
+      "baseYear": 2026,
+      "verifiedAt": null
+    },
+    "constants.eitc": {
+      "label": "근로장려금 소득 상한·최대 지급액",
+      "sourceName": "국세청 2026년 기준",
+      "sourceUrl": null,
+      "baseYear": 2026,
+      "verifiedAt": null
+    },
+    "constants.unemployment": {
+      "label": "구직급여(실업급여) 일 상한액·하한액",
+      "sourceName": "고용노동부 2026년 기준",
+      "sourceUrl": null,
+      "baseYear": 2026,
+      "verifiedAt": null
+    },
+    "constants.youthMonthlyRent": {
+      "label": "청년월세 지원 금액·기간",
+      "sourceName": "복지로 2026년 청년월세 지원 신청 안내, 국토교통부 청년월세 지원",
+      "sourceUrl": null,
+      "baseYear": 2026,
+      "verifiedAt": null
+    },
+    "constants.energyVoucher": {
+      "label": "에너지바우처 지원 금액",
+      "sourceName": "에너지바우처 누리집(한국에너지공단) 지원 안내, 2026년 9월 30일 조회",
+      "sourceUrl": null,
+      "baseYear": 2026,
+      "verifiedAt": null
+    },
+    "constants.medianIncome2026": {
+      "label": "2026년 기준 중위소득",
+      "sourceName": "보건복지부 2026년 기준 중위소득 고시",
+      "sourceUrl": null,
+      "baseYear": 2026,
+      "verifiedAt": null
+    },
+    "constants.medianIncomeBenefitRatios2026": {
+      "label": "급여별 선정기준(기준 중위소득 대비 비율)",
+      "sourceName": "보건복지부 2026년 기준 중위소득 고시 (급여별 선정기준 비율)",
+      "sourceUrl": null,
+      "baseYear": 2026,
+      "verifiedAt": null
+    },
+    "constants.youthFutureSavings": {
+      "label": "청년미래적금 납입 한도·정부기여금",
+      "sourceName": "금융위원회 출시·가입절차 보도자료, 정책브리핑 궁금증 총정리, 금융위원회 2차 가입 보도자료(2026.9.16)",
+      "sourceUrl": null,
+      "baseYear": 2026,
+      "verifiedAt": null
+    },
+    "constants.youthLeapAccount": {
+      "label": "청년도약계좌 납입 한도·정부기여금",
+      "sourceName": "금융위원회 「'25년 1월부터 청년도약계좌 기여금이 확대됩니다」",
+      "sourceUrl": null,
+      "baseYear": null,
+      "verifiedAt": null
+    },
+    "constants.youthTomorrowSavings": {
+      "label": "청년내일저축계좌 적립 금액",
+      "sourceName": "보건복지부 청년내일저축계좌 신규 모집 보도자료(2026.5.4), 정책브리핑 2026.2.27",
+      "sourceUrl": null,
+      "baseYear": 2026,
+      "verifiedAt": null
+    },
+    "constants.bogeumjariLoan": {
+      "label": "보금자리론 신혼부부 소득 기준·우대금리",
+      "sourceName": "한국주택금융공사 보도자료(2026.9.28) 및 참고1·참고2, 금융위원회 부동산 시장 안정을 위한 금융 종합대책(2026.8.13)",
+      "sourceUrl": null,
+      "baseYear": 2026,
+      "verifiedAt": null
+    },
+    "constants.nationalEmploymentSupport": {
+      "label": "국민취업지원제도 구직촉진수당",
+      "sourceName": "고용24 국민취업지원제도 취업지원신청 소개(2026.9.28 조회), 고용노동부 국정성과 노동부-25-011(2026.2.26)",
+      "sourceUrl": null,
+      "baseYear": 2026,
+      "verifiedAt": null
+    },
+    "constants.seniorJobs": {
+      "label": "노인일자리 활동비",
+      "sourceName": "보건복지부 보도자료(2025.11.27) 붙임1 2026년 노인 일자리 및 사회활동 지원사업 개요, 정책브리핑(2026.2.2)",
+      "sourceUrl": null,
+      "baseYear": 2026,
+      "verifiedAt": null
+    },
+    "constants.spouseBereavementLeave": {
+      "label": "배우자 유산·사산휴가 급여 상한액",
+      "sourceName": "고용노동부고시 제2026-78호 「출산전후휴가 급여등 상한액 고시」(2026.11.25, 2026.11.27 시행, 2026.12.31까지 효력)",
+      "sourceUrl": "https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20261100886",
+      "baseYear": 2026,
+      "verifiedAt": "2026-11-29"
+    },
+    "constants.infertilityLeave": {
+      "label": "난임치료휴가 급여 상한액·과태료",
+      "sourceName": "고용노동부고시 제2026-78호 「출산전후휴가 급여등 상한액 고시」(급여 상한액: 1일 84,210원, 4일분 336,840원) + 고용노동부 보도자료(2026.8.23) 붙임, 「사업주와 인사담당자를 위한 난임치료휴가 및 급여제도 활용가이드」 4~5·13쪽 (과태료 기준, 2026.11.27 시행)",
+      "sourceUrl": "https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20261100886",
+      "baseYear": 2026,
+      "verifiedAt": "2026-11-29"
+    },
+    "income-tax.insurance": {
+      "label": "4대보험 근로자 부담 요율",
+      "sourceName": "국민연금공단·국민건강보험공단 - 2026년 4대보험 요율 고시",
+      "sourceUrl": null,
+      "baseYear": 2026,
+      "verifiedAt": null
+    },
+    "income-tax.wageDeduction": {
+      "label": "근로소득공제",
+      "sourceName": "국가법령정보센터 - 소득세법 제47조(근로소득공제)",
+      "sourceUrl": null,
+      "baseYear": 2026,
+      "verifiedAt": null
+    },
+    "income-tax.basicDeductionPerPerson": {
+      "label": "기본공제(1인당)",
+      "sourceName": null,
+      "sourceUrl": null,
+      "baseYear": 2026,
+      "verifiedAt": null
+    },
+    "income-tax.incomeTaxBrackets": {
+      "label": "종합소득세 기본세율",
+      "sourceName": "국가법령정보센터 - 소득세법 제55조(종합소득세 세율)",
+      "sourceUrl": null,
+      "baseYear": 2026,
+      "verifiedAt": null
+    },
+    "income-tax.wageIncomeTaxCredit": {
+      "label": "근로소득세액공제",
+      "sourceName": "국가법령정보센터 - 소득세법 제55조(종합소득세 세율)",
+      "sourceUrl": null,
+      "baseYear": 2026,
+      "verifiedAt": null
+    },
+    "income-tax.localIncomeTax": {
+      "label": "지방소득세",
+      "sourceName": "국가법령정보센터 - 지방세법 제91조·제92조",
+      "sourceUrl": null,
+      "baseYear": 2026,
+      "verifiedAt": null
+    },
+    "parental-leave.general": {
+      "label": "육아휴직 급여 지급률·월 상한(일반)",
+      "sourceName": "국가법령정보센터 - 고용보험법 제70조, 고용보험법 시행령 제95조(육아휴직 급여)",
+      "sourceUrl": null,
+      "baseYear": 2026,
+      "verifiedAt": null
+    },
+    "parental-leave.benefitFloor": {
+      "label": "육아휴직 급여 하한액",
+      "sourceName": "국가법령정보센터 - 고용보험법 제70조, 고용보험법 시행령 제95조(육아휴직 급여)",
+      "sourceUrl": null,
+      "baseYear": 2026,
+      "verifiedAt": null
+    },
+    "parental-leave.parents66": {
+      "label": "6+6 부모육아휴직제 월 상한",
+      "sourceName": "국가법령정보센터 - 고용보험법 시행령 제95조의3(6+6 부모육아휴직제)",
+      "sourceUrl": null,
+      "baseYear": 2026,
+      "verifiedAt": null
+    },
+    "parental-leave.singleParent": {
+      "label": "한부모 육아휴직 급여 월 상한",
+      "sourceName": "찾기쉬운 생활법령정보 - 육아휴직 급여",
+      "sourceUrl": "https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=1380&ccfNo=2&cciNo=1&cnpClsNo=2",
+      "baseYear": 2026,
+      "verifiedAt": null
+    },
+    "parental-leave.eligibility": {
+      "label": "수급 요건·신청 기한",
+      "sourceName": "고용24 - 육아휴직급여 제도안내",
+      "sourceUrl": null,
+      "baseYear": 2026,
+      "verifiedAt": null
+    },
+    "retirement-pay.eligibility": {
+      "label": "퇴직금 지급 요건",
+      "sourceName": "국가법령정보센터 - 근로자퇴직급여 보장법 제4조·제8조",
+      "sourceUrl": null,
+      "baseYear": 2026,
+      "verifiedAt": null
+    },
+    "retirement-pay.severancePayFormula": {
+      "label": "퇴직금 산정 공식",
+      "sourceName": "국가법령정보센터 - 근로자퇴직급여 보장법 제4조·제8조",
+      "sourceUrl": null,
+      "baseYear": 2026,
+      "verifiedAt": null
+    },
+    "retirement-pay.retirementTax": {
+      "label": "퇴직소득세(근속연수공제·환산급여공제·세율)",
+      "sourceName": "국세청 - 퇴직소득세 계산방법",
+      "sourceUrl": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=6444&cntntsId=7880",
+      "baseYear": 2026,
+      "verifiedAt": null
+    },
+    "retirement-pay.localIncomeTax": {
+      "label": "지방소득세(퇴직소득분)",
+      "sourceName": "국가법령정보센터 - 지방세법 제91조·제92조",
+      "sourceUrl": null,
+      "baseYear": 2026,
+      "verifiedAt": null
+    },
+    "retirement-pay.irpMandatoryTransfer": {
+      "label": "IRP(개인형 퇴직연금) 이전 의무",
+      "sourceName": "근로자퇴직급여 보장법 제9조제2항(퇴직금의 지급 등)",
+      "sourceUrl": null,
+      "baseYear": 2026,
+      "verifiedAt": null
+    },
+    "youth-deposit.eligibility": {
+      "label": "지원 대상(나이·소득·보증금·월세 기준)",
+      "sourceName": "서울주거포털 사업개요(청년임차보증금), SH서울주택도시공사·청년몽땅정보통·공동체주택플랫폼(soco) 청년 임차보증금 이자지원 안내",
+      "sourceUrl": null,
+      "baseYear": 2026,
+      "verifiedAt": null
+    },
+    "youth-deposit.loan": {
+      "label": "대출 한도",
+      "sourceName": "하나은행 - 서울특별시 청년 임차보증금대출 상품안내",
+      "sourceUrl": "https://www.kebhana.com/cont/mall/mall08/mall0802/mall080201/1465824_115194.jsp",
+      "baseYear": 2026,
+      "verifiedAt": null
+    },
+    "youth-deposit.interestSubsidy": {
+      "label": "서울시 이자 지원 금리·예시 은행 금리",
+      "sourceName": "하나은행 - 서울특별시 청년 임차보증금대출 상품안내",
+      "sourceUrl": "https://www.kebhana.com/cont/mall/mall08/mall0802/mall080201/1465824_115194.jsp",
+      "baseYear": 2026,
+      "verifiedAt": null
+    }
+  },
+  "calculators": {
+    "calc-eitc": ["constants.eitc"],
+    "calc-median-income": ["constants.medianIncome2026", "constants.medianIncomeBenefitRatios2026"],
+    "calc-minimum-wage": ["constants.minimumWage"],
+    "calc-unemployment": ["constants.unemployment"],
+    "calc-net-salary": ["income-tax.insurance", "income-tax.wageDeduction", "income-tax.basicDeductionPerPerson", "income-tax.incomeTaxBrackets", "income-tax.wageIncomeTaxCredit", "income-tax.localIncomeTax"],
+    "calc-tax-refund": ["income-tax.wageDeduction", "income-tax.basicDeductionPerPerson", "income-tax.incomeTaxBrackets", "income-tax.wageIncomeTaxCredit"],
+    "calc-parental-leave": ["parental-leave.general", "parental-leave.benefitFloor", "parental-leave.parents66", "parental-leave.singleParent", "parental-leave.eligibility"],
+    "calc-retirement-pay": ["retirement-pay.eligibility", "retirement-pay.severancePayFormula", "retirement-pay.retirementTax", "retirement-pay.localIncomeTax", "retirement-pay.irpMandatoryTransfer"],
+    "calc-youth-deposit": ["youth-deposit.eligibility", "youth-deposit.loan", "youth-deposit.interestSubsidy"]
+  }
+}
