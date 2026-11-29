@@ -9,7 +9,7 @@
   <meta property="og:title" content="혜택on — 내가 받을 수 있는 혜택, 30초면 확인">
   <meta property="og:description" content="자가진단으로 내가 받을 수 있는 혜택을 30초 만에 확인하세요.">
   <meta property="og:type" content="website">
-  <link rel="stylesheet" href="style.css?v=20260916">
+  <link rel="stylesheet" href="style.css?v=20261201">
   <link rel="canonical" href="https://benefitson.org/">
   <meta property="og:url" content="https://benefitson.org/">
   <meta property="og:image" content="https://benefitson.org/og-image.png">
@@ -83,6 +83,7 @@
           <li><a href="pages/living-medical">생활·의료</a></li>
           <li><a href="pages/senior-pension">노후·연금</a></li>
           <li><a href="pages/special-support">장애·보훈·다문화</a></li>
+          <li><a href="pages/articles">정리글</a></li>
           <li><a href="pages/calculators">계산기</a></li>
           <li><a href="pages/small-business">소상공인</a></li>
         </ul>
@@ -101,10 +102,11 @@
     <a href="pages/living-medical"><span class="m-icon">🏥</span>생활·의료</a>
     <a href="pages/senior-pension"><span class="m-icon">👴</span>노후·연금</a>
     <a href="pages/special-support"><span class="m-icon">🤝</span>장애·보훈·다문화</a>
+    <a href="pages/articles"><span class="m-icon">📚</span>정리글</a>
     <a href="pages/calculators"><span class="m-icon">🧮</span>계산기</a>
     <a href="pages/small-business"><span class="m-icon">🏪</span>소상공인</a>
     <a href="pages/about"><span class="m-icon">ℹ️</span>사이트 소개</a>
-    <a href="pages/contact"><span class="m-icon">📧</span>광고문의</a>
+    <a href="pages/contact"><span class="m-icon">📧</span>문의하기</a>
   </nav>
 
   <!-- ======================== HERO (LIGHT, CENTERED) ======================== -->
@@ -114,7 +116,7 @@
     </video>
     <div class="container">
       <div class="hero-center">
-        <div class="hero-badge-green">● 2026년 최신 정책 반영</div>
+        <div class="hero-badge-green">● 공식 원문 대조 · 확인일 표시</div>
         <h1 class="hero-title">개인도 사장님도, <span class="highlight">30초면 확인</span></h1>
         <p class="hero-sub">나이·소득·가구 형태부터 사업 지역·업종까지, 받을 수 있는 정부지원금을 바로 알려드려요</p>
 
@@ -232,9 +234,19 @@
 
   <div class="adfit-slot"></div>
 
-  <!-- AUTOGEN:SEASONAL:START — data/home-cards.json 의 seasonal 로 scripts/build-pages.js 가 생성. 직접 편집하지 말 것 -->
-  <div id="seasonal-banner"><section class="seasonal-section"><div class="container"><div class="seasonal-dark"><div class="seasonal-content"><span class="seasonal-tag">이달의 추천 정보</span><h3 class="seasonal-title">양육비 선지급, 10월 29일부터 소득기준이 사라져요</h3><p class="seasonal-desc">중위소득 150%를 넘는다고 신청을 포기했다면 다시 확인해보세요. 아직 정부24·양육비이행관리원 공식 페이지에는 반영 전이라, 신청 전 1644-6621로 실제 폐지 여부를 확인하는 게 안전해요.</p></div><a href="https://benefitson.org/pages/policy-138300000065" class="seasonal-cta">양육비 선지급 지원 자세히 보기</a></div></div></section></div>
-  <!-- AUTOGEN:SEASONAL:END -->
+  <!-- AUTOGEN:RECENT_UPDATES:START — data/updates.json 최신 3건으로 scripts/build-pages.js 가 생성. 직접 편집하지 말 것 -->
+  <section class="page-section articles-section" id="recent-updates">
+    <div class="container">
+      <h2 class="section-title">최근 업데이트</h2>
+      <ul class="article-list">
+        <li class="article-list-item"><a href="/pages/articles">2026.11.29 · [보강] 정리글 모음 페이지 신설, 메뉴·홈에서 정리글 목록 보기 개선</a></li>
+        <li class="article-list-item"><a href="/pages/calc-net-salary">2026.11.29 · [정정] 계산기 기준 카드의 법령 조문 표기 정정</a></li>
+        <li class="article-list-item"><a href="/pages/calculators">2026.11.29 · [보강] 계산기 기준·확인일 표시, 업데이트 기록 페이지 신설</a></li>
+      </ul>
+      <a href="pages/updates" class="article-list-more">업데이트 기록 전체 보기 →</a>
+    </div>
+  </section>
+  <!-- AUTOGEN:RECENT_UPDATES:END -->
 
   <!-- ======================== AD ======================== -->
   <div class="container ad-wrap ad-pending">
@@ -262,7 +274,7 @@
               <span>₩</span>
             </div>
             <h3 class="calc-main-title">최저임금 월급 계산기</h3>
-            <p class="calc-main-desc">2026년 시급 기준, 209시간 월급으로 환산해서 바로 확인하세요. 가장 많이 찾는 계산기에요.</p>
+            <p class="calc-main-desc">시급과 하루 근무시간·주 근무일수를 넣으면 주휴수당을 포함한 월급으로 환산해요. 가장 많이 찾는 계산기에요.</p>
             <a href="pages/calc-minimum-wage" class="calc-main-link">바로 계산하기 →</a>
           </div>
           <div class="calc-main-card">
@@ -270,7 +282,7 @@
               <span>📑</span>
             </div>
             <h3 class="calc-main-title">연말정산 환급 계산기</h3>
-            <p class="calc-main-desc">올해 환급받을 금액을 미리 확인해보세요.</p>
+            <p class="calc-main-desc">연봉·부양가족 수·카드 사용액·공제 항목을 넣으면 예상 환급액(또는 추가 납부액)을 미리 계산해요.</p>
             <a href="pages/calc-tax-refund" class="calc-main-link">바로 계산하기 →</a>
           </div>
         </div>
@@ -280,34 +292,50 @@
             <div class="calc-sub-icon orange-light">🔥</div>
             <div>
               <div class="calc-sub-title">실수령액 계산기</div>
-              <div class="calc-sub-desc">연봉 입력하면 4대보험·세금 빼고 실제 받는 돈</div>
+              <div class="calc-sub-desc">연봉(또는 월급)·부양가족 수로 4대보험·세금 뺀 월 실수령액 계산</div>
             </div>
           </a>
           <a href="pages/calc-youth-deposit" class="calc-sub-card">
             <div class="calc-sub-icon gray-light">🏘️</div>
             <div>
               <div class="calc-sub-title">서울시 청년 임차보증금 계산기</div>
-              <div class="calc-sub-desc">서울시 지원 기준으로 예상 대출금과 이자를 확인해보세요</div>
+              <div class="calc-sub-desc">보증금·나이·소득·무주택 세대주 여부로 예상 대출 가능금액과 이자 계산</div>
             </div>
           </a>
           <a href="pages/calc-unemployment" class="calc-sub-card">
             <div class="calc-sub-icon blue-light">📋</div>
             <div>
               <div class="calc-sub-title">실업급여 계산기</div>
-              <div class="calc-sub-desc">고용보험 가입기간 입력하고 수급액 확인</div>
+              <div class="calc-sub-desc">평균 월급·가입기간·나이·퇴직 사유로 하루 수급액과 수급 기간 계산</div>
             </div>
           </a>
           <a href="pages/calc-eitc" class="calc-sub-card">
             <div class="calc-sub-icon green-light">🏠</div>
             <div>
               <div class="calc-sub-title">근로장려금 계산기</div>
-              <div class="calc-sub-desc">소득·재산 기준으로 지급액 자동 산출</div>
+              <div class="calc-sub-desc">가구 유형·연간 총소득으로 예상 지급액 계산 (재산 기준은 미반영)</div>
             </div>
           </a>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- AUTOGEN:RECENT_ARTICLES:START — 정리글(menu-assignment.json articles + 글 제목·날짜) 최신 5개로 scripts/build-pages.js 가 생성. 직접 편집하지 말 것 -->
+  <section class="page-section articles-section" id="recent-articles">
+    <div class="container">
+      <h2 class="section-title">최근 정리글</h2>
+      <ul class="article-list">
+        <li class="article-list-item"><a href="pages/article-eitc">2026 근로장려금 신청 방법 — 자격요건·소득기준·지급일정 총정리</a><span class="article-list-date">2026.11.29 업데이트</span></li>
+        <li class="article-list-item"><a href="pages/article-parental-leave">2026 육아휴직 급여 계산법 — 개월별 지급액, 최대 얼마?</a><span class="article-list-date">2026.11.29 업데이트</span></li>
+        <li class="article-list-item"><a href="pages/article-infertility-treatment-leave">난임치료휴가 2026 — 유급 4일 확대와 급여 신청 방법</a><span class="article-list-date">2026.11.29 업데이트</span></li>
+        <li class="article-list-item"><a href="pages/article-welfare-auto-application">복지급여 신청 방식이 바뀝니다 — 아동수당·부모급여·기초연금 자동 지급 정리</a><span class="article-list-date">2026.10.07 업데이트</span></li>
+        <li class="article-list-item"><a href="pages/article-youth-rent">2026 청년월세 지원 완벽 정리 — 자격, 서류, 신청 방법까지</a><span class="article-list-date">2026.09.30 업데이트</span></li>
+      </ul>
+      <a href="pages/articles" class="article-list-more">정리글 모음 보기 →</a>
+    </div>
+  </section>
+  <!-- AUTOGEN:RECENT_ARTICLES:END -->
 
   <div class="container">
     <a href="pages/small-business" class="tools-promo-bar">
@@ -336,8 +364,10 @@
       © 2026 혜택on, 본 사이트의 정보는 참고용이며, 정확한 내용은 정부24·복지로 등 공식 사이트에서 확인하세요.</span>
       <div class="footer-simple-links">
         <a href="pages/about">사이트 소개</a>
+        <a href="pages/contact">문의하기</a>
         <a href="pages/privacy">개인정보처리방침</a>
-        <a href="pages/contact">광고문의</a>
+        <a href="pages/updates">업데이트 기록</a>
+        <a href="pages/articles">정리글 모음</a>
       </div>
     </div>
   </footer>

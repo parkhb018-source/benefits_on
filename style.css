@@ -1694,7 +1694,8 @@ ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
 
 .footer-simple-links {
   display: flex;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 6px 16px;
   flex-shrink: 0;
 }
 
@@ -1745,3 +1746,18 @@ ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
   margin-bottom: 16px;
 }
 .policy-data-badge strong { color: #1B5E20; font-weight: 700; }
+
+/* ===========================
+   정리글 목록 — 메뉴 페이지 "자세히 알아보기"·정리글 모음·홈 공용 (scripts/build-pages.js 가 생성)
+   한 줄: 제목(링크) + 날짜. 좁은 화면에서는 날짜가 다음 줄로 내려가 겹치지 않는다.
+   =========================== */
+ul.article-list { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--border); }
+ul.article-list li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; margin: 0; padding: 12px 2px; border-bottom: 1px solid var(--border); font-size: 15px; line-height: 1.55; }
+ul.article-list a { flex: 1 1 280px; min-width: 0; color: var(--text-primary); font-weight: 600; word-break: keep-all; overflow-wrap: break-word; }
+ul.article-list a:hover { color: var(--primary); text-decoration: underline; }
+.article-list-date { flex-shrink: 0; font-size: 13px; color: var(--text-muted); white-space: nowrap; }
+.article-list-more { display: inline-block; margin-top: 14px; font-size: 14px; font-weight: 600; color: var(--primary); }
+.article-list-more:hover { text-decoration: underline; }
+.inner-wrap.menu-articles { padding-top: 32px; } /* pages.css 의 .inner-wrap padding 보다 우선 */
+.page-content h2[id] { scroll-margin-top: 80px; }
+.page-content h2 + ul.article-list { margin-top: 0; border-top: 0; }

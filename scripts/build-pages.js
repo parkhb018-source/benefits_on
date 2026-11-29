@@ -15,11 +15,16 @@
  *
  * 마커:
  *   pages/*.html : <!-- AUTOGEN:POLICY_CARDS:START --> ... <!-- AUTOGEN:POLICY_CARDS:END -->
- *                  <!-- AUTOGEN:GUIDE_CARDS:START --> ... <!-- AUTOGEN:GUIDE_CARDS:END -->
- *   index.html   : <!-- AUTOGEN:HOME_CARDS:START --> ... <!-- AUTOGEN:HOME_CARDS:END -->
- *                  <!-- AUTOGEN:SEASONAL:START --> ... <!-- AUTOGEN:SEASONAL:END -->
+ *                  <!-- AUTOGEN:GUIDE_CARDS:START --> ... <!-- AUTOGEN:GUIDE_CARDS:END -->   ("[메뉴] 지원, 자세히 알아보기" 정리글 목록)
+ *   index.html   : <!-- AUTOGEN:RECENT_UPDATES:START --> ... <!-- AUTOGEN:RECENT_UPDATES:END -->   (data/updates.json 최신 3건)
+ *                  <!-- AUTOGEN:RECENT_ARTICLES:START --> ... <!-- AUTOGEN:RECENT_ARTICLES:END --> (최근 정리글 5개)
+ *   pages/articles.html : <!-- AUTOGEN:ARTICLES_HUB:START --> ... <!-- AUTOGEN:ARTICLES_HUB:END --> (정리글 모음)
  *   pages/calc-*.html : <!-- AUTOGEN:CALC_BASIS:START --> ... <!-- AUTOGEN:CALC_BASIS:END -->   (data/value-sources.json)
  *   pages/updates.html : <!-- AUTOGEN:UPDATES_LIST:START --> ... <!-- AUTOGEN:UPDATES_LIST:END --> (data/updates.json)
+ *
+ * 정리글 목록의 유일한 기준: menu-assignment.json 의 articles(slug·menu) + 글 HTML 의 제목(<h1 class="article-h1">)·날짜.
+ * 글의 보이는 날짜("업데이트 <strong>YYYY.MM.DD</strong>")와 JSON-LD dateModified 가 다르면 빌드 실패.
+ * sitemap.xml 의 정리글 lastmod 는 그 글의 dateModified 로 맞추고, 빠진 글은 자동으로 추가한다.
  */
 
 'use strict';
@@ -36,8 +41,13 @@ const PAGES_DIR = path.join(ROOT, 'pages');
    kind="tool"(계산기·소상공인)은 도구 전용 탭이라 아래 TOOL_TAB_ALLOW 가드만 적용한다. */
 const MENU_ASSIGNMENT_FILE = 'menu-assignment.json';
 
-/* 메뉴 페이지 가이드(글) 카드 중 항상 보이는 개수. 나머지는 <details> "더 보기" 로 접힌다. */
-const GUIDE_VISIBLE_COUNT = 3;
+/* 메뉴 페이지 "자세히 알아보기" 목록: 글이 ARTICLE_LIST_MAX 개 이하면 전부 보이고,
+   넘으면 최근 ARTICLE_LIST_SHOWN 개 + "정리글 모음에서 전체 보기 →" 링크. */
+const ARTICLE_LIST_MAX = 10;
+const ARTICLE_LIST_SHOWN = 8;
+/* 홈 "최근 정리글"·"최근 업데이트" 개수 */
+const HOME_RECENT_ARTICLES = 5;
+const HOME_RECENT_UPDATES = 3;
 
 /* 정책 목록 대상 필터 — data/benefit-conditions.json 의 공식 나이 조건(type:"age", value:[시작, 끝])으로 분류한다.
    규칙 숫자는 여기 한 곳에서만 바꾼다. 한 정책이 여러 대상에 걸릴 수 있고, 나이 조건이 없으면 어느 대상에도 안 걸린다.
@@ -169,7 +179,8 @@ function sortByLastUpdatedDesc(items, getKey) {
 
 /* 신규 항목 최상단 규칙: addedAt(YYYY-MM-DD)이 있는 항목은 기준선(addedAt=null)보다 항상 위,
    그들끼리는 최신 날짜가 위, 같은 날짜면 배정 파일에 나중에 적은 것이 위(만료 없음).
-   기준선 항목의 순서는 baselineOrder 에 맡긴다 — 정책은 기존 sortByLastUpdatedDesc, 글은 배정 파일 순서.
+   기준선 항목의 순서는 baselineOrder 에 맡긴다 — 정책은 기존 sortByLastUpdatedDesc.
+   (정리글 목록은 이 규칙을 쓰지 않고 업데이트 날짜 최신순 — sortArticlesByDate.)
    entries: [{ item, addedAt, fileIndex }] */
 function orderNewOnTop(entries, baselineOrder) {
   const fresh = entries.filter((e) => e.addedAt)
@@ -245,9 +256,9 @@ function renderCategoryInner(menu, entries, policyTargets) {
   );
 }
 
-/* ── 메뉴 페이지 글(가이드) 카드 ───────────────────────────── */
+/* ── 정리글 목록 (메뉴 페이지·정리글 모음·홈·sitemap 공용) ─────── */
 
-/* pages/article-*.html 에서 카드에 쓸 제목(h1)·업데이트 날짜를 읽는다. */
+/* pages/article-*.html 에서 제목(h1)·보이는 업데이트 날짜·JSON-LD dateModified 를 읽는다. */
 function readArticleMeta(slug) {
   const html = fs.readFileSync(path.join(PAGES_DIR, slug + '.html'), 'utf8');
   const h1 = html.match(/<h1 class="article-h1">([\s\S]*?)<\/h1>/);
@@ -255,47 +266,162 @@ function readArticleMeta(slug) {
     ? h1[1].replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
     : '';
   const upd = html.match(/업데이트 <strong>(\d{4}\.\d{2}\.\d{2})<\/strong>/);
-  return { title, date: upd ? upd[1] : '' };
+  const dm = html.match(/"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})/);
+  return { title, date: upd ? upd[1] : '', dateModified: dm ? dm[1] : '' };
 }
 
-/* 글 카드 순서: 신규(addedAt) 최상단, 기준선은 배정 파일에 적은 순서 그대로. */
-function orderMenuArticles(entries) {
-  return orderNewOnTop(entries, (base) => base.slice().sort((a, b) => a.fileIndex - b.fileIndex));
-}
-
-function renderGuideInner(entries) {
-  if (!entries.length) return '';
-  const cards = orderMenuArticles(entries).map((e) => {
-    const meta = readArticleMeta(e.item.slug);
-    if (!meta.title) fail(e.item.slug + '.html 에서 <h1 class="article-h1"> 제목을 찾지 못했습니다.');
-    const addedAttr = e.addedAt ? ' data-added="' + esc(e.addedAt) + '"' : '';
-    return '          <a href="' + esc(e.item.slug) + '" class="article-card"' + addedAttr + '>' +
-      '<span class="art-tag tag-guide">가이드</span>' +
-      '<h3 class="art-title">' + esc(meta.title) + '</h3>' +
-      (meta.date ? '<p class="art-date">' + esc(meta.date) + ' 업데이트</p>' : '') +
-      '</a>';
+/* 배정표(articlesByMenu)의 모든 정리글을 한 번 모은다: { slug, title, menu, menuSlug, date(YYYY.MM.DD), iso(YYYY-MM-DD), fileIndex }.
+   제목이 없거나, 날짜를 못 찾거나, 보이는 날짜와 JSON-LD dateModified 가 다르면 빌드 실패. */
+function collectArticles(policyMenus, articlesByMenu) {
+  const errors = [];
+  const list = [];
+  policyMenus.forEach((m) => {
+    (articlesByMenu[m.name] || []).forEach((e) => {
+      const slug = e.item.slug;
+      const meta = readArticleMeta(slug);
+      if (!meta.title) errors.push(slug + '.html: <h1 class="article-h1"> 제목을 찾지 못함');
+      if (!meta.date) errors.push(slug + '.html: 보이는 날짜("업데이트 <strong>YYYY.MM.DD</strong>")를 찾지 못함');
+      if (!meta.dateModified) errors.push(slug + '.html: JSON-LD "dateModified" 를 찾지 못함');
+      if (meta.date && meta.dateModified && meta.date.replace(/\./g, '-') !== meta.dateModified) {
+        errors.push(slug + '.html: 보이는 날짜 ' + meta.date + ' 와 JSON-LD dateModified ' + meta.dateModified + ' 가 다름');
+      }
+      list.push({ slug, title: meta.title, menu: m.name, menuSlug: m.slug, date: meta.date, iso: meta.dateModified, fileIndex: e.fileIndex });
+    });
   });
-  // 처음 GUIDE_VISIBLE_COUNT 개(= 맨 위 = 최신)는 항상 보이고, 나머지는 <details> 로 접는다(JS 없음).
-  const visible = cards.slice(0, GUIDE_VISIBLE_COUNT);
-  const folded = cards.slice(GUIDE_VISIBLE_COUNT);
-  const more = folded.length
-    ? '      <details class="guide-more">\n' +
-      '        <summary><span class="guide-more-label-closed">가이드 ' + folded.length + '개 더 보기</span>' +
-      '<span class="guide-more-label-open">접기</span></summary>\n' +
-      '        <div class="articles-grid">\n' +
-      folded.map((c) => '  ' + c).join('\n') + '\n' +
-      '        </div>\n' +
-      '      </details>\n'
+  if (errors.length) fail('정리글 제목·날짜 검사 실패 (' + errors.length + '건):\n  - ' + errors.join('\n  - '));
+  return list;
+}
+
+/* 정리글 순서: 업데이트 날짜 최신순, 같은 날짜면 배정표 순서. */
+function sortArticlesByDate(list) {
+  return list.slice().sort((a, b) => (a.iso !== b.iso ? (a.iso < b.iso ? 1 : -1) : a.fileIndex - b.fileIndex));
+}
+
+/* 목록 한 줄: 제목(링크) + "YYYY.MM.DD 업데이트". hrefPrefix 는 페이지 위치에 맞춘 경로 앞부분. */
+function renderArticleListItem(a, hrefPrefix, indent) {
+  return indent + '<li class="article-list-item"><a href="' + esc(hrefPrefix + a.slug) + '">' + esc(a.title) + '</a>' +
+    '<span class="article-list-date">' + esc(a.date) + ' 업데이트</span></li>';
+}
+
+/* 메뉴 페이지 "[메뉴] 지원, 자세히 알아보기" (AUTOGEN:GUIDE_CARDS). 0개면 섹션 자체를 만들지 않는다. */
+function menuListShownCount(n) {
+  return n > ARTICLE_LIST_MAX ? ARTICLE_LIST_SHOWN : n;
+}
+
+function renderGuideInner(menu, articles) {
+  if (!articles.length) return '';
+  const sorted = sortArticlesByDate(articles);
+  const shown = sorted.slice(0, menuListShownCount(sorted.length));
+  const more = shown.length < sorted.length
+    ? '      <a href="articles#' + esc(sorted[0].menuSlug) + '" class="article-list-more">정리글 모음에서 전체 보기 →</a>\n'
     : '';
   return (
-    '    <div class="inner-wrap guide-cards">\n' +
-    '      <h2 class="section-title">이 분야 가이드 (' + cards.length + ')</h2>\n' +
-    '      <div class="articles-grid">\n' +
-    visible.join('\n') + '\n' +
-    '      </div>\n' +
+    '    <section class="inner-wrap menu-articles">\n' +
+    '      <h2 class="section-title">' + esc(menu.name) + ' 지원, 자세히 알아보기</h2>\n' +
+    '      <ul class="article-list">\n' +
+    shown.map((a) => renderArticleListItem(a, '', '        ')).join('\n') + '\n' +
+    '      </ul>\n' +
     more +
-    '    </div>'
+    '    </section>'
   );
+}
+
+/* 정리글 모음 (pages/articles.html, AUTOGEN:ARTICLES_HUB): 메뉴 순서대로 분야별 묶음, 0개 분야는 생략. */
+function renderArticlesHubInner(policyMenus, allArticles) {
+  return policyMenus
+    .map((m) => ({ m, list: sortArticlesByDate(allArticles.filter((a) => a.menu === m.name)) }))
+    .filter((g) => g.list.length)
+    .map((g) =>
+      '      <h2 id="' + esc(g.m.slug) + '"><a href="' + esc(g.m.slug) + '">' + esc(g.m.name) + '</a> (' + g.list.length + ')</h2>\n' +
+      '      <ul class="article-list">\n' +
+      g.list.map((a) => renderArticleListItem(a, '', '        ')).join('\n') + '\n' +
+      '      </ul>')
+    .join('\n');
+}
+
+function renderArticlesHubPage(policyMenus, allArticles, report) {
+  const file = path.join(PAGES_DIR, 'articles.html');
+  if (!fs.existsSync(file)) fail('pages/articles.html 이 없습니다.');
+  const raw = fs.readFileSync(file, 'utf8');
+  const eol = detectEol(raw);
+  const next = replaceBetweenMarkers(raw.split('\r\n').join('\n'), 'ARTICLES_HUB', renderArticlesHubInner(policyMenus, allArticles));
+  if (next === null) fail('AUTOGEN:ARTICLES_HUB 마커 없음 — pages/articles.html');
+  const rendered = (next.match(/<li class="article-list-item">/g) || []).length;
+  if (rendered !== allArticles.length) fail('정리글 모음 글 수 불일치: 렌더 ' + rendered + ' vs 배정 ' + allArticles.length);
+  writeIfChanged(file, eol === '\r\n' ? next.split('\n').join('\r\n') : next, report);
+  console.log('[build-pages] 정리글 모음 ' + allArticles.length + '개 생성 (pages/articles.html)');
+}
+
+/* 홈 "최근 정리글" (index.html, AUTOGEN:RECENT_ARTICLES) */
+function renderRecentArticlesInner(allArticles) {
+  const recent = sortArticlesByDate(allArticles).slice(0, HOME_RECENT_ARTICLES);
+  return (
+    '  <section class="page-section articles-section" id="recent-articles">\n' +
+    '    <div class="container">\n' +
+    '      <h2 class="section-title">최근 정리글</h2>\n' +
+    '      <ul class="article-list">\n' +
+    recent.map((a) => renderArticleListItem(a, 'pages/', '        ')).join('\n') + '\n' +
+    '      </ul>\n' +
+    '      <a href="pages/articles" class="article-list-more">정리글 모음 보기 →</a>\n' +
+    '    </div>\n' +
+    '  </section>'
+  );
+}
+
+/* 홈 "최근 업데이트" (index.html, AUTOGEN:RECENT_UPDATES): updates.json 최신 3건, 각 항목 pages 의 첫 페이지로 링크. */
+function renderRecentUpdatesInner(updates) {
+  const items = updates.slice(0, HOME_RECENT_UPDATES).map((u) =>
+    '        <li class="article-list-item"><a href="' + esc(u.pages[0]) + '">' +
+    esc(u.date.replace(/-/g, '.')) + ' · [' + esc(u.type) + '] ' + esc(u.title) + '</a></li>');
+  return (
+    '  <section class="page-section articles-section" id="recent-updates">\n' +
+    '    <div class="container">\n' +
+    '      <h2 class="section-title">최근 업데이트</h2>\n' +
+    '      <ul class="article-list">\n' +
+    items.join('\n') + '\n' +
+    '      </ul>\n' +
+    '      <a href="pages/updates" class="article-list-more">업데이트 기록 전체 보기 →</a>\n' +
+    '    </div>\n' +
+    '  </section>'
+  );
+}
+
+/* sitemap.xml 정리글 검사: 배정된 글의 lastmod 를 그 글의 dateModified 로 맞추고, 빠진 글은 추가한다.
+   (그 밖의 페이지 lastmod 는 건드리지 않는다 — 내용을 실제로 바꾼 Phase 에서 손으로 고친다.) */
+function syncSitemapArticles(allArticles, report) {
+  const sitemapFile = path.join(ROOT, 'sitemap.xml');
+  if (!fs.existsSync(sitemapFile)) fail('sitemap.xml 이 없습니다.');
+  const raw = fs.readFileSync(sitemapFile, 'utf8');
+  const eol = detectEol(raw);
+  let work = raw.split('\r\n').join('\n');
+  const fixed = [];
+  const added = [];
+  allArticles.forEach((a) => {
+    const lineRe = new RegExp('(  <url><loc>' + SITE_URL.replace(/\./g, '\\.') + '/pages/' + a.slug + '</loc><lastmod>)([^<]*)(</lastmod>[^\\n]*\\n)');
+    const m = work.match(lineRe);
+    if (m) {
+      if (m[2] !== a.iso) {
+        work = work.replace(lineRe, '$1' + a.iso + '$3');
+        fixed.push(a.slug + ' ' + m[2] + ' → ' + a.iso);
+      }
+    } else {
+      const line = '  <url><loc>' + SITE_URL + '/pages/' + a.slug + '</loc><lastmod>' + a.iso +
+        '</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>\n';
+      // 기존 정리글 줄 묶음의 맨 뒤에 넣는다(없으면 </urlset> 앞).
+      const lastArticle = Array.from(work.matchAll(/  <url><loc>[^<]*\/pages\/article-[^<]*<\/loc>[^\n]*\n/g)).pop();
+      if (lastArticle) {
+        const at = lastArticle.index + lastArticle[0].length;
+        work = work.slice(0, at) + line + work.slice(at);
+      } else {
+        work = work.replace('</urlset>', line + '</urlset>');
+      }
+      added.push(a.slug);
+    }
+  });
+  writeIfChanged(sitemapFile, eol === '\r\n' ? work.split('\n').join('\r\n') : work, report);
+  console.log('[build-pages] sitemap 정리글 검사: ' + allArticles.length + '개 — lastmod 맞춤 ' + fixed.length + '건, 추가 ' + added.length + '건');
+  fixed.forEach((s) => console.log('  · lastmod ' + s));
+  added.forEach((s) => console.log('  · 추가 ' + s));
 }
 
 /* ── 메뉴 배정 로드·검증 ─────────────────────────────────── */
@@ -439,24 +565,6 @@ function renderHomeCardsInner(homeData, sourceUrlToDetailUrl) {
     .filter((s) => s.visible !== false);
   const blocks = sections.map((s) => renderHomeSection(s, sourceUrlToDetailUrl)).join('\n');
   return '  <div id="home-cards">\n' + blocks + '\n  </div>';
-}
-
-function renderSeasonalInner(homeData) {
-  const s = homeData.seasonal;
-  if (!s || s.visible === false) {
-    // visible=false → 배너 영역을 비운다 (지시 3)
-    return '  <div id="seasonal-banner"></div><!-- seasonal.visible=false -->';
-  }
-  return (
-    '  <div id="seasonal-banner"><section class="seasonal-section"><div class="container">' +
-    '<div class="seasonal-dark"><div class="seasonal-content">' +
-    '<span class="seasonal-tag">' + esc(s.tag) + '</span>' +
-    '<h3 class="seasonal-title">' + esc(s.title) + '</h3>' +
-    '<p class="seasonal-desc">' + esc(s.desc) + '</p>' +
-    '</div>' +
-    '<a href="' + esc(s.link) + '" class="seasonal-cta">' + esc(s.linkText) + '</a>' +
-    '</div></div></section></div>'
-  );
 }
 
 /* ── 파일 쓰기 (변경 없으면 skip) ───────────────────────── */
@@ -1276,8 +1384,9 @@ function loadUpdates() {
     if (typeof u.summary !== 'string' || !u.summary.trim()) errors.push(at + ': summary 가 비어 있음');
     if (!Array.isArray(u.pages) || !u.pages.length) errors.push(at + ': pages 는 비어 있지 않은 배열');
     else u.pages.forEach((p) => {
+      if (p === '/') return; // 홈(index.html)
       const m = typeof p === 'string' && p.match(/^\/pages\/([a-z0-9-]+)$/);
-      if (!m) errors.push(at + ': pages 경로 형식 오류 "' + p + '" (예: /pages/calc-eitc)');
+      if (!m) errors.push(at + ': pages 경로 형식 오류 "' + p + '" (예: /pages/calc-eitc, 홈은 /)');
       else if (!fs.existsSync(path.join(PAGES_DIR, m[1] + '.html'))) errors.push(at + ': pages/' + m[1] + '.html 파일이 없음');
     });
     if (u.source !== null && u.source !== undefined) {
@@ -1311,7 +1420,7 @@ function renderUpdatesInner(list) {
   return byDate.map((d) => {
     const [y, mo, da] = d.date.split('-').map(Number);
     const items = d.items.map((u) => {
-      const links = u.pages.map((p) => '<a href="' + esc(p) + '"' + LINK_STYLE + '>' + esc(pageLinkTitle(p.slice('/pages/'.length))) + '</a>').join(', ');
+      const links = u.pages.map((p) => '<a href="' + esc(p) + '"' + LINK_STYLE + '>' + esc(p === '/' ? '홈' : pageLinkTitle(p.slice('/pages/'.length))) + '</a>').join(', ');
       let src = '';
       if (u.source) {
         src = ' · 출처: ' + (u.source.url
@@ -1377,7 +1486,6 @@ function main() {
   const updates = loadUpdates();
 
   const policyData = readJson('policies.json');
-  const homeData = readJson('home-cards.json');
 
   const policies = Array.isArray(policyData.policies) ? policyData.policies : null;
   if (!policies) fail('policies.json 에 policies 배열이 없습니다.');
@@ -1417,6 +1525,11 @@ function main() {
   const { policyMenus, byMenu, articlesByMenu } = loadMenuAssignment(policies);
   const policyTargets = loadPolicyTargets(); // 대상 필터 분류 (benefit-conditions.json 나이 조건, 읽기만)
 
+  // 정리글 목록을 한 번 모은다(제목·주소·메뉴·날짜). 메뉴 목록·정리글 모음·홈·sitemap 이 모두 이것을 쓴다.
+  const allArticles = collectArticles(policyMenus, articlesByMenu);
+  const articlesByMenuName = {};
+  policyMenus.forEach((m) => { articlesByMenuName[m.name] = allArticles.filter((a) => a.menu === m.name); });
+
   // expired 경고 (지시 B)
   const expired = policies.filter((p) => p.status === 'expired');
   if (expired.length) {
@@ -1439,7 +1552,7 @@ function main() {
 
     const eol = detectEol(html);
     const list = byMenu[menu];
-    const articles = articlesByMenu[menu];
+    const articles = articlesByMenuName[menu];
 
     if (list.length === 0) {
       fail(menu + ' 메뉴 정책이 0건입니다 — ' + pageFile +
@@ -1449,7 +1562,7 @@ function main() {
     const inner = renderCategoryInner(menu, list, policyTargets);
     let replaced = replaceBetweenMarkers(html.split('\r\n').join('\n'), 'POLICY_CARDS', inner);
     if (replaced === null) fail('AUTOGEN:POLICY_CARDS 마커 없음 — ' + path.relative(ROOT, file));
-    replaced = replaceBetweenMarkers(replaced, 'GUIDE_CARDS', renderGuideInner(articles));
+    replaced = replaceBetweenMarkers(replaced, 'GUIDE_CARDS', renderGuideInner(m, articles));
     if (replaced === null) fail('AUTOGEN:GUIDE_CARDS 마커 없음 — ' + path.relative(ROOT, file));
 
     const nextText = replaced.split('\n').join(eol);
@@ -1465,9 +1578,10 @@ function main() {
       fail(pageFile + ' 카드 수 불일치: 렌더 ' + renderedCards +
         ' vs 배정 ' + list.length + '. 중단합니다.');
     }
-    const renderedGuides = (nextText.match(/class="article-card"/g) || []).length;
-    if (renderedGuides !== articles.length) {
-      fail(pageFile + ' 글 카드 수 불일치: 렌더 ' + renderedGuides + ' vs 배정 ' + articles.length + '. 중단합니다.');
+    const renderedGuides = (nextText.match(/<li class="article-list-item">/g) || []).length;
+    if (renderedGuides !== menuListShownCount(articles.length)) {
+      fail(pageFile + ' 정리글 목록 수 불일치: 렌더 ' + renderedGuides + ' vs 기대 ' + menuListShownCount(articles.length) +
+        ' (배정 ' + articles.length + '). 중단합니다.');
     }
     report.counts[menu] = renderedCards;
     report.articleCounts[menu] = renderedGuides;
@@ -1492,7 +1606,11 @@ function main() {
   renderCalcBasisPages(valueSources, report);
   renderUpdatesPage(updates, report);
 
-  // ── index.html (HOME_CARDS + SEASONAL) ──
+  // 정리글 모음 페이지 + sitemap 정리글 검사(lastmod = dateModified, 빠진 글 추가).
+  renderArticlesHubPage(policyMenus, allArticles, report);
+  syncSitemapArticles(allArticles, report);
+
+  // ── index.html (RECENT_UPDATES + RECENT_ARTICLES) ──
   const indexFile = path.join(ROOT, 'index.html');
   let indexHtml;
   try {
@@ -1510,14 +1628,13 @@ function main() {
     // index.html에서 홈카드(청년정책/신혼육아/중장년노년) 섹션을 제거했으므로
     // AUTOGEN:HOME_CARDS 블록 생성은 건너뛴다. (data/home-cards.json 의 sections 는 참고용으로만 남김)
 
-    const seasonalInner = renderSeasonalInner(homeData);
-    const afterSeasonal = replaceBetweenMarkers(work, 'SEASONAL', seasonalInner);
-    if (afterSeasonal === null) {
-      console.warn('[build-pages] 경고: AUTOGEN:SEASONAL 마커 없음, 배너 건너뜀');
-    } else {
-      work = afterSeasonal;
-      touchedIndex = true;
-    }
+    // "이달의 추천 정보"(SEASONAL) 자리는 "최근 업데이트"로 바뀌었다. data/home-cards.json 의 seasonal 은 더 이상 쓰지 않는다.
+    const afterUpdates = replaceBetweenMarkers(work, 'RECENT_UPDATES', renderRecentUpdatesInner(updates));
+    if (afterUpdates === null) fail('AUTOGEN:RECENT_UPDATES 마커 없음 — index.html');
+    const afterArticles = replaceBetweenMarkers(afterUpdates, 'RECENT_ARTICLES', renderRecentArticlesInner(allArticles));
+    if (afterArticles === null) fail('AUTOGEN:RECENT_ARTICLES 마커 없음 — index.html');
+    work = afterArticles;
+    touchedIndex = true;
 
     if (touchedIndex) {
       const nextText = work.split('\n').join(eol);

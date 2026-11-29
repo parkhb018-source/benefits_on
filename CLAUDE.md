@@ -59,6 +59,18 @@ gov24 원문(CSV·JSON)이 실제로 갱신됐을 때만 쓰는 것이고, 그 �
 164개 페이지 전체가 그 시점 내용으로 되감깁니다. 자세한 내용은 두 스크립트 상단 주석을
 참고하세요.
 
+## 정리글 추가 · 홈 자동 영역
+
+- 새 정리글 추가 = `pages/article-*.html` + `data/menu-assignment.json`의 `articles`에 1줄.
+  메뉴 페이지 "[분야] 지원, 자세히 알아보기" 목록·정리글 모음(`pages/articles.html`)·홈 "최근 정리글"·sitemap 검사는
+  `node scripts/build-pages.js`가 자동으로 한다. 글의 보이는 날짜("업데이트 <strong>YYYY.MM.DD</strong>")와
+  JSON-LD `dateModified`가 다르면 빌드가 실패한다.
+- 홈 "최근 업데이트"(최신 3건)는 `data/updates.json`에서 자동 생성된다. (`home-cards.json`의 `seasonal`은 더 이상 쓰지 않는다.)
+- sitemap lastmod: `scripts/update-sitemap.js`는 전체에 돌리지 않는다. 정리글 lastmod는 빌드가 `dateModified`로 맞춘다.
+  그 밖의 페이지는 내용을 실제로 바꾼 페이지만 배포일로 고친다(`?v=`·머리말·꼬리말만 바뀐 페이지는 제외).
+- 공통 머리말(상단 메뉴 9개·모바일 메뉴)·꼬리말(사이트 소개·문의하기·개인정보처리방침·업데이트 기록·정리글 모음)은
+  모든 페이지에 복사돼 있다. 바꿀 때는 스크립트로 일괄 교체하고 `scripts/generate-policy-pages.js` 템플릿도 같이 고친다.
+
 ## 작업 시 주의사항
 
 - 콘텐츠 언어는 **한국어**. 새 문구·UI 텍스트는 기존 톤을 따릅니다.
