@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-11-28",
-  "count": 1299,
+  "updatedAt": "2026-11-29",
+  "count": 1296,
   "items": [
     {
       "id": "PBLN_000000000128177",
@@ -23425,47 +23425,6 @@
       "source": "bizinfo"
     },
     {
-      "id": "PBLN_000000000125132",
-      "title": "[충남] 2026년 디지털품질역량강화사업 크라우드 테스팅 희망기업 모집 공고",
-      "summary": "충남테크노파크는 충남 SW 품질역량 강화를 위하여 충남 SW품질테스터단을 운영합니다. 본 테스터단은 ISTQB 국제자격 과정 교육을 이수 등 각종 테스트 관련 프로그램을 이수한 전문인력으로 구성되어있으며, 도내 기…",
-      "summaryLength": 320,
-      "agency": "충청남도",
-      "fields": [
-        "기술"
-      ],
-      "fieldMid": "기술사업화/이전/지도",
-      "sigungu": null,
-      "regionFixed": false,
-      "regionCount": 1,
-      "regionLabel": "충남",
-      "conditions": [
-        {
-          "type": "region",
-          "op": "in",
-          "value": [
-            "충남"
-          ],
-          "required": true
-        },
-        {
-          "type": "businessType",
-          "op": "in",
-          "value": [
-            "중소기업"
-          ],
-          "required": true
-        }
-      ],
-      "period": {
-        "raw": "2026-08-04 ~ 2026-11-28",
-        "start": "2026-08-04",
-        "end": "2026-11-28",
-        "always": false
-      },
-      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000125132",
-      "source": "bizinfo"
-    },
-    {
       "id": "PBLN_000000000125119",
       "title": "[전북] 2026년 산업체 애로기술 해결을 위한 기술자문 참여기업 모집 공고(지역지능화혁신인재양성사업)",
       "summary": "(재)전북테크노파크에서는「지역지능화혁신인재양성사업」의 일환으로 전북지역 산업체의 애로기술 해결을 위한 기술자문을 지원하고자 하오니 참여를 희망하는 기업은 많은 신청 바랍니다.☞ 신청일 기준 전북지역에 소재한(본사,…",
@@ -36830,61 +36789,6 @@
         "always": true
       },
       "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120715",
-      "source": "bizinfo"
-    },
-    {
-      "id": "PBLN_000000000120707",
-      "title": "2026년 구미시 스타트업 제작센터 참여기업 모집 공고",
-      "summary": "구미전자정보기술원에서는 지역 창업기업의 제품 경쟁력 강화와 사업화 촉진을 위하여 참여기업을 다음과 같이 모집하오니 많은 관심과 참여 바랍니다.☞ 구미 소재 창업기업 중 업력 7년 이내 창업기업 (신청일 기준)- 구…",
-      "summaryLength": 315,
-      "agency": "경상북도",
-      "fields": [
-        "창업"
-      ],
-      "fieldMid": "사업화지원",
-      "sigungu": "구미시",
-      "regionFixed": false,
-      "regionCount": 15,
-      "regionLabel": "전국",
-      "conditions": [
-        {
-          "type": "region",
-          "op": "in",
-          "value": [
-            "서울",
-            "부산",
-            "대구",
-            "인천",
-            "대전",
-            "울산",
-            "세종",
-            "경기",
-            "강원",
-            "충북",
-            "충남",
-            "전북",
-            "경북",
-            "경남",
-            "제주"
-          ],
-          "required": true
-        },
-        {
-          "type": "businessType",
-          "op": "in",
-          "value": [
-            "창업벤처"
-          ],
-          "required": true
-        }
-      ],
-      "period": {
-        "raw": "예산 소진시까지",
-        "start": null,
-        "end": null,
-        "always": true
-      },
-      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120707",
       "source": "bizinfo"
     },
     {
@@ -52069,61 +51973,6 @@
         "always": true
       },
       "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117634",
-      "source": "bizinfo"
-    },
-    {
-      "id": "PBLN_000000000117643",
-      "title": "2026년 예산군 로케이션 인센티브 제작지원 사업 공고",
-      "summary": "(재)충남콘텐츠진흥원에서는 영화ㆍ드라마 등 영상물 촬영 활성화를 위해 「2026 예산군 로케이션 인센티브 제작지원」을 진행하고 있습니다. 영상산업관계자들의 적극적인 관심과 많은 참여 바랍니다.☞ 2026년 예산군 …",
-      "summaryLength": 259,
-      "agency": "충청남도",
-      "fields": [
-        "경영"
-      ],
-      "fieldMid": "디자인/상품화/사업화",
-      "sigungu": "예산군",
-      "regionFixed": false,
-      "regionCount": 15,
-      "regionLabel": "전국",
-      "conditions": [
-        {
-          "type": "region",
-          "op": "in",
-          "value": [
-            "서울",
-            "부산",
-            "대구",
-            "인천",
-            "대전",
-            "울산",
-            "세종",
-            "경기",
-            "강원",
-            "충북",
-            "충남",
-            "전북",
-            "경북",
-            "경남",
-            "제주"
-          ],
-          "required": true
-        },
-        {
-          "type": "businessType",
-          "op": "in",
-          "value": [
-            "중소기업"
-          ],
-          "required": true
-        }
-      ],
-      "period": {
-        "raw": "예산 소진시까지",
-        "start": null,
-        "end": null,
-        "always": true
-      },
-      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117643",
       "source": "bizinfo"
     },
     {
