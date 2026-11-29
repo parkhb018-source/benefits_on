@@ -1564,9 +1564,9 @@ function loadUpdates() {
     if (!Array.isArray(u.pages) || !u.pages.length) errors.push(at + ': pages 는 비어 있지 않은 배열');
     else u.pages.forEach((p) => {
       if (p === '/') return; // 홈(index.html)
-      const m = typeof p === 'string' && p.match(/^\/pages\/([a-z0-9-]+)$/);
-      if (!m) errors.push(at + ': pages 경로 형식 오류 "' + p + '" (예: /pages/calc-eitc, 홈은 /)');
-      else if (!fs.existsSync(path.join(PAGES_DIR, m[1] + '.html'))) errors.push(at + ': pages/' + m[1] + '.html 파일이 없음');
+      const file = typeof p === 'string' ? updatePageFile(p) : null;
+      if (!file) errors.push(at + ': pages 경로 형식 오류 "' + p + '" (예: /pages/calc-eitc, 도구는 /pages/tools/delivery-fee-calc/, 홈은 /)');
+      else if (!fs.existsSync(file)) errors.push(at + ': ' + path.relative(ROOT, file).split(path.sep).join('/') + ' 파일이 없음');
     });
     if (u.source !== null && u.source !== undefined) {
       if (typeof u.source !== 'object' || typeof u.source.name !== 'string' || !u.source.name.trim()) errors.push(at + ': source 는 null 또는 { name, url }');
@@ -1580,12 +1580,24 @@ function loadUpdates() {
   return list;
 }
 
-/* 링크 글자: 그 페이지의 첫 <h1> 에서 "—" 앞부분. */
-function pageLinkTitle(slug) {
-  const html = fs.readFileSync(path.join(PAGES_DIR, slug + '.html'), 'utf8');
-  const m = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
+/* 업데이트 기록 pages 경로 → 파일. /pages/<slug> → pages/<slug>.html, /pages/tools/<slug>/ → pages/tools/<slug>/index.html.
+   형식이 맞지 않으면 null. */
+function updatePageFile(p) {
+  let m = p.match(/^\/pages\/([a-z0-9-]+)$/);
+  if (m) return path.join(PAGES_DIR, m[1] + '.html');
+  m = p.match(/^\/pages\/tools\/([a-z0-9-]+)\/$/);
+  if (m) return path.join(PAGES_DIR, 'tools', m[1], 'index.html');
+  return null;
+}
+
+/* 링크 글자: 그 페이지의 첫 <h1> 에서 "—" 앞부분. 도구(pages/tools/*)는 <h1> 안에 아이콘 SVG 글자가 섞여 있어 <title> 의 "—" 앞부분. */
+function pageLinkTitle(p) {
+  const file = updatePageFile(p);
+  const html = fs.readFileSync(file, 'utf8');
+  const isTool = /^\/pages\/tools\//.test(p);
+  const m = isTool ? html.match(/<title>([\s\S]*?)<\/title>/) : html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
   const text = m ? m[1].replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').split('—')[0].trim() : '';
-  if (!text) fail('pages/' + slug + '.html 에서 <h1> 제목을 찾지 못했습니다 (업데이트 기록 링크용).');
+  if (!text) fail(path.relative(ROOT, file) + ' 에서 ' + (isTool ? '<title>' : '<h1>') + ' 제목을 찾지 못했습니다 (업데이트 기록 링크용).');
   return text;
 }
 
@@ -1599,7 +1611,7 @@ function renderUpdatesInner(list) {
   return byDate.map((d) => {
     const [y, mo, da] = d.date.split('-').map(Number);
     const items = d.items.map((u) => {
-      const links = u.pages.map((p) => '<a href="' + esc(p) + '"' + LINK_STYLE + '>' + esc(p === '/' ? '홈' : pageLinkTitle(p.slice('/pages/'.length))) + '</a>').join(', ');
+      const links = u.pages.map((p) => '<a href="' + esc(p) + '"' + LINK_STYLE + '>' + esc(p === '/' ? '홈' : pageLinkTitle(p)) + '</a>').join(', ');
       let src = '';
       if (u.source) {
         src = ' · 출처: ' + (u.source.url
