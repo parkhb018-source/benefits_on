@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "note": "시행일·만료일 알림 달력. 월간 점검이 30일 안에 다가온 항목과 지났는데 done=false인 항목을 알린다. 사이트에 표시하지 않는다.",
+    "alertDays": 30
+  },
+  "items": [
+    { "id": "maternity-cap-notice-expiry", "date": "2026-12-31", "title": "출산전후휴가 급여등 상한액 고시(제2026-78호) 효력 종료", "check": "2027년 적용 고시 확인 → 값·출처 반영", "done": false },
+    { "id": "median-income-2027", "date": "2027-01-01", "title": "2027년 기준중위소득 적용", "check": "보건복지부 고시 원문 대조 → constants·value-sources", "done": false },
+    { "id": "minimum-wage-2027", "date": "2027-01-01", "title": "2027년 최저임금 적용", "check": "고용노동부 고시 원문 대조 → 계산기·정리글", "done": false },
+    { "id": "unemployment-benefit-limits-2027", "date": "2027-01-01", "title": "실업급여 구직급여 상한·하한 확인", "check": "최저임금 인상으로 하한이 상한을 넘는지 포함, 원문 대조", "done": false },
+    { "id": "basic-pension-2027", "date": "2027-01-01", "title": "2027년 기초연금 선정기준액·기준연금액", "check": "보건복지부 고시 원문 대조", "done": false },
+    { "id": "livelihood-account-2027", "date": "2027-01-01", "title": "생계비계좌 관련 시행 확인", "check": "관련 법령·보도자료 원문 확인", "done": false },
+    { "id": "disability-pension-2027-01-21", "date": "2027-01-21", "title": "장애인연금 신청 간주 시행", "check": "법령 원문 확인 → 관련 정리글", "done": false },
+    { "id": "eitc-regular-2027", "date": "2027-04-25", "title": "근로·자녀장려금 정기신청 기간·기준 확인", "check": "국세청 안내 확인 → 카드 신청기한·계산기", "done": false },
+    { "id": "edu-activity-support-2027", "date": "2027-03-02", "title": "2027년 교육급여 교육활동지원비 금액 발표 확인", "check": "교육부 신청 안내 원문 대조 → article-teen-edu·article-after-school 금액·연도 반영", "done": false }
+  ]
+}

@@ -1,0 +1,82 @@
+name: 월간 자동 점검
+
+# 매월 1일 09:17 KST 에 scripts/monthly-check.js 로 6가지를 점검하고 결과를 GitHub 이슈 1개로 올린다.
+# 사이트 파일은 바꾸지 않는다 — 커밋·push 단계 없음, contents 권한은 read 만.
+# 저장소·로그·이슈가 공개이므로 API 키는 원문(GitHub 자동)과 URL 인코딩 형태(아래 단계)를 모두 가린다.
+
+on:
+  workflow_dispatch:   # 수동 실행
+  schedule:
+    - cron: '17 0 1 * *'   # 매월 1일 09:17 KST (UTC 00:17)
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: monthly-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: 체크아웃
+        uses: actions/checkout@v4
+
+      - name: Node 설정
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 키 가리기
+        env:
+          KEY: ${{ secrets.SUBSIDY_SERVICE_KEY }}
+        run: |
+          node -e "const k=(process.env.KEY||'').trim(); if(!k) process.exit(0); const f=new Set([encodeURIComponent(k), new URLSearchParams({k}).toString().slice(2)]); for (const x of f) if (x && x!==k) console.log('::add-mask::'+x);"
+
+      - name: 점검 실행
+        id: check
+        env:
+          SUBSIDY_SERVICE_KEY: ${{ secrets.SUBSIDY_SERVICE_KEY }}
+        run: node scripts/monthly-check.js --out report.md
+
+      - name: 전체 보고서 올리기
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: monthly-check-report
+          path: |
+            report.md
+            report-full.md
+          retention-days: 90
+          if-no-files-found: warn
+
+      - name: 이슈 등록
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          YM=$(TZ=Asia/Seoul date +%Y-%m)
+          TITLE="월간 점검 $YM"
+          gh label create "월간점검" --color FBCA04 --description "월간 자동 점검 보고" --force
+          NUM=$(gh issue list --state open --label "월간점검" --limit 100 --json number,title \
+            --jq "map(select(.title == \"$TITLE\")) | .[0].number // empty")
+          if [ -n "$NUM" ]; then
+            gh issue comment "$NUM" --body-file report.md
+            echo "기존 이슈 #$NUM 에 댓글"
+          else
+            gh issue create --title "$TITLE" --body-file report.md --label "월간점검"
+          fi
+
+      - name: 실패 알림
+        if: failure() && steps.check.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          YM=$(TZ=Asia/Seoul date +%Y-%m)
+          gh label create "월간점검" --color FBCA04 --description "월간 자동 점검 보고" --force
+          printf '월간 자동 점검이 실패했습니다.\n\n- 실패한 단계: 점검 실행\n- 실행 기록: %s\n' "$RUN_URL" > fail.md
+          gh issue create --title "월간 점검 $YM 실패" --body-file fail.md --label "월간점검"
