@@ -8,6 +8,8 @@
 //   ⑤ 오래된 값·글             — value-sources verifiedAt, 정리글 dateModified
 //   ⑥ 시행일 달력             — data/effective-dates.json
 //   ⑦ 정부24 새 서비스         — ①의 목록 결과에서 최근 35일 안에 등록됐고 policies.json 에 없는 서비스 (추가 후보, 보고만)
+//   ①②③⑦은 「정부24 카드」(sourceUrl 이 www.gov.kr …/dtlEx/<카드 id>)만 본다. 그 밖의 카드는
+//   「정부24 목록 밖 카드」로 따로 표시하고 링크만 ④에서 확인한다.
 //
 // 실행: node scripts/monthly-check.js --out <보고서.md> [--only=1,3,5]
 //   전체 보고서는 <보고서>-full.md 로 따로 저장한다(이슈 본문 60,000자 제한 대비).
@@ -77,8 +79,23 @@ function safeErr(err) {
   const msg = String(err.message || '');
   if (/^HTTP \d{3}$/.test(msg)) return msg;
   if (/^(건수 불일치|응답 형식 오류|키 없음)/.test(msg)) return msg;
-  const code = err.cause && typeof err.cause.code === 'string' ? err.cause.code : '';
-  return '접속 오류' + (code && /^[A-Z0-9_]+$/.test(code) ? ' (' + code + ')' : '');
+  const code = errCode(err);
+  return '접속 오류' + (code ? ' (' + code + ')' : '');
+}
+function errCode(err) {
+  const code = err && err.cause && typeof err.cause.code === 'string' ? err.cause.code : '';
+  return /^[A-Z0-9_]+$/.test(code) ? code : '';
+}
+/* ④ 일시 접속 오류 — DNS·접속 끊김·시간 초과. 재시도 뒤에도 실패하면 "깨짐 의심"이 아니라 "다음 달 재확인"으로 둔다.
+   UND_ERR_* 는 Node 내장 fetch(undici)가 같은 상황(연결·응답 시간 초과, 소켓 끊김)에 쓰는 코드다. */
+const TRANSIENT_CODES = new Set([
+  'EAI_AGAIN', 'ENOTFOUND', 'ECONNRESET', 'ETIMEDOUT',
+  'UND_ERR_CONNECT_TIMEOUT', 'UND_ERR_HEADERS_TIMEOUT', 'UND_ERR_BODY_TIMEOUT', 'UND_ERR_SOCKET',
+]);
+function isTransientErr(err) {
+  if (!err) return false;
+  if (err.name === 'TimeoutError' || err.name === 'AbortError') return true;
+  return TRANSIENT_CODES.has(errCode(err));
 }
 
 /* ── 날짜(KST 기준, 시각 무시) ── */
@@ -200,9 +217,18 @@ function gov24Date(ts) {
   return m ? m[1] + '-' + m[2] + '-' + m[3] : '';
 }
 
+/* 정부24 카드 = sourceUrl 이 https://www.gov.kr/portal/rcvfvrSvc/dtlEx/<ID> 이고 <ID> 가 카드 id 와 같은 카드.
+   ①②③⑦은 정부24 카드만 본다. 나머지는 「정부24 목록 밖 카드」(링크는 ④에서 확인). */
+function isGov24Card(p) {
+  const m = String(p.sourceUrl || '').match(/^https:\/\/www\.gov\.kr\/portal\/rcvfvrSvc\/dtlEx\/([^/?#]+)$/);
+  return !!m && m[1] === String(p.id);
+}
+
+/* 비교 항목: title, deadline, sourceUrl(같은 서비스ID면 같음). summary 는 비교하지 않는다(우리 값과 정부24 목록 요약의 원문이 달라 소음만 생김). */
 function check1(policies, list) {
-  const A = [];
-  const B = [];
+  const A = [];        // 정부24 수정일이 늦고 비교 항목이 다름
+  const lateOnly = []; // 정부24 수정일만 늦고 비교 항목은 같음
+  const B = [];        // 수정일은 늦지 않은데 비교 항목이 다름
   let matched = 0;
   let urlFormatOnly = 0;
   for (const p of policies) {
@@ -219,20 +245,17 @@ function check1(policies, list) {
       if (a && a === serviceIdInUrl(theirUrl)) urlFormatOnly += 1; // 같은 서비스ID를 가리키는 주소 형식 차이
       else diffs.push({ field: 'sourceUrl', ours: p.sourceUrl, theirs: g['상세조회URL'] });
     }
-    const ourSum = norm(p.summary).replace(/…$/, '').trim();
-    const theirSum = norm(g['서비스목적요약']);
-    if (!(ourSum === theirSum || (ourSum && theirSum.startsWith(ourSum)))) {
-      diffs.push({ field: 'summary', ours: p.summary, theirs: g['서비스목적요약'] });
-    }
     const modDate = gov24Date(g['수정일시']);
     const later = !p.lastUpdated || (modDate && modDate > p.lastUpdated);
     const row = { id: p.id, title: p.title, modDate, lastUpdated: p.lastUpdated || '(없음)', diffs };
-    if (later) A.push(row);
+    if (later && diffs.length) A.push(row);
+    else if (later) lateOnly.push(row);
     else if (diffs.length) B.push(row);
   }
-  A.sort((x, y) => (y.modDate || '').localeCompare(x.modDate || ''));
-  const summaryOnly = (rows) => rows.filter((r) => r.diffs.length === 1 && r.diffs[0].field === 'summary').length;
-  return { A, B, matched, urlFormatOnly, summaryOnlyA: summaryOnly(A), summaryOnlyB: summaryOnly(B) };
+  const newestFirst = (x, y) => (y.modDate || '').localeCompare(x.modDate || '') || String(x.id).localeCompare(String(y.id));
+  A.sort(newestFirst);
+  lateOnly.sort(newestFirst);
+  return { A, lateOnly, B, matched, total: policies.length, urlFormatOnly };
 }
 
 /* ── ② 자가진단 조건 변경 ── */
@@ -328,7 +351,7 @@ function listSitePages() {
   return files;
 }
 
-function collectLinks(policyIds, valueSources) {
+function collectLinks(gov24Ids, offListCards, valueSources) {
   const links = new Map(); // url -> Set(where)
   let excludedCards = 0;
   const add = (url, where) => {
@@ -346,14 +369,22 @@ function collectLinks(policyIds, valueSources) {
       try { host = new URL(url).host; } catch (_) { continue; }
       if (SITE_HOST_RE.test(host) || AD_HOST_RE.test(host) || /YOUR-DOMAIN/i.test(host)) continue;
       const dm = url.match(GOV_DTL_RE);
-      if (dm && policyIds.has(dm[1])) { excludedCards += 1; continue; } // 정책 카드 링크 — ③에서 확인
+      if (dm && gov24Ids.has(dm[1])) { excludedCards += 1; continue; } // 정부24 카드 링크 — ③에서 확인
       add(url, rel);
     }
+  }
+  // 정부24 목록 밖 카드의 공식 링크: 메뉴 카드의 「공식 사이트 ↗」로 이미 모였는지 세고, policies.json 출처로도 꼭 넣는다.
+  let offListOnPages = 0;
+  for (const p of offListCards) {
+    const url = norm(p.sourceUrl);
+    if (!/^https?:\/\//.test(url)) continue;
+    if (links.has(url)) offListOnPages += 1;
+    add(url, 'policies.json (' + p.id + ')');
   }
   for (const [gk, g] of Object.entries(valueSources.groups || {})) {
     if (g && g.sourceUrl) add(g.sourceUrl, 'value-sources.json (' + gk + ')');
   }
-  return { links, pageCount: pages.length, excludedCards };
+  return { links, pageCount: pages.length, excludedCards, offListOnPages };
 }
 
 function normUrlForCompare(u) {
@@ -380,19 +411,19 @@ async function checkOneLink(url, govCal) {
   try { host = new URL(url).host; } catch (_) { /* 위에서 걸러짐 */ }
   const sizeHost = GOV_SIZE_HOST_RE.test(host);
   let r = null;
-  let errText = '';
+  let lastErr = null;
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
       r = await getOnce(url, sizeHost);
-      errText = '';
+      lastErr = null;
       if (r.ok) break;
     } catch (err) {
       r = null;
-      errText = safeErr(err);
+      lastErr = err;
     }
     if (attempt === 0) await delay(LINK_HOST_GAP_MS);
   }
-  if (!r) return { state: 'broken', detail: errText };
+  if (!r) return { state: isTransientErr(lastErr) ? 'transient' : 'broken', detail: safeErr(lastErr) };
   if (!r.ok) return { state: 'broken', detail: 'HTTP ' + r.status };
   if (sizeHost && govCal.ok && r.size != null && r.size < govCal.threshold) {
     return { state: 'broken', detail: 'gov.kr 빈 페이지 의심 (' + r.size.toLocaleString('en-US') + 'B)' };
@@ -423,10 +454,10 @@ async function calibrateGovKr(policies) {
   return out;
 }
 
-async function check4(policies, valueSources) {
-  const policyIds = new Set(policies.map((p) => String(p.id)));
-  const { links, pageCount, excludedCards } = collectLinks(policyIds, valueSources);
-  const govCal = await calibrateGovKr(policies);
+async function check4(gov24Cards, offListCards, valueSources) {
+  const gov24Ids = new Set(gov24Cards.map((p) => String(p.id)));
+  const { links, pageCount, excludedCards, offListOnPages } = collectLinks(gov24Ids, offListCards, valueSources);
+  const govCal = await calibrateGovKr(gov24Cards);
   const byHost = new Map();
   for (const url of links.keys()) {
     let host = '';
@@ -450,17 +481,24 @@ async function check4(policies, valueSources) {
   }
   await Promise.all(Array.from({ length: Math.min(LINK_HOST_CONCURRENCY, hosts.length) }, worker));
   const broken = [];
+  const transient = [];
   const moved = [];
   for (const [url, r] of results) {
     const where = [...links.get(url)];
     const row = { url, detail: r.detail, where };
     if (r.state === 'broken') broken.push(row);
+    else if (r.state === 'transient') transient.push(row);
     else if (r.state === 'moved') moved.push(row);
   }
   const byUrl = (a, b) => a.url.localeCompare(b.url);
   broken.sort(byUrl);
+  transient.sort(byUrl);
   moved.sort(byUrl);
-  return { checked: results.size, broken, moved, govCal, pageCount, excludedCards, hostCount: byHost.size };
+  const offListResults = offListCards.map((p) => ({ id: p.id, url: norm(p.sourceUrl), result: results.get(norm(p.sourceUrl)) || null }));
+  return {
+    checked: results.size, broken, transient, moved, govCal, pageCount, excludedCards, hostCount: byHost.size,
+    offListOnPages, offListCount: offListCards.length, offListResults,
+  };
 }
 
 /* ── ⑤ 오래된 값·글 ── */
@@ -575,7 +613,7 @@ function limitList(arr, limit) { return arr.length > limit ? arr.slice(0, limit)
 function moreLine(arr, limit) { return arr.length > limit ? '\n_… 외 ' + (arr.length - limit) + '건 (전체는 실행 기록의 첨부 파일 참고)_\n' : ''; }
 function whereText(where) { return where.length > 5 ? where.slice(0, 5).join(', ') + ' 외 ' + (where.length - 5) + '곳' : where.join(', '); }
 
-function render(ctx, limit) {
+function render(ctx, limit, isFull) {
   const { R, today, location, args, elapsedSec } = ctx;
   const L = [];
   const ym = today.slice(0, 7);
@@ -591,10 +629,10 @@ function render(ctx, limit) {
     const text = !r ? '실행 안 함' : r.error ? '실패: ' + r.error : fn(r.data);
     L.push('| ' + name + ' | ' + cell(text) + ' |');
   };
-  line(1, '① 정책 카드 변경', (d) => 'A 정부24가 고친 것 ' + d.A.length + '건 · B 값만 다른 것 ' + d.B.length + '건 (목록 매칭 ' + d.matched + '/' + ctx.policyCount + ')');
+  line(1, '① 정책 카드 변경', (d) => 'A ' + d.A.length + '건 · 수정일만 늦음 ' + d.lateOnly.length + '건 · B ' + d.B.length + '건 (정부24 카드 ' + d.total + '개 중 매칭 ' + d.matched + ')');
   line(2, '② 자가진단 조건', (d) => '바뀐 것 ' + d.changed.length + '건 · 우리 파일에만 ' + d.oursOnly.length + '건 · 정부24에만 ' + d.gov24Only.length + '건' + (d.failed.length ? ' · 조회 실패 ' + d.failed.length + '건' : ''));
   line(3, '③ 정부24에서 사라진 정책', (d) => d.length + '건');
-  line(4, '④ 공식 링크 생존', (d) => '확인 ' + d.checked + '개 · 깨짐 의심 ' + d.broken.length + '건 · 주소 바뀜 ' + d.moved.length + '건');
+  line(4, '④ 공식 링크 생존', (d) => '확인 ' + d.checked + '개 · 깨짐 의심 ' + d.broken.length + '건 · 일시 접속 오류 ' + d.transient.length + '건 · 주소 바뀜 ' + d.moved.length + '건');
   line(5, '⑤ 오래된 값·글', (d) => '값 그룹 ' + d.values.length + '건 · 정리글 ' + d.articles.length + '건 (' + d.staleDays + '일 기준)');
   line(6, '⑥ 시행일 달력', (d) => '다가옴 ' + d.soon.length + '건 · 지남 ' + d.past.length + '건');
   line(7, '⑦ 정부24 새 서비스', (d) => '새 서비스 ' + (d.central.length + d.local.length) + '건 (중앙 ' + d.central.length + ' / 지자체 ' + d.local.length + '), 날짜 파싱 실패 ' + d.parseFailed);
@@ -643,12 +681,12 @@ function render(ctx, limit) {
   if (R[1] && !R[1].error && R[1].data.A.length) {
     any = true;
     const A = R[1].data.A;
-    L.push('### ① A. 정부24가 우리 기준일 뒤에 고친 정책 — ' + A.length + '건');
+    L.push('### ① A. 정부24가 우리 기준일 뒤에 고쳤고 제목·신청기한·링크가 다른 정책 — ' + A.length + '건');
     L.push('');
     L.push('| 정책 id | 제목 | 정부24 수정일 | 우리 기준일 | 달라진 항목 (지금 → 정부24) |');
     L.push('|---|---|---|---|---|');
     for (const r of limitList(A, limit)) {
-      const d = r.diffs.length ? r.diffs.map((x) => '**' + x.field + '**: ' + cut(x.ours) + ' → ' + cut(x.theirs)).join('<br>') : '비교 항목은 같음';
+      const d = r.diffs.map((x) => '**' + x.field + '**: ' + cut(x.ours) + ' → ' + cut(x.theirs)).join('<br>');
       L.push('| ' + cell(r.id) + ' | ' + cell(cut(r.title, 40)) + ' | ' + r.modDate + ' | ' + r.lastUpdated + ' | ' + cell(d) + ' |');
     }
     L.push(moreLine(A, limit));
@@ -685,8 +723,6 @@ function render(ctx, limit) {
     const B = R[1].data.B;
     L.push('### ① B. 정부24 수정일은 그대로인데 값이 다른 정책 — ' + B.length + '건 (손으로 고쳤을 수 있음)');
     L.push('');
-    L.push('이 중 summary 한 항목만 다른 것 ' + R[1].data.summaryOnlyB + '건 (A에서는 ' + R[1].data.summaryOnlyA + '건).');
-    L.push('');
     L.push('| 정책 id | 제목 | 달라진 항목 (지금 → 정부24) |');
     L.push('|---|---|---|');
     for (const r of limitList(B, limit)) {
@@ -694,6 +730,21 @@ function render(ctx, limit) {
       L.push('| ' + cell(r.id) + ' | ' + cell(cut(r.title, 40)) + ' | ' + cell(d) + ' |');
     }
     L.push(moreLine(B, limit));
+  }
+  if (R[1] && !R[1].error && R[1].data.lateOnly.length) {
+    any = true;
+    const lo = R[1].data.lateOnly;
+    if (!isFull) {
+      L.push('- ① 정부24 수정일만 늦고 제목·신청기한·링크는 같은 정책: ' + lo.length + '건 (목록은 전체 보고서 파일 report-full.md 에만)');
+      L.push('');
+    } else {
+      L.push('### ① 정부24 수정일만 늦고 제목·신청기한·링크는 같은 정책 — ' + lo.length + '건');
+      L.push('');
+      L.push('| 정책 id | 제목 | 정부24 수정일 | 우리 기준일 |');
+      L.push('|---|---|---|---|');
+      for (const r of lo) L.push('| ' + cell(r.id) + ' | ' + cell(cut(r.title, 40)) + ' | ' + r.modDate + ' | ' + r.lastUpdated + ' |');
+      L.push('');
+    }
   }
   if (R[1] && !R[1].error && R[1].data.urlFormatOnly) {
     any = true;
@@ -731,6 +782,16 @@ function render(ctx, limit) {
     for (const r of limitList(m, limit)) L.push('| ' + cell(r.url) + ' | ' + cell(r.detail) + ' | ' + cell(whereText(r.where)) + ' |');
     L.push(moreLine(m, limit));
   }
+  if (R[4] && !R[4].error && R[4].data.transient.length) {
+    any = true;
+    const t = R[4].data.transient;
+    L.push('### ④ 일시 접속 오류 — ' + t.length + '건 (DNS·접속 끊김·시간 초과, 다음 달 재확인)');
+    L.push('');
+    L.push('| 링크 | 상태 | 있는 곳 |');
+    L.push('|---|---|---|');
+    for (const r of limitList(t, limit)) L.push('| ' + cell(r.url) + ' | ' + cell(r.detail) + ' | ' + cell(whereText(r.where)) + ' |');
+    L.push(moreLine(t, limit));
+  }
   if (R[5] && !R[5].error) {
     const d = R[5].data;
     if (d.values.length) {
@@ -751,6 +812,23 @@ function render(ctx, limit) {
       for (const r of limitList(d.articles, limit)) L.push('| ' + r.slug + ' | ' + cell(cut(r.title, 50)) + ' | ' + (r.dateModified ? r.dateModified + ' (' + r.age + '일)' : '못 찾음') + ' |');
       L.push(moreLine(d.articles, limit));
     }
+  }
+  if (R.offList && R.offList.length) {
+    any = true;
+    const ol = R.offList;
+    const linkRes = new Map(((R[4] && !R[4].error && R[4].data.offListResults) || []).map((x) => [x.id, x.result]));
+    L.push('### 정부24 목록 밖 카드 — ' + ol.length + '건 (①②③⑦ 대상 아님, 링크는 ④에서 확인)');
+    L.push('');
+    L.push('| 정책 id | 제목 | sourceUrl | ④ 결과 | benefit-conditions | 비고 |');
+    L.push('|---|---|---|---|---|---|');
+    for (const r of limitList(ol, limit)) {
+      const lr = linkRes.get(r.id);
+      const lrText = !R[4] ? '실행 안 함' : R[4].error ? '실패' : !lr ? '확인 안 됨' :
+        lr.state === 'ok' ? '정상 (' + lr.detail + ')' : lr.state === 'moved' ? '주소 바뀜' : lr.state === 'transient' ? '일시 접속 오류' : '깨짐 의심 (' + lr.detail + ')';
+      L.push('| ' + cell(r.id) + ' | ' + cell(cut(r.title, 40)) + ' | ' + cell(r.sourceUrl) + ' | ' + cell(lrText) + ' | ' +
+        (r.hasConditions ? '있음' : '없음') + ' | ' + (r.hasConditions ? '자가진단 조건을 정부24에서 갱신할 수 없음' : '') + ' |');
+    }
+    L.push(moreLine(ol, limit));
   }
   if (R[7] && !R[7].error) {
     const d = R[7].data;
@@ -795,7 +873,7 @@ function render(ctx, limit) {
   if (R[2] && !R[2].error && R[2].data.failed.length) L.push('- ② 조회 실패: ' + R[2].data.failed.join(', '));
   if (R[4] && !R[4].error) {
     const d = R[4].data;
-    L.push('- 링크 확인: ' + d.checked + '개 (페이지 ' + d.pageCount + '개 + value-sources, host ' + d.hostCount + '곳, 요청 ' + stats.linkRequests + '회, 정책 카드 정부24 링크 ' + d.excludedCards + '곳은 ③에서 확인)');
+    L.push('- 링크 확인: ' + d.checked + '개 (페이지 ' + d.pageCount + '개 + value-sources, host ' + d.hostCount + '곳, 요청 ' + stats.linkRequests + '회, 정부24 카드 링크 ' + d.excludedCards + '곳은 ③에서 확인, 정부24 목록 밖 카드 링크 ' + d.offListCount + '개 포함 — 그중 ' + d.offListOnPages + '개는 사이트 페이지에서도 수집됨)');
     const c = d.govCal;
     L.push('- gov.kr 크기 판정: 정상 페이지(' + (c.normalId || '-') + ') ' + (c.normalSize != null ? c.normalSize.toLocaleString('en-US') + 'B' : '못 받음') +
       ', 없는 ID ' + (c.missingSize != null ? c.missingSize.toLocaleString('en-US') + 'B' : '못 받음') +
@@ -816,8 +894,15 @@ async function run() {
   const location = process.env.GITHUB_ACTIONS === 'true' ? 'GitHub Actions' : '로컬';
   const key = loadKey();
   const policies = readJson(path.join(DATA, 'policies.json')).policies || [];
+  const gov24Cards = policies.filter(isGov24Card);
+  const offListCards = policies.filter((p) => !isGov24Card(p));
   const R = {};
   let exitCode = 0;
+  const condIds = (() => { try { return readJson(path.join(DATA, 'benefit-conditions.json')).conditions || {}; } catch (_) { return {}; } })();
+  R.offList = offListCards.map((p) => ({
+    id: p.id, title: p.title, sourceUrl: p.sourceUrl || '',
+    hasConditions: Object.prototype.hasOwnProperty.call(condIds, p.id),
+  }));
 
   // ⑥ 파일 형식 검사는 항상 한다 (틀리면 종료 코드 1).
   let ed = null;
@@ -851,16 +936,17 @@ async function run() {
     return listPromise;
   };
 
-  await step(1, '① 정책 카드 변경 감지', async () => check1(policies, await getList()));
+  // ①②③⑦ 은 정부24 카드만 본다.
+  await step(1, '① 정책 카드 변경 감지', async () => check1(gov24Cards, await getList()));
   await step(3, '③ 사라진 정책', async () => {
     const l = await getList();
-    return policies.filter((p) => !l.map.has(String(p.id))).map((p) => ({ id: p.id, title: p.title, sourceUrl: p.sourceUrl }));
+    return gov24Cards.filter((p) => !l.map.has(String(p.id))).map((p) => ({ id: p.id, title: p.title, sourceUrl: p.sourceUrl }));
   });
   await step(2, '② 자가진단 조건 변경', async () => {
     if (!key) { const e = new Error('키 없음 (SUBSIDY_SERVICE_KEY)'); e.safe = true; throw e; }
-    return check2(key, policies, readJson(path.join(DATA, 'benefit-conditions.json')));
+    return check2(key, gov24Cards, readJson(path.join(DATA, 'benefit-conditions.json')));
   });
-  await step(4, '④ 공식 링크 생존', async () => check4(policies, readJson(path.join(DATA, 'value-sources.json'))));
+  await step(4, '④ 공식 링크 생존', async () => check4(gov24Cards, offListCards, readJson(path.join(DATA, 'value-sources.json'))));
   await step(5, '⑤ 오래된 값·글', async () => check5(readJson(path.join(DATA, 'value-sources.json')), today));
   await step(6, '⑥ 시행일 달력', async () => {
     if (edErrors.length) { const e = new Error('effective-dates.json 형식 오류: ' + edErrors.join(' / ')); e.safe = true; throw e; }
@@ -869,18 +955,19 @@ async function run() {
   await step(7, '⑦ 정부24 새 서비스', async () => {
     let l;
     try { l = await getList(); } catch (_) { const e = new Error('① 목록 수집 실패'); e.safe = true; throw e; }
-    return check7(l, new Set(policies.map((p) => String(p.id))), today);
+    return check7(l, new Set(gov24Cards.map((p) => String(p.id))), today);
   });
 
   const ran = [1, 2, 3, 4, 5, 6, 7].filter(want);
   if (ran.length && ran.every((n) => R[n] && R[n].error)) exitCode = 1;
 
-  const ctx = { R, today, stamp, location, args, policyCount: policies.length, elapsedSec: Math.round((Date.now() - stats.started) / 1000) };
-  let full = render(ctx, Infinity);
-  let body = full;
-  if (full.length > BODY_LIMIT) {
+  const ctx = { R, today, stamp, location, args, elapsedSec: Math.round((Date.now() - stats.started) / 1000) };
+  // 전체 보고서(report-full.md)에는 모든 목록을, 이슈 본문에는 「수정일만 늦음」을 건수 1줄로만 쓴다.
+  const full = render(ctx, Infinity, true);
+  let body = render(ctx, Infinity, false);
+  if (body.length > BODY_LIMIT) {
     ctx.truncated = true;
-    body = render(ctx, LIST_LIMIT_WHEN_LONG);
+    body = render(ctx, LIST_LIMIT_WHEN_LONG, false);
   }
 
   // 안전장치: 혹시라도 키가 섞였으면 가린다(원문·URL 인코딩 두 형태).
