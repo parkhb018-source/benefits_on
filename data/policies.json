@@ -1328,7 +1328,7 @@
     },
     {
       "id": "147100000002",
-      "title": "의약품부작용피해구제",
+      "title": "의약품 부작용 피해구제",
       "category": "근로/소득",
       "tags": [
         "식품의약품안전처",
@@ -1339,7 +1339,7 @@
       "lastUpdated": "2026-09-13",
       "sourceUrl": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/147100000002",
       "summary": "의약품의 정상적인 사용에도 불구하고 예기치 않게 발생한 부작용으로 인해 질병, 장애, 사망한 경우에 소송 없이 국가가 보상",
-      "benefit": "의약품부작용피해구제",
+      "benefit": "의약품 부작용 피해구제",
       "detailUrl": null,
       "popularity": 0
     },
@@ -1549,7 +1549,7 @@
     },
     {
       "id": "174100000088",
-      "title": "구직자·기업 도약보장 패키지",
+      "title": "구직자 도약보장 패키지",
       "category": "근로/소득",
       "tags": [
         "고용노동부",
@@ -1560,7 +1560,7 @@
       "lastUpdated": "2026-09-13",
       "sourceUrl": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/174100000088",
       "summary": "구직자 도약보장 패키지는 고용센터 담당자가 개인의 취업역량을 진단하고, 분석하여 경력설계에 필요한 맞춤형 취업지원서비스를 일대일(1:1)로 제공하는 심층상담 프로그램입니다.",
-      "benefit": "구직자·기업 도약보장 패키지",
+      "benefit": "구직자 도약보장 패키지",
       "detailUrl": null,
       "popularity": 0
     },
@@ -1844,7 +1844,7 @@
         "행정안전부",
         "현금(감면)"
       ],
-      "deadline": "상시신청",
+      "deadline": "각 시험별 시험실시계획 공고문에 따른 원서접수 신청 기간 내 신청",
       "status": "active",
       "lastUpdated": "2026-09-13",
       "sourceUrl": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/131200000002",
@@ -3748,7 +3748,7 @@
         "고용노동부",
         "현금"
       ],
-      "deadline": "2025-01-01~2025-12-31",
+      "deadline": "2026-01-01~2026-12-31",
       "status": "active",
       "lastUpdated": "2026-09-13",
       "sourceUrl": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/149200005016",
