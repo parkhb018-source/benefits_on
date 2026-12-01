@@ -3,6 +3,15 @@
     "date": "2026-12-02",
     "type": "정정",
     "scope": "site",
+    "title": "정책 카드 4개의 신청기한·명칭을 정부24 현행으로 정정",
+    "summary": "청년일자리도약장려금 신청기한을 2026년으로, 지방공무원 신규 임용시험 응시 수수료 면제 신청기한을 '시험 공고문에 따른 원서접수 기간 내'로 고쳤고, 구직자 도약보장 패키지와 의약품 부작용 피해구제 카드의 명칭을 정부24 공식 명칭에 맞췄습니다.",
+    "pages": ["/pages/jobs-income", "/pages/living-medical"],
+    "source": { "name": "정부24 서비스 상세(2026.12.2 확인)", "url": null }
+  },
+  {
+    "date": "2026-12-02",
+    "type": "정정",
+    "scope": "site",
     "title": "유아학비·기초연금 수급자 확인서 카드의 공식 사이트 링크 교체",
     "summary": "정부24에서 두 서비스가 혜택 목록에서 민원서비스로 옮겨 가면서 기존 링크가 열리지 않게 되어, 정부24 민원서비스 안내 페이지로 링크를 바꿨습니다.",
     "pages": ["/pages/parenting-education", "/pages/senior-pension", "/pages/article-childcare", "/pages/article-basic-pension"],
