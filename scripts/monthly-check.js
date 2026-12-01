@@ -224,6 +224,13 @@ function isGov24Card(p) {
   return !!m && m[1] === String(p.id);
 }
 
+/* 신청기한 비교용: 숫자·공백·'-'·'.'·'~'로만 된 값은 공백·'-'·'.'을 지워 날짜 표기 차이를 없앤다
+   (20260101~20261231 = 2026-01-01~2026-12-31). 글자가 섞인 값은 그대로 비교한다. */
+function normDeadline(v) {
+  const s = norm(v);
+  return /^[\d\s.~-]+$/.test(s) ? s.replace(/[\s.-]/g, '') : s;
+}
+
 /* 비교 항목: title, deadline, sourceUrl(같은 서비스ID면 같음). summary 는 비교하지 않는다(우리 값과 정부24 목록 요약의 원문이 달라 소음만 생김). */
 function check1(policies, list) {
   const A = [];        // 정부24 수정일이 늦고 비교 항목이 다름
@@ -237,7 +244,7 @@ function check1(policies, list) {
     matched += 1;
     const diffs = [];
     if (norm(p.title) !== norm(g['서비스명'])) diffs.push({ field: 'title', ours: p.title, theirs: g['서비스명'] });
-    if (norm(p.deadline) !== norm(g['신청기한'])) diffs.push({ field: 'deadline', ours: p.deadline, theirs: g['신청기한'] });
+    if (normDeadline(p.deadline) !== normDeadline(g['신청기한'])) diffs.push({ field: 'deadline', ours: p.deadline, theirs: g['신청기한'] });
     const ourUrl = norm(p.sourceUrl);
     const theirUrl = norm(g['상세조회URL']);
     if (ourUrl !== theirUrl) {

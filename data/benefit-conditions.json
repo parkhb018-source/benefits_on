@@ -40,7 +40,7 @@
       "period": {
         "raw": "접수기관 별 상이",
         "start": null,
-        "end": "접수기관 별 상이",
+        "end": null,
         "always": false
       }
     },
@@ -80,7 +80,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -120,7 +120,7 @@
       "period": {
         "raw": "관할 보건소 문의",
         "start": null,
-        "end": "관할 보건소 문의",
+        "end": null,
         "always": false
       }
     },
@@ -160,7 +160,7 @@
       "period": {
         "raw": "사업별 공고 확인",
         "start": null,
-        "end": "사업별 공고 확인",
+        "end": null,
         "always": false
       }
     },
@@ -196,7 +196,7 @@
       "period": {
         "raw": "접수기관 별 상이",
         "start": null,
-        "end": "접수기관 별 상이",
+        "end": null,
         "always": false
       }
     },
@@ -236,7 +236,7 @@
       "period": {
         "raw": "접수기관 별 상이",
         "start": null,
-        "end": "접수기관 별 상이",
+        "end": null,
         "always": false
       }
     },
@@ -276,7 +276,7 @@
       "period": {
         "raw": "질환군별 상한일수 초과하기 60일 전부터 신청",
         "start": null,
-        "end": "질환군별 상한일수 초과하기 60일 전부터 신청",
+        "end": null,
         "always": false
       }
     },
@@ -316,7 +316,7 @@
       "period": {
         "raw": "사업별 공고 확인",
         "start": null,
-        "end": "사업별 공고 확인",
+        "end": null,
         "always": false
       }
     },
@@ -355,7 +355,7 @@
       "period": {
         "raw": "접수기관 별 상이",
         "start": null,
-        "end": "접수기관 별 상이",
+        "end": null,
         "always": false
       }
     },
@@ -395,7 +395,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -436,7 +436,7 @@
       "period": {
         "raw": "별도 신청기간 없음",
         "start": null,
-        "end": "별도 신청기간 없음",
+        "end": null,
         "always": false
       }
     },
@@ -476,7 +476,7 @@
       "period": {
         "raw": "별도 신청기간 없음",
         "start": null,
-        "end": "별도 신청기간 없음",
+        "end": null,
         "always": false
       }
     },
@@ -516,7 +516,7 @@
       "period": {
         "raw": "모집공고 시 제공",
         "start": null,
-        "end": "모집공고 시 제공",
+        "end": null,
         "always": false
       }
     },
@@ -557,7 +557,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -597,7 +597,7 @@
       "period": {
         "raw": "접수기관 별 상이",
         "start": null,
-        "end": "접수기관 별 상이",
+        "end": null,
         "always": false
       }
     },
@@ -637,7 +637,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -677,7 +677,7 @@
       "period": {
         "raw": "접수기관 별 상이",
         "start": null,
-        "end": "접수기관 별 상이",
+        "end": null,
         "always": false
       }
     },
@@ -717,7 +717,7 @@
       "period": {
         "raw": "접수기관 별 상이",
         "start": null,
-        "end": "접수기관 별 상이",
+        "end": null,
         "always": false
       }
     },
@@ -746,7 +746,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -786,7 +786,7 @@
       "period": {
         "raw": "저소득층(6.8.-7.3.), 비저소득층(7.13.-8.7.), 홈페이지는 5.26.부터 신청 가능",
         "start": null,
-        "end": "저소득층(6.8.-7.3.), 비저소득층(7.13.-8.7.), 홈페이지는 5.26.부터 신청 가능",
+        "end": null,
         "always": false
       }
     },
@@ -827,7 +827,7 @@
       "period": {
         "raw": "지자체에서 별도로 정하여 운영",
         "start": null,
-        "end": "지자체에서 별도로 정하여 운영",
+        "end": null,
         "always": false
       }
     },
@@ -867,7 +867,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -919,7 +919,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -971,7 +971,7 @@
       "period": {
         "raw": "육아휴직을 시작한 날 이후 1개월부터 육아휴직이 끝난 날 이후 12개월 이내에 신청(고용보험법 제70조제2항)",
         "start": null,
-        "end": "육아휴직을 시작한 날 이후 1개월부터 육아휴직이 끝난 날 이후 12개월 이내에 신청(고용보험법 제70조제2항)",
+        "end": null,
         "always": false
       }
     },
@@ -1024,7 +1024,7 @@
       "period": {
         "raw": "이직 후 지체없이 신청(이직일 다음 날부터 12개월 내 본인의 소정급여일수 한도로 지급)",
         "start": null,
-        "end": "이직 후 지체없이 신청(이직일 다음 날부터 12개월 내 본인의 소정급여일수 한도로 지급)",
+        "end": null,
         "always": false
       }
     },
@@ -1076,7 +1076,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -1128,7 +1128,7 @@
       "period": {
         "raw": "조기 재취업하여 12개월 이상 고용(또는 사업 개시)된 날 다음 날부터 3년 이내 신청 가능",
         "start": null,
-        "end": "조기 재취업하여 12개월 이상 고용(또는 사업 개시)된 날 다음 날부터 3년 이내 신청 가능",
+        "end": null,
         "always": false
       }
     },
@@ -1180,7 +1180,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -1229,7 +1229,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -1273,7 +1273,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -1322,7 +1322,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -1372,7 +1372,7 @@
       "period": {
         "raw": "(의료비) 진료일 또는 의료비 납부일부터 1년이내 (혼례비) 결혼일 전·후 또는 혼인신고일부터 90일 이내 (장례비) 사망일부터 90일 이내 (취업안정자금) 직장복귀일부터 1년이내 (차량구입비) 소유권 등록일 또는 차량(건설기계)매매계약이루터 90일 이내 또는 차량인수일 이전 30일 이내 (주택이전비) 임대차계약일 또는 전입일부터 90일 이내 (자녀양육비) 자년가 13세에 도달하는 시기 이내",
         "start": null,
-        "end": "(의료비) 진료일 또는 의료비 납부일부터 1년이내 (혼례비) 결혼일 전·후 또는 혼인신고일부터 90일 이내 (장례비) 사망일부터 90일 이내 (취업안정자금) 직장복귀일부터 1년이내 (차량구입비) 소유권 등록일 또는 차량(건설기계)매매계약이루터 90일 이내 또는 차량인수일 이전 30일 이내 (주택이전비) 임대차계약일 또는 전입일부터 90일 이내 (자녀양육비) 자년가 13세에 도달하는 시기 이내",
+        "end": null,
         "always": false
       }
     },
@@ -1424,7 +1424,7 @@
       "period": {
         "raw": "휴가가 끝난 날 이후 12개월 이내에 신청",
         "start": null,
-        "end": "휴가가 끝난 날 이후 12개월 이내에 신청",
+        "end": null,
         "always": false
       }
     },
@@ -1476,7 +1476,7 @@
       "period": {
         "raw": "육아기 근로시간 단축을 시작한 날 이후 1개월부터 끝난 날 이후 12개월 이내에 신청",
         "start": null,
-        "end": "육아기 근로시간 단축을 시작한 날 이후 1개월부터 끝난 날 이후 12개월 이내에 신청",
+        "end": null,
         "always": false
       }
     },
@@ -1520,7 +1520,7 @@
       "period": {
         "raw": "매 학기 시작 전 신청",
         "start": null,
-        "end": "매 학기 시작 전 신청",
+        "end": null,
         "always": false
       }
     },
@@ -1572,7 +1572,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -1624,7 +1624,7 @@
       "period": {
         "raw": "수행기관 공고일에 따름",
         "start": null,
-        "end": "수행기관 공고일에 따름",
+        "end": null,
         "always": false
       }
     },
@@ -1676,7 +1676,7 @@
       "period": {
         "raw": "접수기관 별 상이",
         "start": null,
-        "end": "접수기관 별 상이",
+        "end": null,
         "always": false
       }
     },
@@ -1720,7 +1720,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -1768,7 +1768,7 @@
       "period": {
         "raw": "24년 2월, 5월, 8월 모집예정 , 세부 모집일정은 주민센터 통해 문의",
         "start": null,
-        "end": "24년 2월, 5월, 8월 모집예정 , 세부 모집일정은 주민센터 통해 문의",
+        "end": null,
         "always": false
       }
     },
@@ -1808,7 +1808,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -1852,7 +1852,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -1900,7 +1900,7 @@
       "period": {
         "raw": "개별공고에 따라 신청",
         "start": null,
-        "end": "개별공고에 따라 신청",
+        "end": null,
         "always": false
       }
     },
@@ -1943,7 +1943,7 @@
       "period": {
         "raw": "입원명령일로부터 해제(또는 퇴원) 후 3개월 이내 신청",
         "start": null,
-        "end": "입원명령일로부터 해제(또는 퇴원) 후 3개월 이내 신청",
+        "end": null,
         "always": false
       }
     },
@@ -1986,7 +1986,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -2037,7 +2037,7 @@
       "period": {
         "raw": "접수기관 별 상이",
         "start": null,
-        "end": "접수기관 별 상이",
+        "end": null,
         "always": false
       }
     },
@@ -2086,7 +2086,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -2138,7 +2138,7 @@
       "period": {
         "raw": "구입일(지급일)로부터 3년이내",
         "start": null,
-        "end": "구입일(지급일)로부터 3년이내",
+        "end": null,
         "always": false
       }
     },
@@ -2191,7 +2191,7 @@
       "period": {
         "raw": "전역 후 6개월 이내",
         "start": null,
-        "end": "전역 후 6개월 이내",
+        "end": null,
         "always": false
       }
     },
@@ -2243,7 +2243,7 @@
       "period": {
         "raw": "○ 폐광 및 감축지원금, 자녀학자금 : 퇴직 후 최초의 신청은 폐광일로부터 3월 이내, 매분기 신청은 개시일로부터 3월 이내 / ○ 재해위로금 : 장해등급이 확정된 날로부터 6월 이내",
         "start": null,
-        "end": "○ 폐광 및 감축지원금, 자녀학자금 : 퇴직 후 최초의 신청은 폐광일로부터 3월 이내, 매분기 신청은 개시일로부터 3월 이내 / ○ 재해위로금 : 장해등급이 확정된 날로부터 6월 이내",
+        "end": null,
         "always": false
       }
     },
@@ -2295,7 +2295,7 @@
       "period": {
         "raw": "매 학기 시작 전 신청",
         "start": null,
-        "end": "매 학기 시작 전 신청",
+        "end": null,
         "always": false
       }
     },
@@ -2348,7 +2348,7 @@
       "period": {
         "raw": "해당 실업인정일",
         "start": null,
-        "end": "해당 실업인정일",
+        "end": null,
         "always": false
       }
     },
@@ -2397,7 +2397,7 @@
       "period": {
         "raw": "나라통계 조사원모집 공고 참고",
         "start": null,
-        "end": "나라통계 조사원모집 공고 참고",
+        "end": null,
         "always": false
       }
     },
@@ -2446,7 +2446,7 @@
       "period": {
         "raw": "나라통계 조사원모집 공고 참고",
         "start": null,
-        "end": "나라통계 조사원모집 공고 참고",
+        "end": null,
         "always": false
       }
     },
@@ -2495,7 +2495,7 @@
       "period": {
         "raw": "나라통계 조사원모집 공고 참고",
         "start": null,
-        "end": "나라통계 조사원모집 공고 참고",
+        "end": null,
         "always": false
       }
     },
@@ -2544,7 +2544,7 @@
       "period": {
         "raw": "나라통계 조사원모집 공고 참고",
         "start": null,
-        "end": "나라통계 조사원모집 공고 참고",
+        "end": null,
         "always": false
       }
     },
@@ -2593,7 +2593,7 @@
       "period": {
         "raw": "나라통계 조사원모집 공고 참고",
         "start": null,
-        "end": "나라통계 조사원모집 공고 참고",
+        "end": null,
         "always": false
       }
     },
@@ -2642,7 +2642,7 @@
       "period": {
         "raw": "나라통계 조사원모집 공고 참고",
         "start": null,
-        "end": "나라통계 조사원모집 공고 참고",
+        "end": null,
         "always": false
       }
     },
@@ -2691,7 +2691,7 @@
       "period": {
         "raw": "나라통계 조사원모집 공고 참고",
         "start": null,
-        "end": "나라통계 조사원모집 공고 참고",
+        "end": null,
         "always": false
       }
     },
@@ -2744,7 +2744,7 @@
       "period": {
         "raw": "○ 장애인공단: 수시신청 ○ 공공훈련 기관: 매월 훈련 실시 후 10일 이내 ○ 민간훈련 기관: 매월 훈련 실시 후 10일 이내",
         "start": null,
-        "end": "○ 장애인공단: 수시신청 ○ 공공훈련 기관: 매월 훈련 실시 후 10일 이내 ○ 민간훈련 기관: 매월 훈련 실시 후 10일 이내",
+        "end": null,
         "always": false
       }
     },
@@ -2797,7 +2797,7 @@
       "period": {
         "raw": "수행 기관 공고에 따름",
         "start": null,
-        "end": "수행 기관 공고에 따름",
+        "end": null,
         "always": false
       }
     },
@@ -2850,7 +2850,7 @@
       "period": {
         "raw": "접수기관 별 상이",
         "start": null,
-        "end": "접수기관 별 상이",
+        "end": null,
         "always": false
       }
     },
@@ -2903,7 +2903,7 @@
       "period": {
         "raw": "구직급여종료일이 속하는 달의 다음달 15일 이내 신청 가능",
         "start": null,
-        "end": "구직급여종료일이 속하는 달의 다음달 15일 이내 신청 가능",
+        "end": null,
         "always": false
       }
     },
@@ -2943,7 +2943,7 @@
       "period": {
         "raw": "2~3월",
         "start": null,
-        "end": "2~3월",
+        "end": null,
         "always": false
       }
     },
@@ -2996,7 +2996,7 @@
       "period": {
         "raw": "정확한 날짜는 개인별 수급기간에 따라 달라짐",
         "start": null,
-        "end": "정확한 날짜는 개인별 수급기간에 따라 달라짐",
+        "end": null,
         "always": false
       }
     },
@@ -3036,7 +3036,7 @@
       "period": {
         "raw": "매년 연초(12월 나라사랑신문, 국가보훈부 누리집 별도 안내)",
         "start": null,
-        "end": "매년 연초(12월 나라사랑신문, 국가보훈부 누리집 별도 안내)",
+        "end": null,
         "always": false
       }
     },
@@ -3079,7 +3079,7 @@
       "period": {
         "raw": "접수기관 별 상이",
         "start": null,
-        "end": "접수기관 별 상이",
+        "end": null,
         "always": false
       }
     },
@@ -3119,7 +3119,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -3160,7 +3160,7 @@
       "period": {
         "raw": "자세한 날짜는 읍면동 주민센터에 따라 다를 수 있음",
         "start": null,
-        "end": "자세한 날짜는 읍면동 주민센터에 따라 다를 수 있음",
+        "end": null,
         "always": false
       }
     },
@@ -3213,7 +3213,7 @@
       "period": {
         "raw": "중장년내일센터 서비스담당자 확인필요",
         "start": null,
-        "end": "중장년내일센터 서비스담당자 확인필요",
+        "end": null,
         "always": false
       }
     },
@@ -3266,7 +3266,7 @@
       "period": {
         "raw": "채용행사와 프로그램의 종류 및 일정 등은 고용센터마다 상이하므로 고용24에서 일정 및 신청시기 등 직접 확인",
         "start": null,
-        "end": "채용행사와 프로그램의 종류 및 일정 등은 고용센터마다 상이하므로 고용24에서 일정 및 신청시기 등 직접 확인",
+        "end": null,
         "always": false
       }
     },
@@ -3296,7 +3296,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -3327,7 +3327,7 @@
       "period": {
         "raw": "건강진단 종료일부터 3년 이내",
         "start": null,
-        "end": "건강진단 종료일부터 3년 이내",
+        "end": null,
         "always": false
       }
     },
@@ -3371,7 +3371,7 @@
       "period": {
         "raw": "2025. 4. 1. ~ 2026. 3. 31.",
         "start": null,
-        "end": "2025. 4. 1. ~ 2026. 3. 31.",
+        "end": "2026-03-31",
         "always": false
       }
     },
@@ -3403,7 +3403,7 @@
       "period": {
         "raw": "2025.04.01~2026.03.31",
         "start": null,
-        "end": "2025.04.01~2026.03.31",
+        "end": "2026-03-31",
         "always": false
       }
     },
@@ -3447,7 +3447,7 @@
       "period": {
         "raw": "국가재정법 제96조(금전채권·채무의 소멸시효)에 따라 5년 동안 행사하지 아니하면 시효로 인하여 소멸",
         "start": null,
-        "end": "국가재정법 제96조(금전채권·채무의 소멸시효)에 따라 5년 동안 행사하지 아니하면 시효로 인하여 소멸",
+        "end": null,
         "always": false
       }
     },
@@ -3467,7 +3467,7 @@
       "period": {
         "raw": "연중 신청 가능(단, 사업예산 소진 시 지원 불가)",
         "start": null,
-        "end": "연중 신청 가능(단, 사업예산 소진 시 지원 불가)",
+        "end": null,
         "always": false
       }
     },
@@ -3511,7 +3511,7 @@
       "period": {
         "raw": "1. 진료비:해당 진료행위가 있은 날로부터 5년, 2. 장애일시보상금, 사망일시보상금, 장례비: 장애가 발생하거나 사망한 날부터 5년",
         "start": null,
-        "end": "1. 진료비:해당 진료행위가 있은 날로부터 5년, 2. 장애일시보상금, 사망일시보상금, 장례비: 장애가 발생하거나 사망한 날부터 5년",
+        "end": null,
         "always": false
       }
     },
@@ -3543,7 +3543,7 @@
       "period": {
         "raw": "매년 사업계획 신청기한 내 제출",
         "start": null,
-        "end": "매년 사업계획 신청기한 내 제출",
+        "end": null,
         "always": false
       }
     },
@@ -3575,7 +3575,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -3619,7 +3619,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -3663,7 +3663,7 @@
       "period": {
         "raw": "매년 4월, 9월",
         "start": null,
-        "end": "매년 4월, 9월",
+        "end": null,
         "always": false
       }
     },
@@ -3707,7 +3707,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -3751,7 +3751,7 @@
       "period": {
         "raw": "수시신청(보훈관서 신청자의 경우 지방보훈청 및 보훈지청에 따라 달라질 수 있음)",
         "start": null,
-        "end": "수시신청(보훈관서 신청자의 경우 지방보훈청 및 보훈지청에 따라 달라질 수 있음)",
+        "end": null,
         "always": false
       }
     },
@@ -3795,7 +3795,7 @@
       "period": {
         "raw": "수시 신청(보훈관서 신청자의 경우  지방보훈청 및 보훈지청 따라 다를 수 있음)",
         "start": null,
-        "end": "수시 신청(보훈관서 신청자의 경우  지방보훈청 및 보훈지청 따라 다를 수 있음)",
+        "end": null,
         "always": false
       }
     },
@@ -3815,7 +3815,7 @@
       "period": {
         "raw": "매년 1월 ~ 재원소진 시까지(수시)",
         "start": null,
-        "end": "매년 1월 ~ 재원소진 시까지(수시)",
+        "end": null,
         "always": false
       }
     },
@@ -3858,7 +3858,7 @@
       "period": {
         "raw": "(2026년 2학기) (1차) 2026년 5월 22일~6월 22일 (2차) 2026년 8월 12일~ 9월 9일",
         "start": null,
-        "end": "(2026년 2학기) (1차) 2026년 5월 22일~6월 22일 (2차) 2026년 8월 12일~ 9월 9일",
+        "end": "2026-09-09",
         "always": false
       }
     },
@@ -3910,7 +3910,7 @@
       "period": {
         "raw": "접수기관 별 상이",
         "start": null,
-        "end": "접수기관 별 상이",
+        "end": null,
         "always": false
       }
     },
@@ -3949,7 +3949,7 @@
       "period": {
         "raw": "매년 초",
         "start": null,
-        "end": "매년 초",
+        "end": null,
         "always": false
       }
     },
@@ -3993,7 +3993,7 @@
       "period": {
         "raw": "접수기관 별 상이",
         "start": null,
-        "end": "접수기관 별 상이",
+        "end": null,
         "always": false
       }
     },
@@ -4046,7 +4046,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -4090,7 +4090,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -4139,7 +4139,7 @@
       "period": {
         "raw": "국가공무원 시험 원서접수시",
         "start": null,
-        "end": "국가공무원 시험 원서접수시",
+        "end": null,
         "always": false
       }
     },
@@ -4189,7 +4189,7 @@
       "period": {
         "raw": "접수기관 별 상이",
         "start": null,
-        "end": "접수기관 별 상이",
+        "end": null,
         "always": false
       }
     },
@@ -4229,7 +4229,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -4269,7 +4269,7 @@
       "period": {
         "raw": "수수료를 납부한 날로부터 3년이내 제출",
         "start": null,
-        "end": "수수료를 납부한 날로부터 3년이내 제출",
+        "end": null,
         "always": false
       }
     },
@@ -4309,7 +4309,7 @@
       "period": {
         "raw": "품종보호료를 납부한 날로부터 5년 이내 제출",
         "start": null,
-        "end": "품종보호료를 납부한 날로부터 5년 이내 제출",
+        "end": null,
         "always": false
       }
     },
@@ -4349,7 +4349,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -4381,7 +4381,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -4425,7 +4425,7 @@
       "period": {
         "raw": "수시신청",
         "start": null,
-        "end": "수시신청",
+        "end": null,
         "always": false
       }
     },
@@ -4457,7 +4457,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -4489,7 +4489,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -4533,7 +4533,7 @@
       "period": {
         "raw": "자세한 날짜는 시군구청에 따라 다를 수 있음",
         "start": null,
-        "end": "자세한 날짜는 시군구청에 따라 다를 수 있음",
+        "end": null,
         "always": false
       }
     },
@@ -4553,7 +4553,7 @@
       "period": {
         "raw": "○ 공고 후 접수기한내",
         "start": null,
-        "end": "○ 공고 후 접수기한내",
+        "end": null,
         "always": false
       }
     },
@@ -4597,7 +4597,7 @@
       "period": {
         "raw": "자세한 날짜는 시군구청에 따라 다를 수 있음",
         "start": null,
-        "end": "자세한 날짜는 시군구청에 따라 다를 수 있음",
+        "end": null,
         "always": false
       }
     },
@@ -4641,7 +4641,7 @@
       "period": {
         "raw": "접수기관 별 상이",
         "start": null,
-        "end": "접수기관 별 상이",
+        "end": null,
         "always": false
       }
     },
@@ -4673,7 +4673,7 @@
       "period": {
         "raw": "접수기관 별 상이",
         "start": null,
-        "end": "접수기관 별 상이",
+        "end": null,
         "always": false
       }
     },
@@ -4702,7 +4702,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -4734,7 +4734,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -4778,7 +4778,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -4822,7 +4822,7 @@
       "period": {
         "raw": "접수기관 별 상이",
         "start": null,
-        "end": "접수기관 별 상이",
+        "end": null,
         "always": false
       }
     },
@@ -4854,7 +4854,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -4901,7 +4901,7 @@
       "period": {
         "raw": "2026년 상반기",
         "start": null,
-        "end": "2026년 상반기",
+        "end": null,
         "always": false
       }
     },
@@ -4952,7 +4952,7 @@
       "period": {
         "raw": "만 65세 생일이 속하는 달의 1개월 전부터 신청 가능",
         "start": null,
-        "end": "만 65세 생일이 속하는 달의 1개월 전부터 신청 가능",
+        "end": null,
         "always": false
       }
     },
@@ -5005,7 +5005,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -5059,7 +5059,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -5109,7 +5109,7 @@
       "period": {
         "raw": "2026. 6. 15.(월) ~ 2026. 12. 31.(목)",
         "start": null,
-        "end": "2026. 6. 15.(월) ~ 2026. 12. 31.(목)",
+        "end": "2026-12-31",
         "always": false
       }
     },
@@ -5162,7 +5162,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -5212,7 +5212,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -5256,7 +5256,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -5306,7 +5306,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -5360,7 +5360,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -5404,7 +5404,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -5453,7 +5453,7 @@
       "period": {
         "raw": "접수기관 별 상이",
         "start": null,
-        "end": "접수기관 별 상이",
+        "end": null,
         "always": false
       }
     },
@@ -5507,7 +5507,7 @@
       "period": {
         "raw": "○ 정기신청 : 5.1.~5.31.○ 반기신청 - 상반기분 신청 : 9.1.~9.15. - 하반기분 신청 : 3.1.~3.15.",
         "start": null,
-        "end": "○ 정기신청 : 5.1.~5.31.○ 반기신청 - 상반기분 신청 : 9.1.~9.15. - 하반기분 신청 : 3.1.~3.15.",
+        "end": null,
         "always": false
       }
     },
@@ -5550,7 +5550,7 @@
       "period": {
         "raw": "자세한 날짜는 국민연금공단 지사에 따라 다를 수 있음",
         "start": null,
-        "end": "자세한 날짜는 국민연금공단 지사에 따라 다를 수 있음",
+        "end": null,
         "always": false
       }
     },
@@ -5582,7 +5582,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -5632,7 +5632,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -5682,7 +5682,7 @@
       "period": {
         "raw": "자세한 날짜는 읍면동 주민센터에 따라 다를 수 있음",
         "start": null,
-        "end": "자세한 날짜는 읍면동 주민센터에 따라 다를 수 있음",
+        "end": null,
         "always": false
       }
     },
@@ -5729,7 +5729,7 @@
       "period": {
         "raw": "자세한 날짜는 읍면동 주민센터에 따라 다를 수 있음",
         "start": null,
-        "end": "자세한 날짜는 읍면동 주민센터에 따라 다를 수 있음",
+        "end": null,
         "always": false
       }
     },
@@ -5779,7 +5779,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -5826,7 +5826,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -5872,7 +5872,7 @@
       "period": {
         "raw": "자세한 날짜는 읍면동 주민센터에 따라 다를 수 있음",
         "start": null,
-        "end": "자세한 날짜는 읍면동 주민센터에 따라 다를 수 있음",
+        "end": null,
         "always": false
       }
     },
@@ -5922,7 +5922,7 @@
       "period": {
         "raw": "접수기관 별 상이",
         "start": null,
-        "end": "접수기관 별 상이",
+        "end": null,
         "always": false
       }
     },
@@ -5971,7 +5971,7 @@
       "period": {
         "raw": "입주자요건에 따름",
         "start": null,
-        "end": "입주자요건에 따름",
+        "end": null,
         "always": false
       }
     },
@@ -6021,7 +6021,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -6060,7 +6060,7 @@
       "period": {
         "raw": "(2026년 2학기) (1차) 2026년 5월 22일~6월 22일 (2차) 2026년 8월 12일~ 9월 9일",
         "start": null,
-        "end": "(2026년 2학기) (1차) 2026년 5월 22일~6월 22일 (2차) 2026년 8월 12일~ 9월 9일",
+        "end": "2026-09-09",
         "always": false
       }
     },
@@ -6111,7 +6111,7 @@
       "period": {
         "raw": "접수기관 별 상이",
         "start": null,
-        "end": "접수기관 별 상이",
+        "end": null,
         "always": false
       }
     },
@@ -6163,7 +6163,7 @@
       "period": {
         "raw": "접수기관 별 상이",
         "start": null,
-        "end": "접수기관 별 상이",
+        "end": null,
         "always": false
       }
     },
@@ -6213,7 +6213,7 @@
       "period": {
         "raw": "해당 차수의 영유아  건강검진기간 내",
         "start": null,
-        "end": "해당 차수의 영유아  건강검진기간 내",
+        "end": null,
         "always": false
       }
     },
@@ -6262,7 +6262,7 @@
       "period": {
         "raw": "접수기관 별 상이",
         "start": null,
-        "end": "접수기관 별 상이",
+        "end": null,
         "always": false
       }
     },
@@ -6302,7 +6302,7 @@
       "period": {
         "raw": "2026.10.01~2026.10.31",
         "start": null,
-        "end": "2026.10.01~2026.10.31",
+        "end": "2026-10-31",
         "always": false
       }
     },
@@ -6350,7 +6350,7 @@
       "period": {
         "raw": "접수기관 별 상이",
         "start": null,
-        "end": "접수기관 별 상이",
+        "end": null,
         "always": false
       }
     },
@@ -6392,7 +6392,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -6432,7 +6432,7 @@
       "period": {
         "raw": "접수기관 별 상이",
         "start": null,
-        "end": "접수기관 별 상이",
+        "end": null,
         "always": false
       }
     },
@@ -6474,7 +6474,7 @@
       "period": {
         "raw": "생식세포 채취일로부터 6개월 (2025.1.1. 을 포함하여 그 이후에 생식세포를 채취한 자일 것)",
         "start": null,
-        "end": "생식세포 채취일로부터 6개월 (2025.1.1. 을 포함하여 그 이후에 생식세포를 채취한 자일 것)",
+        "end": null,
         "always": false
       }
     },
@@ -6517,7 +6517,7 @@
       "period": {
         "raw": "출산 또는 유산ㆍ사산을 한 날부터 12개월 이내",
         "start": null,
-        "end": "출산 또는 유산ㆍ사산을 한 날부터 12개월 이내",
+        "end": null,
         "always": false
       }
     },
@@ -6567,7 +6567,7 @@
       "period": {
         "raw": "접수기관 별 상이",
         "start": null,
-        "end": "접수기관 별 상이",
+        "end": null,
         "always": false
       }
     },
@@ -6620,7 +6620,7 @@
       "period": {
         "raw": "ㅇ (대사이상 검사비) 대상 영아 출생일로부터 1년 이내 ㅇ (갑상선 의료비) 보건소 환아 등록일 기준 다음 연도의 등록일 전날까지 신청",
         "start": null,
-        "end": "ㅇ (대사이상 검사비) 대상 영아 출생일로부터 1년 이내 ㅇ (갑상선 의료비) 보건소 환아 등록일 기준 다음 연도의 등록일 전날까지 신청",
+        "end": null,
         "always": false
       }
     },
@@ -6671,7 +6671,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -6720,7 +6720,7 @@
       "period": {
         "raw": "접수기관 별 상이",
         "start": null,
-        "end": "접수기관 별 상이",
+        "end": null,
         "always": false
       }
     },
@@ -6768,7 +6768,7 @@
       "period": {
         "raw": "접수기관 별 상이",
         "start": null,
-        "end": "접수기관 별 상이",
+        "end": null,
         "always": false
       }
     },
@@ -6818,7 +6818,7 @@
       "period": {
         "raw": "검진대상자로 통보받은 당해 연도 내",
         "start": null,
-        "end": "검진대상자로 통보받은 당해 연도 내",
+        "end": null,
         "always": false
       }
     },
@@ -6869,7 +6869,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -6919,7 +6919,7 @@
       "period": {
         "raw": "접수기관 별 상이",
         "start": null,
-        "end": "접수기관 별 상이",
+        "end": null,
         "always": false
       }
     },
@@ -6971,7 +6971,7 @@
       "period": {
         "raw": "영아 출생 후 만 2년이 되는 날의 전날까지 신청 시, 신청일 기준으로 지원  - 단, 출생일로부터 60일 이내(출생일 포함)에 신청하는 경우 24개월 모두 지원",
         "start": null,
-        "end": "영아 출생 후 만 2년이 되는 날의 전날까지 신청 시, 신청일 기준으로 지원  - 단, 출생일로부터 60일 이내(출생일 포함)에 신청하는 경우 24개월 모두 지원",
+        "end": null,
         "always": false
       }
     },
@@ -7022,7 +7022,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -7054,7 +7054,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -7100,7 +7100,7 @@
       "period": {
         "raw": "접수기관 별 상이",
         "start": null,
-        "end": "접수기관 별 상이",
+        "end": null,
         "always": false
       }
     },
@@ -7150,7 +7150,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -7200,7 +7200,7 @@
       "period": {
         "raw": "의료급여 및 급여비용을 받을 권리, 대지급금을 상환받을 권리 발생일로부터 3년이내 신청, 이후 소멸",
         "start": null,
-        "end": "의료급여 및 급여비용을 받을 권리, 대지급금을 상환받을 권리 발생일로부터 3년이내 신청, 이후 소멸",
+        "end": null,
         "always": false
       }
     },
@@ -7250,7 +7250,7 @@
       "period": {
         "raw": "자세한 날짜는 주민센터에 따라 다를 수 있음",
         "start": null,
-        "end": "자세한 날짜는 주민센터에 따라 다를 수 있음",
+        "end": null,
         "always": false
       }
     },
@@ -7300,7 +7300,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -7350,7 +7350,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -7400,7 +7400,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -7429,7 +7429,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -7483,7 +7483,7 @@
       "period": {
         "raw": "접수기관 별 상이",
         "start": null,
-        "end": "접수기관 별 상이",
+        "end": null,
         "always": false
       }
     },
@@ -7534,7 +7534,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -7584,7 +7584,7 @@
       "period": {
         "raw": "접수기관 별 상이",
         "start": null,
-        "end": "접수기관 별 상이",
+        "end": null,
         "always": false
       }
     },
@@ -7638,7 +7638,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -7688,7 +7688,7 @@
       "period": {
         "raw": "접수기관 별 상이",
         "start": null,
-        "end": "접수기관 별 상이",
+        "end": null,
         "always": false
       }
     },
@@ -7732,7 +7732,7 @@
       "period": {
         "raw": "ㅇ (난청 검사비) 대상 영아 출생일로부터 1년 이내  ㅇ (보청기) 보건소 지원신청일 기준 6개월 전후에 구입한 보청기에 대해 지원 가능",
         "start": null,
-        "end": "ㅇ (난청 검사비) 대상 영아 출생일로부터 1년 이내  ㅇ (보청기) 보건소 지원신청일 기준 6개월 전후에 구입한 보청기에 대해 지원 가능",
+        "end": null,
         "always": false
       }
     },
@@ -7785,7 +7785,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -7828,7 +7828,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -7871,7 +7871,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -7924,7 +7924,7 @@
       "period": {
         "raw": "2026년 1월 2일 ~ 2026년 2월 1일",
         "start": null,
-        "end": "2026년 1월 2일 ~ 2026년 2월 1일",
+        "end": "2026-02-01",
         "always": false
       }
     },
@@ -7976,7 +7976,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -8019,7 +8019,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -8063,7 +8063,7 @@
       "period": {
         "raw": "연중",
         "start": null,
-        "end": "연중",
+        "end": null,
         "always": false
       }
     },
@@ -8106,7 +8106,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -8146,7 +8146,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -8190,7 +8190,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -8234,7 +8234,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -8266,7 +8266,7 @@
       "period": {
         "raw": "접수기관 별 상이",
         "start": null,
-        "end": "접수기관 별 상이",
+        "end": null,
         "always": false
       }
     },
@@ -8298,7 +8298,7 @@
       "period": {
         "raw": "접수기관 별 상이",
         "start": null,
-        "end": "접수기관 별 상이",
+        "end": null,
         "always": false
       }
     },
@@ -8342,7 +8342,7 @@
       "period": {
         "raw": "접수기관 별 상이",
         "start": null,
-        "end": "접수기관 별 상이",
+        "end": null,
         "always": false
       }
     },
@@ -8386,7 +8386,7 @@
       "period": {
         "raw": "모집공고 시 제공",
         "start": null,
-        "end": "모집공고 시 제공",
+        "end": null,
         "always": false
       }
     },
@@ -8430,7 +8430,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -8474,7 +8474,7 @@
       "period": {
         "raw": "자세한 날짜는 지방보훈청 및 보훈지청에 따라 다를 수 있음",
         "start": null,
-        "end": "자세한 날짜는 지방보훈청 및 보훈지청에 따라 다를 수 있음",
+        "end": null,
         "always": false
       }
     },
@@ -8518,7 +8518,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -8562,7 +8562,7 @@
       "period": {
         "raw": "수시신청",
         "start": null,
-        "end": "수시신청",
+        "end": null,
         "always": false
       }
     },
@@ -8606,7 +8606,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -8650,7 +8650,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -8682,7 +8682,7 @@
       "period": {
         "raw": "연중접수기관에 문의",
         "start": null,
-        "end": "연중접수기관에 문의",
+        "end": null,
         "always": false
       }
     },
@@ -8732,7 +8732,7 @@
       "period": {
         "raw": "2026.05.04~2026.05.20",
         "start": null,
-        "end": "2026.05.04~2026.05.20",
+        "end": "2026-05-20",
         "always": false
       }
     },
@@ -8770,7 +8770,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -8810,7 +8810,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -8850,7 +8850,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -8891,7 +8891,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -8943,7 +8943,7 @@
       "period": {
         "raw": "-",
         "start": null,
-        "end": "-",
+        "end": null,
         "always": false
       }
     },
@@ -8982,7 +8982,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -9022,7 +9022,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -9065,7 +9065,7 @@
       "period": {
         "raw": "사업별 공고 확인",
         "start": null,
-        "end": "사업별 공고 확인",
+        "end": null,
         "always": false
       }
     },
@@ -9103,7 +9103,7 @@
       "period": {
         "raw": "해마다 다르며 대략적으로 5-7월 사이",
         "start": null,
-        "end": "해마다 다르며 대략적으로 5-7월 사이",
+        "end": null,
         "always": false
       }
     },
@@ -9145,7 +9145,7 @@
       "period": {
         "raw": "자세한 날짜는 지방보훈청 및 보훈지청에 따라 다를 수 있음",
         "start": null,
-        "end": "자세한 날짜는 지방보훈청 및 보훈지청에 따라 다를 수 있음",
+        "end": null,
         "always": false
       }
     },
@@ -9198,7 +9198,7 @@
       "period": {
         "raw": "사업공고에 따름",
         "start": null,
-        "end": "사업공고에 따름",
+        "end": null,
         "always": false
       }
     },
@@ -9241,7 +9241,7 @@
       "period": {
         "raw": "(2026년 2학기) (1차) 2026년 5월 22일~6월 22일 (2차) 2026년 8월 12일~ 9월 9일",
         "start": null,
-        "end": "(2026년 2학기) (1차) 2026년 5월 22일~6월 22일 (2차) 2026년 8월 12일~ 9월 9일",
+        "end": "2026-09-09",
         "always": false
       }
     },
@@ -9278,7 +9278,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -9331,7 +9331,7 @@
       "period": {
         "raw": "접수기관 별 상이",
         "start": null,
-        "end": "접수기관 별 상이",
+        "end": null,
         "always": false
       }
     },
@@ -9370,7 +9370,7 @@
       "period": {
         "raw": "접수기관 별 상이",
         "start": null,
-        "end": "접수기관 별 상이",
+        "end": null,
         "always": false
       }
     },
@@ -9402,7 +9402,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -9445,7 +9445,7 @@
       "period": {
         "raw": "2026-2학기 신청기간 : 2026.7.1.~2026.11.17.",
         "start": null,
-        "end": "2026-2학기 신청기간 : 2026.7.1.~2026.11.17.",
+        "end": "2026-11-17",
         "always": false
       }
     },
@@ -9485,7 +9485,7 @@
       "period": {
         "raw": "접수기관 별 상이",
         "start": null,
-        "end": "접수기관 별 상이",
+        "end": null,
         "always": false
       }
     },
@@ -9525,7 +9525,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -9565,7 +9565,7 @@
       "period": {
         "raw": "매년 1학기 초 신청기간 공고",
         "start": null,
-        "end": "매년 1학기 초 신청기간 공고",
+        "end": null,
         "always": false
       }
     },
@@ -9608,7 +9608,7 @@
       "period": {
         "raw": "(2026년 2학기) (1차) 2026년 5월 22일~6월 22일 (2차) 2026년 8월 12일~ 9월 9일",
         "start": null,
-        "end": "(2026년 2학기) (1차) 2026년 5월 22일~6월 22일 (2차) 2026년 8월 12일~ 9월 9일",
+        "end": "2026-09-09",
         "always": false
       }
     },
@@ -9648,7 +9648,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -9688,7 +9688,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -9740,7 +9740,7 @@
       "period": {
         "raw": "접수기관 별 상이",
         "start": null,
-        "end": "접수기관 별 상이",
+        "end": null,
         "always": false
       }
     },
@@ -9758,9 +9758,9 @@
         }
       ],
       "period": {
-        "raw": "2025-01-01~2025-12-31",
+        "raw": "20260101~20261231",
         "start": null,
-        "end": "2025-01-01~2025-12-31",
+        "end": "2026-12-31",
         "always": false
       }
     },
@@ -9792,7 +9792,7 @@
       "period": {
         "raw": "대학 등에 최초로 신입학 또는 편입한 날부터 6년의 범위",
         "start": null,
-        "end": "대학 등에 최초로 신입학 또는 편입한 날부터 6년의 범위",
+        "end": null,
         "always": false
       }
     },
@@ -9845,7 +9845,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -9889,7 +9889,7 @@
       "period": {
         "raw": "한국장학재단 누리집(www.kosaf.go.kr) 별도 공지",
         "start": null,
-        "end": "한국장학재단 누리집(www.kosaf.go.kr) 별도 공지",
+        "end": null,
         "always": false
       }
     },
@@ -9921,7 +9921,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -9961,7 +9961,7 @@
       "period": {
         "raw": "접수기관 별 상이",
         "start": null,
-        "end": "접수기관 별 상이",
+        "end": null,
         "always": false
       }
     },
@@ -10004,7 +10004,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -10044,7 +10044,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -10088,7 +10088,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -10128,7 +10128,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -10160,7 +10160,7 @@
       "period": {
         "raw": "2026. 2. 2.~11. 30.(예산 집행상황에 따라 지원 마감일 변경될 수 있음)",
         "start": null,
-        "end": "2026. 2. 2.~11. 30.(예산 집행상황에 따라 지원 마감일 변경될 수 있음)",
+        "end": "2026-11-30",
         "always": false
       }
     },
@@ -10192,7 +10192,7 @@
       "period": {
         "raw": "○ 중고등학교 입학 예정인 경우 입학이 확정된 날부터 5일 이내○ 새로 진폐근로자로 판정된 사람의 경우 재학중인 자녀는 해당분기 마지막 달 20일까지",
         "start": null,
-        "end": "○ 중고등학교 입학 예정인 경우 입학이 확정된 날부터 5일 이내○ 새로 진폐근로자로 판정된 사람의 경우 재학중인 자녀는 해당분기 마지막 달 20일까지",
+        "end": null,
         "always": false
       }
     },
@@ -10235,7 +10235,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -10267,7 +10267,7 @@
       "period": {
         "raw": "접수기관 별 상이",
         "start": null,
-        "end": "접수기관 별 상이",
+        "end": null,
         "always": false
       }
     },
@@ -10311,7 +10311,7 @@
       "period": {
         "raw": "접수기관 별 상이",
         "start": null,
-        "end": "접수기관 별 상이",
+        "end": null,
         "always": false
       }
     },
@@ -10343,7 +10343,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -10375,7 +10375,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -10407,7 +10407,7 @@
       "period": {
         "raw": "접수기관 별 상이",
         "start": null,
-        "end": "접수기관 별 상이",
+        "end": null,
         "always": false
       }
     },
@@ -10451,7 +10451,7 @@
       "period": {
         "raw": "농림수산식품교육문화정보원 확인필요",
         "start": null,
-        "end": "농림수산식품교육문화정보원 확인필요",
+        "end": null,
         "always": false
       }
     },
@@ -10483,7 +10483,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -10515,7 +10515,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -10559,7 +10559,7 @@
       "period": {
         "raw": "농어촌희망재단 누리집에 별도 공지",
         "start": null,
-        "end": "농어촌희망재단 누리집에 별도 공지",
+        "end": null,
         "always": false
       }
     },
@@ -10603,7 +10603,7 @@
       "period": {
         "raw": "접수기관 별 상이",
         "start": null,
-        "end": "접수기관 별 상이",
+        "end": null,
         "always": false
       }
     },
@@ -10647,7 +10647,7 @@
       "period": {
         "raw": "상시신청",
         "start": null,
-        "end": "상시신청",
+        "end": null,
         "always": false
       }
     },
@@ -10691,7 +10691,7 @@
       "period": {
         "raw": "사업 공고기간에 따름",
         "start": null,
-        "end": "사업 공고기간에 따름",
+        "end": null,
         "always": false
       }
     }
