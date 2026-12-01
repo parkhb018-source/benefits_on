@@ -138,10 +138,54 @@ function buildConditions(record) {
   return conditions;
 }
 
-/** policies.json의 deadline → 신청기간 객체. */
+/** 신청기한 문장에서 실제 마감일(YYYY-MM-DD)을 읽는다. 못 읽으면 null.
+ *  엔진(matching-engine.js)은 period.end < 오늘을 글자로 비교하므로 end 에는 날짜나 null 만 넣어야 한다.
+ *  규칙: 마지막 '~' 뒤의 첫 날짜. 연도가 없으면(M.D / M월 D일) '~' 앞의 마지막 4자리 연도를 쓴다. */
+function parsePeriodEnd(raw) {
+  if (raw === null || raw === undefined) return null;
+  const s = String(raw).replace(/[∼～〜]/g, '~');
+  const cut = s.lastIndexOf('~');
+  if (cut === -1) return null;
+  const before = s.slice(0, cut);
+  const after = s.slice(cut + 1);
+
+  const FULL = [
+    /(?<!\d)(\d{4})-(\d{1,2})-(\d{1,2})(?!\d)/,            // 2026-12-31
+    /(?<!\d)(\d{4})(\d{2})(\d{2})(?!\d)/,                   // 20261231
+    /(?<!\d)(\d{4})\.\s*(\d{1,2})\.\s*(\d{1,2})(?!\d)/,     // 2026.12.31(.) / 2026. 12. 31.
+    /(?<!\d)(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일/,          // 2026년 12월 31일
+  ];
+  const YEARLESS = [
+    /(?<![\d.])(\d{1,2})\.\s*(\d{1,2})(?!\d)/,              // 12.31 / 12. 31.
+    /(?<!\d)(\d{1,2})월\s*(\d{1,2})일/,                      // 12월 31일
+  ];
+  let best = null; // 가장 앞에 나온 날짜
+  for (const re of FULL) {
+    const m = after.match(re);
+    if (m && (!best || m.index < best.index)) best = { index: m.index, y: m[1], mo: m[2], d: m[3] };
+  }
+  for (const re of YEARLESS) {
+    const m = after.match(re);
+    if (m && (!best || m.index < best.index)) best = { index: m.index, y: null, mo: m[1], d: m[2] };
+  }
+  if (!best) return null;
+  if (!best.y) {
+    const years = [...before.matchAll(/(?<!\d)((?:19|20)\d{2})(?:\d{4})?(?!\d)/g)];
+    if (!years.length) return null;
+    best.y = years[years.length - 1][1];
+  }
+  const y = Number(best.y);
+  const mo = Number(best.mo);
+  const d = Number(best.d);
+  const dt = new Date(Date.UTC(y, mo - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null; // 없는 날짜
+  return dt.toISOString().slice(0, 10);
+}
+
+/** policies.json의 deadline → 신청기간 객체. end 는 실제 마감일(YYYY-MM-DD) 또는 null. */
 function buildPeriod(deadline) {
   if (!deadline) return { raw: '예산 소진시까지', start: null, end: null, always: true };
-  return { raw: deadline, start: null, end: deadline, always: false };
+  return { raw: deadline, start: null, end: parsePeriodEnd(deadline), always: false };
 }
 
 async function main() {
@@ -224,4 +268,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { readEnvKey, fetchConditionByServiceId, buildConditions, buildPeriod, isFisheryOnlyLifecycle };
+module.exports = { readEnvKey, fetchConditionByServiceId, buildConditions, buildPeriod, parsePeriodEnd, isFisheryOnlyLifecycle };
