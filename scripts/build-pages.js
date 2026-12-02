@@ -220,25 +220,40 @@ function sortByLastUpdatedDesc(items, getKey) {
     .map((x) => x.item);
 }
 
-/* 신규 항목 최상단 규칙: addedAt(YYYY-MM-DD)이 있는 항목은 기준선(addedAt=null)보다 항상 위,
-   그들끼리는 최신 날짜가 위, 같은 날짜면 배정 파일에 나중에 적은 것이 위(만료 없음).
-   기준선 항목의 순서는 baselineOrder 에 맡긴다 — 정책은 정부24 조회수 순(orderMenuPolicies).
+/* 추가일부터 60일 동안 맨 위 고정 (menu-assignment.json 의 addedAt 기준, 메뉴 정책 카드에만 적용) */
+const NEW_ON_TOP_DAYS = 60;
+
+/* 고정이 풀리는 날(YYYY-MM-DD) = addedAt + NEW_ON_TOP_DAYS 일. 그 전날까지 고정.
+   UTC 자정 기준 정수 일수로 더해 시간대 오차가 없다. 예) 2026-12-02 → 2027-01-31 (2027-01-30 까지 고정) */
+function pinEndDate(addedAt) {
+  return new Date(Date.parse(addedAt + 'T00:00:00Z') + NEW_ON_TOP_DAYS * 86400000).toISOString().slice(0, 10);
+}
+
+/* addedAt 이 있고 오늘(todayKst, YYYY-MM-DD) < addedAt + 60일 이면 고정 */
+function isPinnedNew(addedAt, today) {
+  return !!addedAt && today < pinEndDate(addedAt);
+}
+
+/* 신규 항목 최상단 규칙: isPinned 인 항목(addedAt 이 있고 고정 기간 안)은 나머지보다 항상 위,
+   그들끼리는 최신 날짜가 위, 같은 날짜면 배정 파일에 나중에 적은 것이 위(추가일부터 60일).
+   나머지(기준선 + 고정 기간이 끝난 항목)의 순서는 baselineOrder 에 맡긴다 — 정책은 정부24 조회수 순(orderMenuPolicies).
    (정리글 목록은 이 규칙을 쓰지 않고 업데이트 날짜 최신순 — sortArticlesByDate.)
    entries: [{ item, addedAt, fileIndex }] */
-function orderNewOnTop(entries, baselineOrder) {
-  const fresh = entries.filter((e) => e.addedAt)
+function orderNewOnTop(entries, isPinned, baselineOrder) {
+  const fresh = entries.filter(isPinned)
     .sort((a, b) => (a.addedAt !== b.addedAt ? (a.addedAt < b.addedAt ? 1 : -1) : b.fileIndex - a.fileIndex));
-  const baseline = baselineOrder(entries.filter((e) => !e.addedAt));
+  const baseline = baselineOrder(entries.filter((e) => !isPinned(e)));
   return fresh.concat(baseline);
 }
 
-/* 메뉴 하나의 정책 카드 순서. addedAt 카드는 orderNewOnTop 으로 맨 위, 기준선(policies.json 순서로 넘어옴)은
+/* 메뉴 하나의 정책 카드 순서. 고정 기간 안의 addedAt 카드는 orderNewOnTop 으로 맨 위, 나머지(policies.json 순서로 넘어옴)는
    ① 정부24 조회수(views: id → 조회수 Map)가 있는 카드 → 조회수 많은 순
    ② 조회수가 같으면 lastUpdated 최신순, 그것도 같으면 원래 순서(sortByLastUpdatedDesc 뒤의 안정 정렬)
    ③ 조회수가 없는 카드(정부24 목록 밖 등) → 맨 아래, 그들끼리는 lastUpdated 최신순
-   views 가 null(policy-views.json 없음·읽기 실패)이면 lastUpdated 최신순만. 오늘 날짜에 따라 달라지지 않는다. */
-function orderMenuPolicies(entries, views) {
-  return orderNewOnTop(entries, (base) => {
+   views 가 null(policy-views.json 없음·읽기 실패)이면 lastUpdated 최신순만.
+   고정 기간 판정만 오늘 날짜(KST)를 쓴다. 기간이 끝난 카드는 다음 빌드 때 내려간다. */
+function orderMenuPolicies(entries, views, today) {
+  return orderNewOnTop(entries, (e) => isPinnedNew(e.addedAt, today), (base) => {
     const byDate = sortByLastUpdatedDesc(base, (e) => e.item.lastUpdated);
     if (!views) return byDate;
     const withViews = byDate.filter((e) => views.has(e.item.id));
@@ -340,8 +355,8 @@ function renderPolicyCard(p, menu, addedAt, targets, articleLink) {
   );
 }
 
-function renderCategoryInner(menu, entries, policyTargets, articleLinks, views) {
-  const ordered = orderMenuPolicies(entries, views);
+function renderCategoryInner(menu, entries, policyTargets, articleLinks, views, today) {
+  const ordered = orderMenuPolicies(entries, views, today);
   const cards = ordered.map((e) => renderPolicyCard(e.item, menu, e.addedAt, policyTargets[e.item.id], articleLinks[e.item.id]));
   // 대상 필터 버튼 — 이 메뉴 안에서 0건인 대상은 버튼을 만들지 않고, 하나도 없으면 묶음 자체를 만들지 않는다.
   // 기본 hidden: JS(main.js 목록 표시부)가 켜야 보이므로 JS 가 꺼져 있으면 모든 카드가 그대로 보인다.
@@ -952,7 +967,7 @@ function isGradeAId(id, notes) {
    ③ detailUrl 유무와 주 링크 종류가 어긋나면 실패(내부 ↔ detailUrl 있음, 외부 ↔ detailUrl 없음)
    ④ 보조 링크(.pl-link-sub): detailUrl 이 있으면 공식 사이트(sourceUrl), 없으면 policy-article-links.json 의 정리글만
    내부/외부 개수는 실패 조건이 아니라 로그로만 출력한다. */
-function validateCategoryCardLinks(policyMenus, byMenu, articleLinks, views) {
+function validateCategoryCardLinks(policyMenus, byMenu, articleLinks, views, today) {
   const notes = loadPolicyNotes();
   let totalInternal = 0;
   let totalExternal = 0;
@@ -985,7 +1000,7 @@ function validateCategoryCardLinks(policyMenus, byMenu, articleLinks, views) {
     const file = path.join(PAGES_DIR, pageFile);
     if (!fs.existsSync(file)) return;
     const html = fs.readFileSync(file, 'utf8');
-    const sorted = orderMenuPolicies(byMenu[m.name], views).map((e) => e.item);
+    const sorted = orderMenuPolicies(byMenu[m.name], views, today).map((e) => e.item);
     const cards = html.split('<div class="pl-card"').slice(1);
 
     if (cards.length !== sorted.length) {
@@ -1728,6 +1743,7 @@ function renderUpdatesPage(list, report) {
 /* ── 메인 ───────────────────────────────────────────────── */
 
 function main() {
+  const today = todayKst(); // 새 정책 맨 위 고정 기간 판정용 — 카드 렌더·링크 검사에 같은 값을 쓴다
   validateDeliveryFeeRatesMatch();
 
   const report = { written: [], unchanged: [], skipped: [], counts: {} };
@@ -1824,6 +1840,21 @@ function main() {
   warnPeriodDrift(policies); // 자가진단 신청기간 ↔ 카드 신청기한 (경고 전용)
   const policyViews = loadPolicyViews(policies); // 메뉴 카드 정렬용 정부24 조회수 (없으면 null → lastUpdated 순, 경고만)
 
+  // 새 정책 맨 위 고정 현황 (추가일부터 NEW_ON_TOP_DAYS 일). 7일 안에 끝나는 카드는 참고로 보여 준다(경고 아님).
+  const addedEntries = [];
+  policyMenus.forEach((m) => byMenu[m.name].forEach((e) => { if (e.addedAt) addedEntries.push({ e, menu: m.name }); }));
+  const pinnedNow = addedEntries.filter((x) => isPinnedNew(x.e.addedAt, today));
+  console.log('[build-pages] 새 정책 맨 위 고정: ' + pinnedNow.length + '개 (' + NEW_ON_TOP_DAYS + '일 이내) / 기간 끝남 ' +
+    (addedEntries.length - pinnedNow.length) + '개');
+  pinnedNow.forEach((x) => {
+    const end = pinEndDate(x.e.addedAt);
+    const left = Math.round((Date.parse(end + 'T00:00:00Z') - Date.parse(today + 'T00:00:00Z')) / 86400000);
+    if (left <= 7) {
+      const lastDay = new Date(Date.parse(end + 'T00:00:00Z') - 86400000).toISOString().slice(0, 10);
+      console.log('  참고: 7일 안에 고정 끝남 — ' + x.e.item.title + ' (' + x.menu + ', ' + lastDay + '까지 고정, ' + end + '부터 조회수 순)');
+    }
+  });
+
   // ── 메뉴 페이지 (정책 카드 + 글 카드) ──
   report.articleCounts = {};
   policyMenus.forEach((m) => {
@@ -1846,7 +1877,7 @@ function main() {
         ' 을(를) 비우지 않고 종료합니다. (JSON 손상 방지)');
     }
 
-    const inner = renderCategoryInner(menu, list, policyTargets, articleLinks, policyViews);
+    const inner = renderCategoryInner(menu, list, policyTargets, articleLinks, policyViews, today);
     let replaced = replaceBetweenMarkers(html.split('\r\n').join('\n'), 'POLICY_CARDS', inner);
     if (replaced === null) fail('AUTOGEN:POLICY_CARDS 마커 없음 — ' + path.relative(ROOT, file));
     replaced = replaceBetweenMarkers(replaced, 'GUIDE_CARDS', renderGuideInner(m, articles));
@@ -1884,7 +1915,7 @@ function main() {
 
   // 메뉴 카드가 detailUrl 을 실제로 링크로 걸었는지 검증 (지시 2).
   // 디스크에 쓰여진 최종 파일을 다시 읽어서 확인한다.
-  validateCategoryCardLinks(policyMenus, byMenu, articleLinks, policyViews);
+  validateCategoryCardLinks(policyMenus, byMenu, articleLinks, policyViews, today);
 
   // 계산기·소상공인(도구 전용 탭)에 정책·일반 글 링크가 섞이지 않았는지 검증.
   validateToolTabs();
