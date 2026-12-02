@@ -1,6 +1,15 @@
 [
   {
     "date": "2026-12-02",
+    "type": "변경",
+    "scope": "site",
+    "title": "메뉴의 정책 카드를 정부24 조회수가 많은 순으로 정렬",
+    "summary": "메뉴 페이지의 정책 카드를 정부24에서 많이 조회된 순서로 보여 줍니다. 조회수는 매월 정부24 목록으로 갱신합니다.",
+    "pages": ["/pages/housing-finance", "/pages/jobs-income", "/pages/parenting-education", "/pages/living-medical", "/pages/senior-pension", "/pages/special-support"],
+    "source": { "name": "정부24 공공서비스 목록", "url": "https://www.gov.kr/portal/rcvfvrSvc/main" }
+  },
+  {
+    "date": "2026-12-02",
     "type": "정정",
     "scope": "site",
     "title": "자가진단 조건 자료를 정부24 현행으로 맞춤",
