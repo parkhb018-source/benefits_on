@@ -2,7 +2,7 @@
   "meta": {
     "createdAt": "2026-10-07",
     "sourceCsv": "Phase38B_정책배정표_245_혜택on.csv",
-    "note": "정책·글을 메뉴 페이지에 배정한다. policies.json 은 수정하지 않는다. 신규 정책·글은 이 파일에 한 줄 추가하고 addedAt 에 추가한 날짜(YYYY-MM-DD)를 적는다 — 해당 메뉴 맨 위에 고정된다. addedAt=null 은 baselineIds 에 있는 초기 항목만 허용.",
+    "note": "정책·글을 메뉴 페이지에 배정한다. policies.json 은 수정하지 않는다. 신규 정책·글은 이 파일에 한 줄 추가하고 addedAt 에 추가한 날짜(YYYY-MM-DD)를 적는다 — 추가일부터 60일 동안 해당 메뉴 맨 위에 고정되고, 그 뒤에는 정부24 조회수 순 자리로 내려간다. addedAt=null 은 baselineIds 에 있는 초기 항목만 허용.",
     "menus": [
       {
         "name": "주거·금융",
