@@ -44,6 +44,14 @@
     "increaseRate": "2.9%",
     "source": "고용노동부 2025.08.05 고시"
   },
+  "minimumWage2027": {
+    "year": 2027,
+    "hourlyRate": 10700,
+    "monthlyStandard209": 2236300,
+    "prevHourlyRate": 10320,
+    "increaseRate": "3.7%",
+    "source": "고용노동부 2026.08.05 고시 (2027년 적용 최저임금)"
+  },
   "basicPension": {
     "year": 2026,
     "maxAmountSingle": 349700,
@@ -140,6 +148,24 @@
     "housing": 48,
     "education": 50,
     "source": "보건복지부 2026년 기준 중위소득 고시 (급여별 선정기준 비율)"
+  },
+  "medianIncome2027": {
+    "person1": 2736042,
+    "person2": 4480645,
+    "person3": 5718091,
+    "person4": 6929885,
+    "person5": 8063019,
+    "person6": 9129201,
+    "person7": 10152665,
+    "person8Step": 1023464,
+    "source": "보건복지부 2027년 기준 중위소득 (2026.07.28 중앙생활보장위원회 의결)"
+  },
+  "medianIncomeBenefitRatios2027": {
+    "livelihood": 32,
+    "medical": 40,
+    "housing": 48,
+    "education": 50,
+    "source": "보건복지부 2027년 기준 중위소득 (급여별 선정기준 비율)"
   },
   "youthFutureSavings": {
     "year": 2026,
@@ -305,11 +331,24 @@
     "retaliationFineMax": 30000000,
     "source": "고용노동부고시 제2026-78호 「출산전후휴가 급여등 상한액 고시」(급여 상한액: 1일 84,210원, 4일분 336,840원) + 고용노동부 보도자료(2026.8.23) 붙임, 「사업주와 인사담당자를 위한 난임치료휴가 및 급여제도 활용가이드」 4~5·13쪽 (과태료 기준, 2026.11.27 시행)"
   },
+  "calcYearTabs": {
+    "note": "계산기 연도 탭. 각 계산기는 effectiveFrom이 오늘(한국 시간) 이하인 마지막 연도를 기본으로 고르고, 목록의 마지막 show개만 탭으로 보여 준다. 새 해 값이 확정되면 값 키를 추가하고 여기에 한 줄을 더한다(페이지 제목·본문 표의 연도 문구는 그때 함께 고친다).",
+    "show": 2,
+    "calc-minimum-wage": [
+      { "year": 2026, "effectiveFrom": "2026-01-01", "wage": "minimumWage" },
+      { "year": 2027, "effectiveFrom": "2027-01-01", "wage": "minimumWage2027" }
+    ],
+    "calc-median-income": [
+      { "year": 2026, "effectiveFrom": "2026-01-01", "income": "medianIncome2026", "ratios": "medianIncomeBenefitRatios2026" },
+      { "year": 2027, "effectiveFrom": "2027-01-01", "income": "medianIncome2027", "ratios": "medianIncomeBenefitRatios2027" }
+    ]
+  },
   "invariants": [
     { "key": "basicPension.nationalPensionLinkThreshold", "fromKey": "basicPension.maxAmountSingle", "multiplier": 1.5 },
     { "key": "basicPension.coupleEachAmount", "fromKey": "basicPension.maxAmountSingle", "multiplier": 0.8 },
     { "key": "basicPension.coupleTotalMax", "fromKey": "basicPension.coupleEachAmount", "multiplier": 2 },
     { "key": "minimumWage.monthlyStandard209", "fromKey": "minimumWage.hourlyRate", "multiplier": 209 },
+    { "key": "minimumWage2027.monthlyStandard209", "fromKey": "minimumWage2027.hourlyRate", "multiplier": 209 },
     { "key": "unemployment.dailyFloor", "fromKey": "unemployment.minWageBase", "multiplier": 6.4 },
     { "key": "youthFutureSavings.principalMax", "fromKey": "youthFutureSavings.monthlyMax", "multiplier": 36 },
     { "key": "youthFutureSavings.contribMonthlyMaxGeneral", "fromKey": "youthFutureSavings.monthlyMax", "multiplier": 0.06 },

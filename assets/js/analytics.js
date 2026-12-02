@@ -23,6 +23,8 @@
     "calc-tax-refund":        { type: "calculator", audience: "individual" },
     "calc-retirement-pay":    { type: "calculator", audience: "individual" },
     "calc-youth-deposit":     { type: "calculator", audience: "individual" },
+    "calc-median-income":     { type: "calculator", audience: "individual" },
+    "calc-parental-leave":    { type: "calculator", audience: "individual" },
     "policy-self-check":      { type: "diagnosis",  audience: "individual" },
   };
 
@@ -34,13 +36,15 @@
     ["goodwill-protection-check/", "goodwill-check"],
     ["retirement-pay-eligibility-check/", "retirement-eligibility"],
     ["review-helper/", "review-helper"],
-    ["calc-net-salary.html", "calc-net-salary"],
-    ["calc-eitc.html", "calc-eitc"],
-    ["calc-minimum-wage.html", "calc-minimum-wage"],
-    ["calc-unemployment.html", "calc-unemployment"],
-    ["calc-tax-refund.html", "calc-tax-refund"],
-    ["calc-retirement-pay.html", "calc-retirement-pay"],
-    ["calc-youth-deposit.html", "calc-youth-deposit"],
+    ["calc-net-salary", "calc-net-salary"],
+    ["calc-eitc", "calc-eitc"],
+    ["calc-minimum-wage", "calc-minimum-wage"],
+    ["calc-unemployment", "calc-unemployment"],
+    ["calc-tax-refund", "calc-tax-refund"],
+    ["calc-retirement-pay", "calc-retirement-pay"],
+    ["calc-youth-deposit", "calc-youth-deposit"],
+    ["calc-median-income", "calc-median-income"],
+    ["calc-parental-leave", "calc-parental-leave"],
   ];
 
   function isDebugMode() {

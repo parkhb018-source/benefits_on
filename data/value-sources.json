@@ -11,6 +11,13 @@
       "baseYear": 2026,
       "verifiedAt": null
     },
+    "constants.minimumWage2027": {
+      "label": "최저임금 (2027년)",
+      "sourceName": "고용노동부 2026.08.05 고시 (2027년 적용 최저임금)",
+      "sourceUrl": null,
+      "baseYear": 2027,
+      "verifiedAt": null
+    },
     "constants.basicPension": {
       "label": "기초연금 지급액·선정기준",
       "sourceName": "보건복지부 2026년 고시",
@@ -58,6 +65,20 @@
       "sourceName": "보건복지부 2026년 기준 중위소득 고시 (급여별 선정기준 비율)",
       "sourceUrl": null,
       "baseYear": 2026,
+      "verifiedAt": null
+    },
+    "constants.medianIncome2027": {
+      "label": "2027년 기준 중위소득",
+      "sourceName": "보건복지부 기준 중위소득 안내 (연도별 기준 중위소득 표)",
+      "sourceUrl": "https://www.mohw.go.kr/menu.es?mid=a10708010900",
+      "baseYear": 2027,
+      "verifiedAt": "2026-12-02"
+    },
+    "constants.medianIncomeBenefitRatios2027": {
+      "label": "급여별 선정기준(기준 중위소득 대비 비율, 2027년)",
+      "sourceName": "보건복지부 2026.07.28 중앙생활보장위원회 의결 (2027년 급여별 선정기준)",
+      "sourceUrl": null,
+      "baseYear": 2027,
       "verifiedAt": null
     },
     "constants.youthFutureSavings": {
@@ -252,8 +273,8 @@
   },
   "calculators": {
     "calc-eitc": ["constants.eitc"],
-    "calc-median-income": ["constants.medianIncome2026", "constants.medianIncomeBenefitRatios2026"],
-    "calc-minimum-wage": ["constants.minimumWage"],
+    "calc-median-income": ["constants.medianIncome2026", "constants.medianIncomeBenefitRatios2026", "constants.medianIncome2027", "constants.medianIncomeBenefitRatios2027"],
+    "calc-minimum-wage": ["constants.minimumWage", "constants.minimumWage2027"],
     "calc-unemployment": ["constants.unemployment"],
     "calc-net-salary": ["income-tax.insurance", "income-tax.wageDeduction", "income-tax.basicDeductionPerPerson", "income-tax.incomeTaxBrackets", "income-tax.wageIncomeTaxCredit", "income-tax.localIncomeTax"],
     "calc-tax-refund": ["income-tax.wageDeduction", "income-tax.basicDeductionPerPerson", "income-tax.incomeTaxBrackets", "income-tax.wageIncomeTaxCredit"],
