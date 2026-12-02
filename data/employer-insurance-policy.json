@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "note": "사장님 4대보험 부담금 계산기 값. 요율은 만분율 정수(719 = 7.19%). 계산은 정수 곱셈 후 원 미만 버림. 고용·산재보험은 2027 요율 고시 후 추가.",
+    "lastUpdated": "2026-12-02"
+  },
+  "years": [2026, 2027],
+  "pension": {
+    "label": "국민연금",
+    "rateBp": { "2026": 950, "2027": 1000 },
+    "employerDivisor": 2,
+    "baseTruncateUnit": 1000,
+    "baseLimit": { "from": "2026-07-01", "to": "2027-06-30", "min": 410000, "max": 6590000 },
+    "exemptAge": 60,
+    "source": "국민연금공단 알기 쉬운 국민연금: 연금보험료"
+  },
+  "health": {
+    "label": "건강보험",
+    "rateBp": { "2026": 719, "2027": 719 },
+    "employerDivisor": 2,
+    "source": "보건복지부 제15차 건강보험정책심의위원회 결과 (2026.09.08)"
+  },
+  "ltCare": {
+    "label": "장기요양보험",
+    "ratioToHealthBp": { "2026": 1314, "2027": 1390 },
+    "rateOfIncomeText": { "2026": "0.9448%", "2027": "0.9994%" },
+    "employerDivisor": 2,
+    "source": "보건복지부 2026년 제5차 장기요양위원회 (2026.10.30)"
+  },
+  "retirement": {
+    "label": "퇴직금 적립 참고액",
+    "monthlyDivisor": 12,
+    "minServiceYears": 1,
+    "minWeeklyHours": 15,
+    "source": "근로자퇴직급여 보장법 제4조 제1항·제8조 제1항"
+  }
+}

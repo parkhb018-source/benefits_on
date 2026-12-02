@@ -269,6 +269,34 @@
       "sourceUrl": "https://www.kebhana.com/cont/mall/mall08/mall0802/mall080201/1465824_115194.jsp",
       "baseYear": 2026,
       "verifiedAt": null
+    },
+    "employer-insurance.pension": {
+      "label": "국민연금 보험료율·기준소득월액 상하한 (사업주 부담)",
+      "sourceName": "국민연금공단 알기 쉬운 국민연금: 연금보험료",
+      "sourceUrl": "https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0038M0.do",
+      "baseYear": 2027,
+      "verifiedAt": "2026-12-02"
+    },
+    "employer-insurance.health": {
+      "label": "건강보험료율 (사업주 부담)",
+      "sourceName": "보건복지부 제15차 건강보험정책심의위원회 결과 브리핑 (2026.09.08)",
+      "sourceUrl": "https://www.korea.kr/policy/civilView.do?newsId=156780681",
+      "baseYear": 2027,
+      "verifiedAt": "2026-12-02"
+    },
+    "employer-insurance.ltCare": {
+      "label": "장기요양보험료율 (사업주 부담)",
+      "sourceName": "보건복지부 2026년 제5차 장기요양위원회 (2026.10.30)",
+      "sourceUrl": "https://www.korea.kr/news/policyNewsView.do?newsId=148974757",
+      "baseYear": 2027,
+      "verifiedAt": "2026-12-02"
+    },
+    "employer-insurance.retirement": {
+      "label": "퇴직금 지급 기준",
+      "sourceName": "찾기 쉬운 생활법령정보 — 퇴직금 (근로자퇴직급여 보장법 제8조)",
+      "sourceUrl": "https://easylaw.go.kr/CSP/CsmMain.laf?csmSeq=999",
+      "baseYear": null,
+      "verifiedAt": "2026-12-02"
     }
   },
   "calculators": {

@@ -1278,6 +1278,7 @@ const POLICY_FILE_ALIASES = {
   'youth-deposit': 'youth-deposit-policy.json',
   'retirement-pay': 'retirement-pay-net-calculator-policy.json',
   'parental-leave': 'parental-leave-policy.json',
+  'employer-insurance': 'employer-insurance-policy.json',
 };
 
 function getDeep(obj, dotPath) {
