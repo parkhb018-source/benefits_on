@@ -84,6 +84,37 @@ function loadPolicyTargets() {
   return out;
 }
 
+/* 자가진단 신청기간(benefit-conditions.json period) ↔ 카드 신청기한(policies.json deadline) 비교 — 경고 전용, 읽기만.
+   카드 기한만 고치고 조건 파일을 안 고치는 누락을 바로 보이게 한다. 맞추는 법: fetch-conditions.js --ids=... */
+function warnPeriodDrift(policies) {
+  const { buildPeriod } = require('./fetch-conditions.js'); // 실행 가드 있음 — require 만으로는 API 호출·쓰기 없음
+  const conds = readJson('benefit-conditions.json').conditions || {};
+  const byId = new Map(policies.map((p) => [p.id, p]));
+  const drift = [];
+  const noCard = [];
+  const ids = Object.keys(conds);
+  ids.forEach((id) => {
+    const p = byId.get(id);
+    if (!p) { noCard.push(id); return; }
+    const want = buildPeriod(p.deadline);
+    const have = conds[id].period || {};
+    if (['raw', 'start', 'end', 'always'].some((k) => have[k] !== want[k])) drift.push({ id, title: p.title, have: have.raw, want: want.raw });
+  });
+  if (!drift.length && !noCard.length) {
+    console.log('[build-pages] 자가진단 신청기간 ↔ 카드 신청기한 일치 (' + ids.length + '건 검사)');
+    return;
+  }
+  if (drift.length) {
+    console.warn('[build-pages] 경고: 자가진단 신청기간이 카드 신청기한과 다름 ' + drift.length + '건 — node scripts/fetch-conditions.js --ids=' +
+      drift.map((d) => d.id).join(',') + ' 로 맞추세요');
+    drift.forEach((d) => console.warn('  - ' + d.id + ' ' + d.title + ': "' + d.have + '" → "' + d.want + '"'));
+  }
+  if (noCard.length) {
+    console.warn('[build-pages] 경고: 자가진단 조건은 있는데 카드 없음 ' + noCard.length + '건 (policies.json 에 없는 id)');
+    noCard.forEach((id) => console.warn('  - ' + id + ': 카드 없음'));
+  }
+}
+
 /* 참고용 기대 카드 수 (2026-10 메뉴 개편 기준). 실제 검증은 "렌더된 수 === 배정 항목 수" 로 하고,
    이 값과 어긋나면 에러가 아니라 경고만 낸다 — 정책 추가 시 빌드가 막히면 안 되기 때문. */
 const EXPECTED_COUNTS = {
@@ -1731,6 +1762,8 @@ function main() {
     console.warn('\n[build-pages] 경고: status="expired" 정책 ' + expired.length + '건 (현재는 그대로 렌더됨):');
     expired.forEach((p) => console.warn('  - [' + p.category + '] ' + (p.benefit || p.title)));
   }
+
+  warnPeriodDrift(policies); // 자가진단 신청기간 ↔ 카드 신청기한 (경고 전용)
 
   // ── 메뉴 페이지 (정책 카드 + 글 카드) ──
   report.articleCounts = {};

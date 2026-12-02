@@ -3,7 +3,12 @@
 // data/policies.json에 있는 서비스ID만 골라 보조금24 v3 supportConditions API를 호출하고
 // data/benefit-conditions.json(엔진이 읽는 조건 데이터)으로 저장한다.
 //
-// 실행: node scripts/fetch-conditions.js
+// 실행(일부 갱신 — 이것만 쓴다):
+//   node scripts/fetch-conditions.js --ids=<서비스ID,서비스ID> --dry-run   # 미리보기(파일 안 씀)
+//   node scripts/fetch-conditions.js --ids=<서비스ID,서비스ID>             # 그 id만 반영
+//   → 고른 id만 정부24 현행 조건 + policies.json 신청기한으로 다시 만들어 그 자리에서 교체한다.
+//     다른 id 항목과 meta 는 한 글자도 바꾸지 않는다. 정부24 자료 없음·제외 대상이면 그 id는 그대로 둔다.
+// ★ 옵션 없는 전체 실행(node scripts/fetch-conditions.js)은 하지 말 것 — 조건 파일 전체를 덮어쓴다.
 // 키는 policy-explorer/.env 의 SUBSIDY_SERVICE_KEY 에서 읽는다(화면에 출력하지 않는다).
 // Node 표준 라이브러리만 사용(fetch는 Node 18+ 내장).
 
@@ -261,11 +266,176 @@ async function main() {
   );
 }
 
+/* ── 일부 갱신(--ids) ─────────────────────────────────── */
+
+/** 명령줄 인자 → { ids, dryRun }. 인자가 하나도 없으면 null(전체 실행). 잘못된 인자는 오류. */
+function parseArgs(argv) {
+  if (argv.length === 0) return null;
+  let ids = null;
+  let dryRun = false;
+  for (const arg of argv) {
+    if (arg === '--dry-run') dryRun = true;
+    else if (arg === '--ids' || arg.startsWith('--ids=')) {
+      ids = [...new Set(arg.slice('--ids='.length).split(',').map((s) => s.trim()).filter(Boolean))];
+    } else throw new Error(`알 수 없는 인자: ${arg} (사용법: --ids=<id,id> [--dry-run])`);
+  }
+  if (!ids || ids.length === 0) throw new Error('--ids=<id,id> 가 비어 있습니다 (옵션 없는 전체 실행은 하지 마세요)');
+  return { ids, dryRun };
+}
+
+/** 기존 파일 객체 + { id: 새 항목 } → 새 파일 객체. 기존 id는 그 자리 교체, 없던 id는 맨 뒤. meta 등 나머지는 그대로. */
+function mergeConditionEntries(currentFile, newEntriesById) {
+  const current = currentFile.conditions || {};
+  const conditions = {};
+  for (const id of Object.keys(current)) {
+    conditions[id] = Object.prototype.hasOwnProperty.call(newEntriesById, id) ? newEntriesById[id] : current[id];
+  }
+  for (const id of Object.keys(newEntriesById)) {
+    if (!Object.prototype.hasOwnProperty.call(current, id)) conditions[id] = newEntriesById[id];
+  }
+  return { ...currentFile, conditions };
+}
+
+/** 쓰기 전 검사: 대상 밖 id·meta·키 순서가 그대로인지. 문제 목록(빈 배열이면 통과)을 돌려준다. */
+function checkOnlyTargetsChanged(before, after, targetIds) {
+  const problems = [];
+  const targets = new Set(targetIds);
+  const topBefore = Object.keys(before);
+  const topAfter = Object.keys(after);
+  if (JSON.stringify(topBefore) !== JSON.stringify(topAfter)) problems.push('최상위 키가 바뀜');
+  for (const k of topBefore) {
+    if (k !== 'conditions' && JSON.stringify(before[k]) !== JSON.stringify(after[k])) problems.push(`${k} 가 바뀜`);
+  }
+  const b = before.conditions || {};
+  const a = after.conditions || {};
+  const keysB = Object.keys(b);
+  const keysA = Object.keys(a);
+  if (JSON.stringify(keysA.slice(0, keysB.length)) !== JSON.stringify(keysB)) problems.push('기존 id 순서가 바뀜');
+  const added = keysA.slice(keysB.length);
+  if (added.some((id) => !targets.has(id))) problems.push('대상 밖 id가 추가됨');
+  if (keysA.length !== keysB.length + added.length) problems.push('항목 수가 맞지 않음');
+  for (const id of keysB) {
+    if (!targets.has(id) && JSON.stringify(b[id]) !== JSON.stringify(a[id])) problems.push(`대상 밖 ${id} 가 바뀜`);
+  }
+  return problems;
+}
+
+/** 항목 하나의 바뀌기 전 → 뒤를 사람이 읽을 줄 목록으로. 바뀐 게 없으면 빈 배열. */
+function describeEntryChange(oldEntry, newEntry) {
+  const show = (c) => (c ? (Array.isArray(c.value) ? c.value.join('·') : JSON.stringify(c.value)) : '(없음)');
+  if (!oldEntry) {
+    return ['새 항목'].concat(newEntry.conditions.map((c) => `${c.type}: ${show(c)}`), [`period.raw: "${newEntry.period.raw}"`]);
+  }
+  if (JSON.stringify(oldEntry) === JSON.stringify(newEntry)) return [];
+  const lines = [];
+  if (oldEntry.serviceId !== newEntry.serviceId) lines.push(`serviceId: ${oldEntry.serviceId} → ${newEntry.serviceId}`);
+  const types = [...new Set(oldEntry.conditions.map((c) => c.type).concat(newEntry.conditions.map((c) => c.type)))];
+  for (const type of types) {
+    const o = oldEntry.conditions.find((c) => c.type === type);
+    const n = newEntry.conditions.find((c) => c.type === type);
+    if (JSON.stringify(o) === JSON.stringify(n)) continue;
+    let line = `${type}: ${show(o)} → ${show(n)}`;
+    if (o && n && Array.isArray(o.value) && Array.isArray(n.value) && type !== 'age') {
+      const plus = n.value.filter((v) => !o.value.includes(v));
+      const minus = o.value.filter((v) => !n.value.includes(v));
+      line += ` (${plus.length ? '+' + plus.join('·') : ''}${plus.length && minus.length ? ' ' : ''}${minus.length ? '-' + minus.join('·') : ''})`;
+    }
+    if (o && n && (o.op !== n.op || o.required !== n.required)) line += ` [op ${o.op}→${n.op}, required ${o.required}→${n.required}]`;
+    lines.push(line);
+  }
+  for (const k of ['raw', 'start', 'end', 'always']) {
+    const o = oldEntry.period ? oldEntry.period[k] : undefined;
+    const n = newEntry.period ? newEntry.period[k] : undefined;
+    if (o !== n) lines.push(`period.${k}: ${JSON.stringify(o)} → ${JSON.stringify(n)}`);
+  }
+  return lines;
+}
+
+async function mainIds({ ids, dryRun }) {
+  const policies = JSON.parse(fs.readFileSync(POLICIES_PATH, 'utf-8')).policies || [];
+  const policyById = new Map(policies.map((p) => [p.id, p]));
+  const missing = ids.filter((id) => !policyById.has(id));
+  if (missing.length) throw new Error(`policies.json 에 없는 id: ${missing.join(', ')} — 아무것도 쓰지 않았습니다`);
+
+  const text = fs.readFileSync(OUTPUT_PATH, 'utf-8');
+  const before = JSON.parse(text);
+  const current = before.conditions || {};
+  const serviceKey = readEnvKey(ENV_PATH, 'SUBSIDY_SERVICE_KEY');
+
+  console.log(`대상 ${ids.length}건${dryRun ? ' (미리보기 — 파일 안 씀)' : ''}`);
+  const newEntries = {};
+  const count = { changed: 0, same: 0, skipped: 0, failed: 0 };
+
+  for (let i = 0; i < ids.length; i++) {
+    const id = ids[i];
+    const policy = policyById.get(id);
+    const label = `[${i + 1}/${ids.length}] ${id} ${policy.title || ''}`;
+    if (i > 0) await delay(REQUEST_DELAY_MS);
+    let record;
+    try {
+      record = await fetchConditionByServiceId(serviceKey, id);
+    } catch (err) {
+      count.failed += 1;
+      console.log(`· ${label} — 실패(${String(err.message).split(serviceKey).join('***')}), 그대로 둠`);
+      continue;
+    }
+    let skipReason = null;
+    let built = null;
+    if (!record) skipReason = '정부24 자료 없음';
+    else if (isFisheryOnlyLifecycle(record)) skipReason = '제외 대상(농림어축 생애주기뿐)';
+    else {
+      built = buildConditions(record);
+      if (built.length === 0) skipReason = '개인 조건 없음(사업자 대상 등)';
+    }
+    if (skipReason) {
+      count.skipped += 1;
+      console.log(`· ${label} — 건너뜀: ${skipReason}${current[id] ? ' (기존 항목 그대로 둠)' : ''}`);
+      continue;
+    }
+    const entry = { serviceId: id, conditions: built, period: buildPeriod(policy.deadline) };
+    const lines = describeEntryChange(current[id], entry);
+    if (lines.length === 0) {
+      count.same += 1;
+      console.log(`· ${label} — 변경 없음`);
+      continue;
+    }
+    count.changed += 1;
+    newEntries[id] = entry;
+    console.log(`· ${label} — 바뀜`);
+    lines.forEach((l) => console.log(`    ${l}`));
+  }
+
+  const summary = `바뀜 ${count.changed} · 변경 없음 ${count.same} · 건너뜀 ${count.skipped} · 실패 ${count.failed}`;
+  if (dryRun || count.changed === 0) {
+    console.log(`\n${summary}${dryRun ? ' (미리보기 — 파일 안 씀)' : ' (쓸 내용 없음)'}`);
+    return count;
+  }
+
+  const after = mergeConditionEntries(before, newEntries);
+  const problems = checkOnlyTargetsChanged(before, after, Object.keys(newEntries));
+  if (problems.length) throw new Error(`쓰기 전 검사 실패 — 쓰지 않았습니다: ${problems.join(', ')}`);
+  const eol = text.includes('\r\n') ? '\r\n' : '\n'; // 작업 복사본의 줄끝을 그대로 둔다(저장소에는 LF로 들어감)
+  fs.writeFileSync(OUTPUT_PATH, (JSON.stringify(after, null, 2) + '\n').split('\n').join(eol), 'utf-8');
+  console.log(`\n${summary} → ${path.relative(ROOT, OUTPUT_PATH)}`);
+  return count;
+}
+
 if (require.main === module) {
-  main().catch((err) => {
+  let args;
+  try {
+    args = parseArgs(process.argv.slice(2));
+  } catch (err) {
+    console.error('실패:', err.message);
+    process.exit(1);
+  }
+  const run = args ? mainIds(args).then((count) => { if (count.failed) process.exitCode = 1; }) : main();
+  run.catch((err) => {
     console.error('실패:', err.message);
     process.exit(1);
   });
 }
 
-module.exports = { readEnvKey, fetchConditionByServiceId, buildConditions, buildPeriod, parsePeriodEnd, isFisheryOnlyLifecycle };
+module.exports = {
+  readEnvKey, fetchConditionByServiceId, buildConditions, buildPeriod, parsePeriodEnd, isFisheryOnlyLifecycle,
+  parseArgs, mergeConditionEntries, checkOnlyTargetsChanged, describeEntryChange,
+};
