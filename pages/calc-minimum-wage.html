@@ -4,8 +4,8 @@
   <meta name="naver-site-verification" content="7275bfd241a8eaef8de75ca865a8e2a6a6093555" />
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>최저임금 월급 계산기 2026 — 시급 10,320원 월급 환산 — 혜택on</title>
-  <meta name="description" content="2026년 최저시급 10,320원 기준. 주휴수당 포함 월급, 209시간 환산액을 바로 계산하세요.">
+  <title>최저임금 월급 계산기 2026·2027 — 2027년 시급 10,700원 월급 환산 — 혜택on</title>
+  <meta name="description" content="2027년 최저시급 10,700원(1월 1일부터)과 2026년 10,320원 기준으로 주휴수당 포함 월급과 209시간 환산액을 바로 계산하세요.">
   <link rel="stylesheet" href="../style.css?v=20261202">
   <link rel="stylesheet" href="pages.css?v=20260914b">
   <style>
@@ -42,6 +42,10 @@
     .breadcrumb a:hover { text-decoration: underline; }
     .calc-btn-reset { width: 100%; padding: 12px; background: transparent; color: var(--text-muted); border: 1.5px solid var(--border); border-radius: 10px; font-size: 0.95rem; font-weight: 600; cursor: pointer; margin-top: 8px; transition: all .2s; }
     .calc-btn-reset:hover { background: var(--bg-soft); color: var(--text-dark); border-color: var(--text-muted); }
+    .year-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .year-tabs button { flex: 1 1 auto; padding: 10px 14px; background: transparent; color: var(--text-muted); border: 1.5px solid var(--border); border-radius: 10px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all .2s; }
+    .year-tabs button:hover { background: var(--bg-soft); color: var(--text-dark); border-color: var(--text-muted); }
+    .year-tabs button[aria-pressed="true"] { background: var(--primary); color: #fff; border-color: var(--primary); }
   </style>
   <link rel="canonical" href="https://benefitson.org/pages/calc-minimum-wage">
   <meta property="og:url" content="https://benefitson.org/pages/calc-minimum-wage">
@@ -50,8 +54,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:site_name" content="혜택on">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="최저임금 월급 계산기 2026 — 시급 10,320원 월급 환산 — 혜택on">
-  <meta name="twitter:description" content="2026년 최저시급 10,320원 기준. 주휴수당 포함 월급, 209시간 환산액을 바로 계산하세요.">
+  <meta name="twitter:title" content="최저임금 월급 계산기 2026·2027 — 2027년 시급 10,700원 월급 환산 — 혜택on">
+  <meta name="twitter:description" content="2027년 최저시급 10,700원(1월 1일부터)과 2026년 10,320원 기준으로 주휴수당 포함 월급과 209시간 환산액을 바로 계산하세요.">
   <meta name="twitter:image" content="https://benefitson.org/og-image.png">
   <meta name="robots" content="index, follow">
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -109,14 +113,19 @@ data-ad-height = "100"></ins>
   </nav>
 
   <main>
+    <!-- policy-deps: constants:minimumWage.hourlyRate, constants:minimumWage.monthlyStandard209, constants:minimumWage.increaseRate, constants:minimumWage2027.hourlyRate, constants:minimumWage2027.monthlyStandard209, constants:minimumWage2027.increaseRate -->
     <div class="calc-page-wrap">
       <p class="breadcrumb"><a href="../">홈</a> &rsaquo; <a href="calculators">계산기</a> &rsaquo; 최저임금 계산기</p>
       <h1 class="calc-page-title">최저임금 월급 계산기</h1>
       <p class="calc-page-sub">근무시간을 입력하면 주휴수당을 포함한 월 최저임금을 바로 계산해드려요.</p>
 
       <div class="policy-data-badge">✅ <strong data-policy-date>2026-06-18</strong> 기준 최신 데이터</div>
-      <div class="wage-update-notice">
-        📌 2026년 최저시급: <strong><span data-policy="minimumWage.hourlyRate" data-policy-format="currency">10,320원</span></strong> (2025년 대비 <span data-policy="minimumWage.increaseRate">2.9%</span> 인상, 고용노동부 확정). 월 환산: <strong><span data-policy="minimumWage.monthlyStandard209" data-policy-format="currency">2,156,880원</span></strong>
+      <div class="year-tabs" id="yearTabs" role="group" aria-label="적용 연도 선택">
+        <button type="button" data-year="2026" aria-pressed="true">2026년 (지금 적용)</button>
+        <button type="button" data-year="2027" aria-pressed="false">2027년 (1월 1일부터)</button>
+      </div>
+      <div class="wage-update-notice" id="wageNotice">
+        📌 2026년 최저시급: <strong>10,320원</strong> (2025년 대비 2.9% 인상, 고용노동부 고시). 월 환산: <strong>2,156,880원</strong>
       </div>
 
       <div class="calc-card">
@@ -148,10 +157,8 @@ data-ad-height = "100"></ins>
         </div>
         <div class="calc-field">
           <label for="hourly-wage">시급 (원)</label>
-          <input type="number" id="hourly-wage" value="" min="10320" step="10" placeholder="예) 10320"
-                 data-policy-default="minimumWage.hourlyRate"
-                 data-policy-min="minimumWage.hourlyRate">
-          <p class="field-hint">2026년 최저시급(<span data-policy="minimumWage.hourlyRate" data-policy-format="currency">10,320원</span>) 이상으로 입력하세요.</p>
+          <input type="number" id="hourly-wage" value="" min="10320" step="10" placeholder="예) 10320">
+          <p class="field-hint" id="wageHint">2026년 최저시급(10,320원) 이상으로 입력하세요.</p>
         </div>
         <button class="calc-btn" id="calcBtn">월급 계산하기</button>
         <button class="calc-btn-reset" id="resetBtn">초기화</button>
@@ -167,6 +174,17 @@ data-ad-height = "100"></ins>
       <div class="article-body" style="margin-top:8px;">
         <h2>주휴수당 포함 월급은 어떻게 계산되나요?</h2>
         <p>최저임금은 시급 기준이지만, 실제 월급은 시급뿐 아니라 <strong>주휴수당</strong>까지 포함해서 계산해야 정확합니다. 주휴수당은 1주 소정근로시간이 15시간 이상인 근로자가 개근했을 때 지급되는 유급휴일 수당입니다.</p>
+
+        <h2>연도별 최저임금</h2>
+        <table>
+          <thead><tr><th>구분</th><th>2026년</th><th>2027년</th></tr></thead>
+          <tbody>
+            <tr><td>시급</td><td>10,320원</td><td>10,700원</td></tr>
+            <tr><td>전년 대비 인상률</td><td>2.9%</td><td>3.7%</td></tr>
+            <tr><td>월 환산액(209시간)</td><td>2,156,880원</td><td>2,236,300원</td></tr>
+            <tr><td>적용 기간</td><td>2026.1.1 ~ 12.31</td><td>2027.1.1 ~ 12.31</td></tr>
+          </tbody>
+        </table>
 
         <h2>계산 방식</h2>
         <table>
@@ -189,11 +207,14 @@ data-ad-height = "100"></ins>
             <tr><td>주휴수당</td><td>적용 (8시간)</td><td>적용 (3시간)</td></tr>
             <tr><td>월 환산 시간</td><td>209시간</td><td>78시간</td></tr>
             <tr><td>월급 (2026년 최저시급 기준)</td><td>2,156,880원</td><td>804,960원</td></tr>
+            <tr><td>월급 (2027년 최저시급 기준)</td><td>2,236,300원</td><td>834,600원</td></tr>
           </tbody>
         </table>
         <p>같은 주 15시간이라도 하루 4시간씩 4일 이하로 쪼개 근무해 주당 근무시간이 15시간 미만이 되면 주휴수당이 발생하지 않으므로, 근무 스케줄을 짤 때 이 기준을 참고하면 좋습니다.</p>
 
         <h2>자주 묻는 질문</h2>
+        <h3>Q. 2027년 최저임금은 언제부터 적용되나요?</h3>
+        <p>2027년 1월 1일 근무분부터 시급 10,700원이 적용됩니다. 2026년 12월 31일까지 일한 시간은 2026년 최저시급 10,320원이 기준이라, 12월 근무분 급여를 1월에 받더라도 12월 근무분은 2026년 기준으로 봅니다. 위 계산기에서 연도를 골라 두 해를 비교해 보세요.</p>
         <h3>Q. 아르바이트도 최저임금과 주휴수당이 적용되나요?</h3>
         <p>네. 근로자 수, 고용 형태와 무관하게 주 15시간 이상 근무하면 주휴수당이 발생합니다. 사업장 규모와 상관없이 모든 근로자에게 최저임금이 적용됩니다.</p>
         <h3>Q. 수습 기간에는 최저임금보다 적게 받아도 되나요?</h3>
@@ -205,6 +226,7 @@ data-ad-height = "100"></ins>
           <p><strong>이 계산기의 기준</strong></p>
           <ul>
             <li>최저임금 — 고용노동부 2025.08.05 고시 · 기준 연도 2026</li>
+            <li>최저임금 (2027년) — 고용노동부 2026.08.05 고시 (2027년 적용 최저임금) · 기준 연도 2027</li>
           </ul>
           <p style="margin-bottom:0;">계산 결과는 참고용입니다. 바로잡은 내용은 <a href="updates" style="color: var(--primary);">업데이트 기록</a>에서 볼 수 있습니다.</p>
         </div>
@@ -259,10 +281,97 @@ data-ad-height = "100"></ins>
       }
     }, { once: true });
 
-    calcBtn.addEventListener('click', function () {
+    // ===== 연도 탭 (data/constants.json 의 calcYearTabs) =====
+    // 아래 폴백은 constants.json 불러오기 실패·관리자 localStorage에 옛 constants가 남은 경우에만 쓴다.
+    const YEAR_TABS_FALLBACK = [
+      { year: 2026, effectiveFrom: '2026-01-01', wage: 'minimumWage' },
+      { year: 2027, effectiveFrom: '2027-01-01', wage: 'minimumWage2027' },
+    ];
+    const WAGE_FALLBACK = {
+      minimumWage:     { hourlyRate: 10320, monthlyStandard209: 2156880, increaseRate: '2.9%' },
+      minimumWage2027: { hourlyRate: 10700, monthlyStandard209: 2236300, increaseRate: '3.7%' },
+    };
+    const yearTabsEl = document.getElementById('yearTabs');
+    const wageInput  = document.getElementById('hourly-wage');
+    // 오늘(한국 시간). 확인용으로 ?calc_date=YYYY-MM-DD 를 주면 그 날짜를 오늘로 본다.
+    const today = (function () {
+      const q = new URLSearchParams(location.search).get('calc_date');
+      if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) return q;
+      return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    }());
+    let selectedYear = null;
+    let current = null; // { year, wage } — applyYear()가 채운다
+
+    function won(n) { return n.toLocaleString('ko-KR') + '원'; }
+    function startText(t) { const p = t.effectiveFrom.split('-'); return Number(p[1]) + '월 ' + Number(p[2]) + '일'; }
+    function wageOf(t) { return (window.POLICY_DATA && window.POLICY_DATA[t.wage]) || WAGE_FALLBACK[t.wage]; }
+
+    function yearTabsConfig() {
+      const cfg  = window.POLICY_DATA && window.POLICY_DATA.calcYearTabs;
+      const list = cfg && Array.isArray(cfg[TOOL_ID]) && cfg[TOOL_ID].length ? cfg[TOOL_ID] : YEAR_TABS_FALLBACK;
+      const visible = list.slice(-((cfg && cfg.show) || 2));
+      let def = list[0];
+      list.forEach(function (t) { if (t.effectiveFrom <= today) def = t; });
+      if (visible.indexOf(def) === -1) def = visible[0];
+      return { visible: visible, defaultYear: def.year };
+    }
+
+    // 탭·안내 문구·시급 입력칸을 선택 연도로 맞춘다.
+    function applyYear() {
+      const c = yearTabsConfig();
+      if (!c.visible.some(function (t) { return t.year === selectedYear; })) selectedYear = c.defaultYear;
+      yearTabsEl.innerHTML = c.visible.map(function (t) {
+        const label = t.year === c.defaultYear ? t.year + '년 (지금 적용)'
+          : t.effectiveFrom > today ? t.year + '년 (' + startText(t) + '부터)'
+          : t.year + '년';
+        return '<button type="button" data-year="' + t.year + '" aria-pressed="' + (t.year === selectedYear) + '">' + label + '</button>';
+      }).join('');
+
+      const t = c.visible.find(function (v) { return v.year === selectedYear; });
+      const w = wageOf(t);
+      const future = t.effectiveFrom > today;
+      document.getElementById('wageNotice').innerHTML =
+        '📌 ' + t.year + '년 최저시급: <strong>' + won(w.hourlyRate) + '</strong> (' + (t.year - 1) + '년 대비 ' + w.increaseRate +
+        ' 인상, 고용노동부 고시). 월 환산: <strong>' + won(w.monthlyStandard209) + '</strong>' +
+        (future ? ' · ' + t.year + '년 ' + startText(t) + '부터 적용' : '');
+      document.getElementById('wageHint').textContent = t.year + '년 최저시급(' + won(w.hourlyRate) + ') 이상으로 입력하세요.';
+
+      // 입력칸이 비었거나 어느 연도의 최저시급 그대로면 선택 연도 시급으로 바꾸고, 직접 넣은 값은 둔다.
+      const knownRates = c.visible.map(function (v) { return wageOf(v).hourlyRate; })
+        .concat(Object.keys(WAGE_FALLBACK).map(function (k) { return WAGE_FALLBACK[k].hourlyRate; }));
+      if (wageInput.value === '' || knownRates.indexOf(Number(wageInput.value)) !== -1) wageInput.value = w.hourlyRate;
+      wageInput.min = w.hourlyRate;
+      wageInput.placeholder = '예) ' + w.hourlyRate;
+      current = { year: t.year, wage: w };
+    }
+
+    function refreshYear() {
+      applyYear();
+      if (calcResult.classList.contains('show')) calculate(); // 같은 입력으로 다시 계산 (GA 실행 이벤트는 보내지 않음)
+    }
+
+    yearTabsEl.addEventListener('click', function (e) {
+      const btn = e.target.closest('button[data-year]');
+      if (!btn) return;
+      selectedYear = Number(btn.dataset.year);
+      refreshYear();
+    });
+
+    applyYear();
+    // POLICY_DATA는 늦게 올 수 있다 — 도착하면(최대 3초, 50ms 간격 확인) 선택한 연도를 유지한 채 다시 그린다.
+    (function waitForPolicyData() {
+      let waited = 0;
+      const timer = setInterval(function () {
+        waited += 50;
+        if (window.POLICY_DATA) { clearInterval(timer); refreshYear(); }
+        else if (waited >= 3000) clearInterval(timer);
+      }, 50);
+    }());
+
+    function calculate() {
       const dailyHours = parseInt(document.getElementById('daily-hours').value);
       const workDays   = parseInt(document.getElementById('work-days').value);
-      const minWage    = (window.POLICY_DATA && window.POLICY_DATA.minimumWage.hourlyRate) || 10320;
+      const minWage    = current.wage.hourlyRate;
       const hourlyWage = parseInt(document.getElementById('hourly-wage').value) || minWage;
 
       const weeklyHours = dailyHours * workDays;
@@ -283,6 +392,7 @@ data-ad-height = "100"></ins>
       monthlyTotalEl.textContent = '월 ' + monthlyPay.toLocaleString() + '원';
 
       const rows = [
+        ['적용 연도', current.year + '년 기준 (최저시급 ' + won(minWage) + ')'],
         ['주당 소정근로시간', weeklyHours + '시간'],
         ['주휴수당 적용', hasJuHyu ? '적용 (주 ' + juHyuHours.toFixed(1) + '시간)' : '미적용 (주 15시간 미만)'],
         ['월 환산 총 근무시간', monthlyHours + '시간'],
@@ -298,6 +408,10 @@ data-ad-height = "100"></ins>
         '※ 위 금액은 세금·4대보험 공제 전 금액입니다. 실수령액은 실수령액 계산기를 이용해주세요. 주휴수당은 1주 소정근로시간이 15시간 이상인 경우 발생합니다.';
 
       calcResult.classList.add('show');
+    }
+
+    calcBtn.addEventListener('click', function () {
+      calculate();
       calcResult.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       safeTrack(() => window.trackToolRun && window.trackToolRun(TOOL_ID));
     });

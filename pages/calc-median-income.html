@@ -4,8 +4,8 @@
   <meta name="naver-site-verification" content="7275bfd241a8eaef8de75ca865a8e2a6a6093555" />
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>기준중위소득 계산기 2026 — 생계급여·의료급여·주거급여·교육급여 자격 확인 — 혜택on</title>
-  <meta name="description" content="가구원수와 월 소득을 입력하면 기준중위소득 대비 몇 %인지, 생계급여·의료급여·주거급여·교육급여 각각의 소득 기준을 충족하는지 바로 확인할 수 있습니다.">
+  <title>기준중위소득 계산기 2026·2027 — 생계급여·의료급여·주거급여·교육급여 자격 확인 — 혜택on</title>
+  <meta name="description" content="2026년·2027년 기준으로, 가구원수와 월 소득을 입력하면 기준중위소득 대비 몇 %인지, 생계급여·의료급여·주거급여·교육급여 각각의 소득 기준을 충족하는지 바로 확인할 수 있습니다.">
   <link rel="stylesheet" href="../style.css?v=20261202">
   <link rel="stylesheet" href="pages.css?v=20260914b">
   <style>
@@ -52,6 +52,10 @@
     .section-divider { border: none; border-top: 1px dashed var(--border); margin: 20px 0; }
     .calc-btn-reset { width: 100%; padding: 12px; background: transparent; color: var(--text-muted); border: 1.5px solid var(--border); border-radius: 10px; font-size: 0.95rem; font-weight: 600; cursor: pointer; margin-top: 8px; transition: all .2s; }
     .calc-btn-reset:hover { background: var(--bg-soft); color: var(--text-dark); border-color: var(--text-muted); }
+    .year-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .year-tabs button { flex: 1 1 auto; padding: 10px 14px; background: transparent; color: var(--text-muted); border: 1.5px solid var(--border); border-radius: 10px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all .2s; }
+    .year-tabs button:hover { background: var(--bg-soft); color: var(--text-dark); border-color: var(--text-muted); }
+    .year-tabs button[aria-pressed="true"] { background: var(--primary); color: #fff; border-color: var(--primary); }
   </style>
   <link rel="canonical" href="https://benefitson.org/pages/calc-median-income">
   <meta property="og:url" content="https://benefitson.org/pages/calc-median-income">
@@ -60,8 +64,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:site_name" content="혜택on">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="기준중위소득 계산기 2026 — 생계급여·의료급여·주거급여·교육급여 자격 확인 — 혜택on">
-  <meta name="twitter:description" content="가구원수와 월 소득을 입력하면 기준중위소득 대비 몇 %인지, 생계급여·의료급여·주거급여·교육급여 각각의 소득 기준을 충족하는지 바로 확인할 수 있습니다.">
+  <meta name="twitter:title" content="기준중위소득 계산기 2026·2027 — 생계급여·의료급여·주거급여·교육급여 자격 확인 — 혜택on">
+  <meta name="twitter:description" content="2026년·2027년 기준으로, 가구원수와 월 소득을 입력하면 기준중위소득 대비 몇 %인지, 생계급여·의료급여·주거급여·교육급여 각각의 소득 기준을 충족하는지 바로 확인할 수 있습니다.">
   <meta name="twitter:image" content="https://benefitson.org/og-image.png">
   <meta name="robots" content="index, follow">
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -119,6 +123,7 @@ data-ad-height = "100"></ins>
   </nav>
 
   <main>
+    <!-- policy-deps: constants:medianIncome2026.person1, constants:medianIncome2026.person2, constants:medianIncome2026.person3, constants:medianIncome2026.person4, constants:medianIncome2026.person5, constants:medianIncome2026.person6, constants:medianIncome2026.person7, constants:medianIncome2026.person8Step, constants:medianIncome2027.person1, constants:medianIncome2027.person2, constants:medianIncome2027.person3, constants:medianIncome2027.person4, constants:medianIncome2027.person5, constants:medianIncome2027.person6, constants:medianIncome2027.person7, constants:medianIncome2027.person8Step, constants:medianIncomeBenefitRatios2026.livelihood, constants:medianIncomeBenefitRatios2026.medical, constants:medianIncomeBenefitRatios2026.housing, constants:medianIncomeBenefitRatios2026.education, constants:medianIncomeBenefitRatios2027.livelihood, constants:medianIncomeBenefitRatios2027.medical, constants:medianIncomeBenefitRatios2027.housing, constants:medianIncomeBenefitRatios2027.education -->
     <div class="calc-page-wrap">
       <p class="breadcrumb"><a href="../">홈</a> &rsaquo; <a href="calculators">계산기</a> &rsaquo; 기준중위소득 계산기</p>
       <div class="policy-data-badge">✅ <strong data-policy-date>2026-06-18</strong> 기준 최신 데이터</div>
@@ -127,6 +132,11 @@ data-ad-height = "100"></ins>
 
       <div class="info-box">
         💡 <strong>기준중위소득이란?</strong> 정부가 매년 고시하는 국민 소득의 중간값으로, 생계급여·의료급여·주거급여·교육급여 등 각종 복지제도의 소득 기준선으로 쓰입니다. 가구원수가 많을수록 기준 금액도 커집니다.
+      </div>
+
+      <div class="year-tabs" id="yearTabs" role="group" aria-label="적용 연도 선택">
+        <button type="button" data-year="2026" aria-pressed="true">2026년 (지금 적용)</button>
+        <button type="button" data-year="2027" aria-pressed="false">2027년 (1월 1일부터)</button>
       </div>
 
       <div class="calc-card">
@@ -166,7 +176,7 @@ data-ad-height = "100"></ins>
           </div>
           <p class="result-note-small">
             ※ 실제 수급 여부는 소득뿐 아니라 재산을 소득으로 환산한 소득인정액, 부양의무자 기준 등을 종합적으로 봅니다. 이 계산기는 소득만으로 계산한 참고용 결과이며, 정확한 자격은 거주지 읍면동 주민센터 또는 복지로(bokjiro.go.kr)에서 확인하세요.<br>
-            ※ 2026년 보건복지부 고시 기준중위소득 기준입니다.
+            <span id="yearBasisNote">※ 2026년 보건복지부 기준중위소득 기준입니다.</span>
           </p>
         </div>
       </div>
@@ -175,22 +185,23 @@ data-ad-height = "100"></ins>
         <h2>기준중위소득은 어떻게 계산되나요?</h2>
         <p>기준중위소득은 보건복지부가 매년 8월 다음 연도 기준으로 고시하는 국민 가구소득의 중간값입니다. 생계급여·의료급여·주거급여·교육급여는 각각 이 기준중위소득의 일정 비율 이하 소득 가구를 지원 대상으로 합니다. 내 소득이 기준중위소득의 몇 %에 해당하는지 알면 어떤 급여를 신청할 수 있는지 가늠할 수 있습니다.</p>
 
-        <h2>2026년 기준중위소득 (100%, 월 기준)</h2>
+        <h2>2026년·2027년 기준중위소득 (100%, 월 기준)</h2>
         <table>
-          <thead><tr><th>가구원수</th><th>기준중위소득(100%)</th></tr></thead>
+          <thead><tr><th>가구원수</th><th>2026년</th><th>2027년</th></tr></thead>
           <tbody>
-            <tr><td>1인</td><td>2,564,238원</td></tr>
-            <tr><td>2인</td><td>4,199,292원</td></tr>
-            <tr><td>3인</td><td>5,359,036원</td></tr>
-            <tr><td>4인</td><td>6,494,738원</td></tr>
-            <tr><td>5인</td><td>7,556,719원</td></tr>
-            <tr><td>6인</td><td>8,555,952원</td></tr>
-            <tr><td>7인</td><td>9,515,150원</td></tr>
-            <tr><td>8인 이상</td><td>7인 기준액 + (가구원수−7) × 959,198원</td></tr>
+            <tr><td>1인</td><td>2,564,238원</td><td>2,736,042원</td></tr>
+            <tr><td>2인</td><td>4,199,292원</td><td>4,480,645원</td></tr>
+            <tr><td>3인</td><td>5,359,036원</td><td>5,718,091원</td></tr>
+            <tr><td>4인</td><td>6,494,738원</td><td>6,929,885원</td></tr>
+            <tr><td>5인</td><td>7,556,719원</td><td>8,063,019원</td></tr>
+            <tr><td>6인</td><td>8,555,952원</td><td>9,129,201원</td></tr>
+            <tr><td>7인</td><td>9,515,150원</td><td>10,152,665원</td></tr>
+            <tr><td>8인 이상</td><td>7인 기준액 + (가구원수−7) × 959,198원</td><td>7인 기준액 + (가구원수−7) × 1,023,464원</td></tr>
           </tbody>
         </table>
 
         <h3>급여별 선정기준 (기준중위소득 대비 비율)</h3>
+        <p>2026년과 2027년 비율은 같습니다.</p>
         <table>
           <thead><tr><th>급여</th><th>비율</th></tr></thead>
           <tbody>
@@ -203,13 +214,13 @@ data-ad-height = "100"></ins>
 
         <h2>계산 예시</h2>
         <table>
-          <thead><tr><th>구분</th><th>4인가구 · 월 소득 300만원</th></tr></thead>
+          <thead><tr><th>구분</th><th>4인가구 · 월 소득 300만원 (2026년)</th><th>(2027년)</th></tr></thead>
           <tbody>
-            <tr><td>기준중위소득 대비 비율</td><td>300만 ÷ 649.4738만 × 100 ≈ 46.2%</td></tr>
-            <tr><td>생계급여(32%)</td><td>미충족</td></tr>
-            <tr><td>의료급여(40%)</td><td>미충족</td></tr>
-            <tr><td>주거급여(48%)</td><td>충족</td></tr>
-            <tr><td>교육급여(50%)</td><td>충족</td></tr>
+            <tr><td>기준중위소득 대비 비율</td><td>300만 ÷ 649.4738만 × 100 ≈ 46.2%</td><td>300만 ÷ 692.9885만 × 100 ≈ 43.3%</td></tr>
+            <tr><td>생계급여(32%)</td><td>미충족</td><td>미충족</td></tr>
+            <tr><td>의료급여(40%)</td><td>미충족</td><td>미충족</td></tr>
+            <tr><td>주거급여(48%)</td><td>충족</td><td>충족</td></tr>
+            <tr><td>교육급여(50%)</td><td>충족</td><td>충족</td></tr>
           </tbody>
         </table>
 
@@ -219,13 +230,17 @@ data-ad-height = "100"></ins>
         <h3>Q. 가구원수는 어떻게 세나요?</h3>
         <p>주민등록표상 함께 거주하는 가구원 전체를 기준으로 합니다. 실제 산정 시에는 세대 분리, 별거 등 예외 사항이 있을 수 있으므로 정확한 가구원수 판단은 주민센터에 문의하세요.</p>
         <h3>Q. 8인 이상 가구는 어떻게 계산하나요?</h3>
-        <p>7인 가구 기준중위소득(9,515,150원)에 1인 초과할 때마다 959,198원을 더해 계산합니다. 예를 들어 8인 가구는 9,515,150원 + 959,198원 = 10,474,348원입니다.</p>
+        <p>7인 가구 기준중위소득(9,515,150원)에 1인 초과할 때마다 959,198원을 더해 계산합니다. 예를 들어 8인 가구는 9,515,150원 + 959,198원 = 10,474,348원입니다. 2027년은 7인 가구 기준중위소득(10,152,665원)에 1인마다 1,023,464원을 더합니다. 8인 가구는 11,176,129원입니다.</p>
+        <h3>Q. 기준중위소득은 언제 바뀌나요?</h3>
+        <p>보건복지부가 매년 8월 1일까지 다음 해 기준을 공표하고, 1월 1일부터 적용합니다. 2027년 기준은 2026년 7월 28일 중앙생활보장위원회에서 의결되었습니다.</p>
         <!-- AUTOGEN:CALC_BASIS:START — data/value-sources.json 으로 scripts/build-pages.js 가 채운다. 직접 고치지 않는다. -->
         <div class="highlight-box calc-basis">
           <p><strong>이 계산기의 기준</strong></p>
           <ul>
             <li>2026년 기준 중위소득 — 보건복지부 2026년 기준 중위소득 고시 · 기준 연도 2026</li>
             <li>급여별 선정기준(기준 중위소득 대비 비율) — 보건복지부 2026년 기준 중위소득 고시 (급여별 선정기준 비율) · 기준 연도 2026</li>
+            <li>2027년 기준 중위소득 — 보건복지부 기준 중위소득 안내 (연도별 기준 중위소득 표) · 기준 연도 2027 · 확인일 2026-12-02 · <a href="https://www.mohw.go.kr/menu.es?mid=a10708010900" target="_blank" rel="noopener" style="color: var(--primary);">출처 ↗</a></li>
+            <li>급여별 선정기준(기준 중위소득 대비 비율, 2027년) — 보건복지부 2026.07.28 중앙생활보장위원회 의결 (2027년 급여별 선정기준) · 기준 연도 2027</li>
           </ul>
           <p style="margin-bottom:0;">계산 결과는 참고용입니다. 바로잡은 내용은 <a href="updates" style="color: var(--primary);">업데이트 기록</a>에서 볼 수 있습니다.</p>
         </div>
@@ -289,6 +304,7 @@ data-ad-height = "100"></ins>
           clearInterval(timer);
           calcBtn.disabled = false;
           calcBtn.textContent = calcBtnDefaultLabel;
+          if (window.POLICY_DATA) refreshYear(); // 도착한 값으로 연도 탭을 다시 그린다(선택한 연도 유지)
         }
       }, 50);
     }());
@@ -304,37 +320,113 @@ data-ad-height = "100"></ins>
       7: 9515150,
     };
     const PERSON8_STEP = 959198;
-
-    function getMedianIncome(size) {
-      const pd = window.POLICY_DATA && window.POLICY_DATA.medianIncome2026;
-      const table = {
-        1: pd ? pd.person1 : MEDIAN_INCOME_2026[1],
-        2: pd ? pd.person2 : MEDIAN_INCOME_2026[2],
-        3: pd ? pd.person3 : MEDIAN_INCOME_2026[3],
-        4: pd ? pd.person4 : MEDIAN_INCOME_2026[4],
-        5: pd ? pd.person5 : MEDIAN_INCOME_2026[5],
-        6: pd ? pd.person6 : MEDIAN_INCOME_2026[6],
-        7: pd ? pd.person7 : MEDIAN_INCOME_2026[7],
-      };
-      const step8 = pd ? pd.person8Step : PERSON8_STEP;
-      if (size <= 7) return table[size] || table[1];
-      return table[7] + (size - 7) * step8;
-    }
+    // 2027년 기준중위소득 (2026.07.28 중앙생활보장위원회 의결) — 폴백
+    const MEDIAN_INCOME_2027 = {
+      1: 2736042,
+      2: 4480645,
+      3: 5718091,
+      4: 6929885,
+      5: 8063019,
+      6: 9129201,
+      7: 10152665,
+    };
+    const PERSON8_STEP_2027 = 1023464;
 
     // 급여별 선정기준 비율 — data/constants.json 갱신 실패 시 폴백
     const BENEFIT_RATIOS_FALLBACK = { livelihood: 32, medical: 40, housing: 48, education: 50 };
+    const BENEFIT_RATIOS_FALLBACK_2027 = { livelihood: 32, medical: 40, housing: 48, education: 50 };
 
-    function getBenefits() {
-      const br = window.POLICY_DATA && window.POLICY_DATA.medianIncomeBenefitRatios2026;
+    // constants.json 키 이름별 폴백 (연도별로 묶음)
+    function toPolicyShape(table, step8) {
+      return { person1: table[1], person2: table[2], person3: table[3], person4: table[4], person5: table[5], person6: table[6], person7: table[7], person8Step: step8 };
+    }
+    const VALUE_FALLBACK = {
+      medianIncome2026: toPolicyShape(MEDIAN_INCOME_2026, PERSON8_STEP),
+      medianIncome2027: toPolicyShape(MEDIAN_INCOME_2027, PERSON8_STEP_2027),
+      medianIncomeBenefitRatios2026: BENEFIT_RATIOS_FALLBACK,
+      medianIncomeBenefitRatios2027: BENEFIT_RATIOS_FALLBACK_2027,
+    };
+
+    // ===== 연도 탭 (data/constants.json 의 calcYearTabs) =====
+    // 아래 폴백 목록은 constants.json 불러오기 실패·관리자 localStorage에 옛 constants가 남은 경우에만 쓴다.
+    const YEAR_TABS_FALLBACK = [
+      { year: 2026, effectiveFrom: '2026-01-01', income: 'medianIncome2026', ratios: 'medianIncomeBenefitRatios2026' },
+      { year: 2027, effectiveFrom: '2027-01-01', income: 'medianIncome2027', ratios: 'medianIncomeBenefitRatios2027' },
+    ];
+    const yearTabsEl = document.getElementById('yearTabs');
+    // 오늘(한국 시간). 확인용으로 ?calc_date=YYYY-MM-DD 를 주면 그 날짜를 오늘로 본다.
+    const today = (function () {
+      const q = new URLSearchParams(location.search).get('calc_date');
+      if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) return q;
+      return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    }());
+    let selectedYear = null;
+    let current = null; // 선택 연도 탭 항목 — applyYear()가 채운다
+
+    function startText(t) { const p = t.effectiveFrom.split('-'); return Number(p[1]) + '월 ' + Number(p[2]) + '일'; }
+    // 선택 연도 값. POLICY_DATA에 그 키가 없으면 그 연도만 폴백을 쓴다.
+    function valueOf(key) {
+      const pd = window.POLICY_DATA && window.POLICY_DATA[key];
+      return { data: pd || VALUE_FALLBACK[key], fallback: !pd };
+    }
+
+    function yearTabsConfig() {
+      const cfg  = window.POLICY_DATA && window.POLICY_DATA.calcYearTabs;
+      const list = cfg && Array.isArray(cfg[TOOL_ID]) && cfg[TOOL_ID].length ? cfg[TOOL_ID] : YEAR_TABS_FALLBACK;
+      const visible = list.slice(-((cfg && cfg.show) || 2));
+      let def = list[0];
+      list.forEach(function (t) { if (t.effectiveFrom <= today) def = t; });
+      if (visible.indexOf(def) === -1) def = visible[0];
+      return { visible: visible, defaultYear: def.year };
+    }
+
+    // 탭과 결과 아래 기준 문구를 선택 연도로 맞춘다.
+    function applyYear() {
+      const c = yearTabsConfig();
+      if (!c.visible.some(function (t) { return t.year === selectedYear; })) selectedYear = c.defaultYear;
+      yearTabsEl.innerHTML = c.visible.map(function (t) {
+        const label = t.year === c.defaultYear ? t.year + '년 (지금 적용)'
+          : t.effectiveFrom > today ? t.year + '년 (' + startText(t) + '부터)'
+          : t.year + '년';
+        return '<button type="button" data-year="' + t.year + '" aria-pressed="' + (t.year === selectedYear) + '">' + label + '</button>';
+      }).join('');
+      current = c.visible.find(function (v) { return v.year === selectedYear; });
+      document.getElementById('yearBasisNote').textContent = '※ ' + current.year + '년 보건복지부 기준중위소득 기준입니다.' +
+        (current.effectiveFrom > today ? ' (' + current.year + '년 ' + startText(current) + '부터 적용)' : '');
+    }
+
+    function getMedianIncome(size, year) {
+      const pd = valueOf(year.income).data;
+      if (size <= 7) return pd['person' + size] || pd.person1;
+      return pd.person7 + (size - 7) * pd.person8Step;
+    }
+
+    function getBenefits(year) {
+      const br = valueOf(year.ratios).data;
       return [
-        { name: '생계급여', pct: br ? br.livelihood : BENEFIT_RATIOS_FALLBACK.livelihood, link: 'policy-WII000001410' },
-        { name: '의료급여', pct: br ? br.medical    : BENEFIT_RATIOS_FALLBACK.medical,    link: null },
-        { name: '주거급여', pct: br ? br.housing    : BENEFIT_RATIOS_FALLBACK.housing,    link: 'article-housing-benefit' },
-        { name: '교육급여', pct: br ? br.education  : BENEFIT_RATIOS_FALLBACK.education,  link: 'article-teen-edu' },
+        { name: '생계급여', pct: br.livelihood, link: 'policy-WII000001410' },
+        { name: '의료급여', pct: br.medical,    link: null },
+        { name: '주거급여', pct: br.housing,    link: 'article-housing-benefit' },
+        { name: '교육급여', pct: br.education,  link: 'article-teen-edu' },
       ];
     }
 
-    document.getElementById('calcBtn').addEventListener('click', function () {
+    applyYear();
+    yearTabsEl.addEventListener('click', function (e) {
+      const btn = e.target.closest('button[data-year]');
+      if (!btn) return;
+      selectedYear = Number(btn.dataset.year);
+      refreshYear();
+    });
+
+    // 탭을 다시 그리고, 결과가 보이면 같은 입력으로 다시 계산한다 (GA 실행 이벤트는 보내지 않음)
+    function refreshYear() {
+      applyYear();
+      if (document.getElementById('calcResult').classList.contains('show')) calculate();
+    }
+
+    // 계산만 한다 — GA 호출은 계산 버튼 클릭 쪽에서
+    function calculate() {
       const size   = parseInt(document.getElementById('household-size').value) || 0;
       const income = (parseFloat(document.getElementById('monthly-income').value) || 0) * 10000;
 
@@ -350,23 +442,23 @@ data-ad-height = "100"></ins>
         document.getElementById('benefitTableBody').innerHTML = '';
         fallbackNotice.classList.remove('show');
         calcResult.classList.add('show');
-        safeTrack(() => window.trackToolRun && window.trackToolRun(TOOL_ID));
-        return;
+        return false;
       }
 
-      const usedFallback = !(window.POLICY_DATA && window.POLICY_DATA.medianIncome2026 && window.POLICY_DATA.medianIncomeBenefitRatios2026);
+      // 선택 연도 값이 폴백일 때만 안내
+      const usedFallback = valueOf(current.income).fallback || valueOf(current.ratios).fallback;
       fallbackNotice.classList.toggle('show', usedFallback);
 
-      const medianIncome = getMedianIncome(size);
+      const medianIncome = getMedianIncome(size, current);
       const ratio = Math.round((income / medianIncome) * 1000) / 10;
 
       hero.className = 'result-hero eligible';
-      document.getElementById('resultLabel').textContent  = size + '인 가구 기준중위소득 대비';
+      document.getElementById('resultLabel').textContent  = current.year + '년 ' + size + '인 가구 기준중위소득 대비';
       document.getElementById('resultAmount').textContent = ratio + '%';
       document.getElementById('resultSub').textContent    =
         '당신의 소득은 ' + size + '인 가구 기준중위소득의 ' + ratio + '%입니다. (기준중위소득 100%: ' + medianIncome.toLocaleString() + '원)';
 
-      document.getElementById('benefitTableBody').innerHTML = getBenefits().map(function (b) {
+      document.getElementById('benefitTableBody').innerHTML = getBenefits(current).map(function (b) {
         const threshold = Math.round(medianIncome * b.pct / 100);
         const met = income <= threshold;
         const nameCell = b.link
@@ -382,7 +474,13 @@ data-ad-height = "100"></ins>
       }).join('') + '<tr><td colspan="5" style="text-align:left;font-size:0.78rem;color:var(--text-muted);">※ 의료급여 관련 세부 지원 사업(요양비·틀니 등)은 근로/소득 카테고리에서 확인하세요.</td></tr>';
 
       calcResult.classList.add('show');
-      calcResult.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      return true;
+    }
+
+    document.getElementById('calcBtn').addEventListener('click', function () {
+      if (calculate()) {
+        document.getElementById('calcResult').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
       safeTrack(() => window.trackToolRun && window.trackToolRun(TOOL_ID));
     });
 
