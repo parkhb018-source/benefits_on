@@ -222,7 +222,7 @@ function sortByLastUpdatedDesc(items, getKey) {
 
 /* 신규 항목 최상단 규칙: addedAt(YYYY-MM-DD)이 있는 항목은 기준선(addedAt=null)보다 항상 위,
    그들끼리는 최신 날짜가 위, 같은 날짜면 배정 파일에 나중에 적은 것이 위(만료 없음).
-   기준선 항목의 순서는 baselineOrder 에 맡긴다 — 정책은 기존 sortByLastUpdatedDesc.
+   기준선 항목의 순서는 baselineOrder 에 맡긴다 — 정책은 정부24 조회수 순(orderMenuPolicies).
    (정리글 목록은 이 규칙을 쓰지 않고 업데이트 날짜 최신순 — sortArticlesByDate.)
    entries: [{ item, addedAt, fileIndex }] */
 function orderNewOnTop(entries, baselineOrder) {
@@ -232,9 +232,67 @@ function orderNewOnTop(entries, baselineOrder) {
   return fresh.concat(baseline);
 }
 
-/* 메뉴 하나의 정책 카드 순서. 기준선은 policies.json 순서대로 넘겨 sortByLastUpdatedDesc 를 그대로 쓴다. */
-function orderMenuPolicies(entries) {
-  return orderNewOnTop(entries, (base) => sortByLastUpdatedDesc(base, (e) => e.item.lastUpdated));
+/* 메뉴 하나의 정책 카드 순서. addedAt 카드는 orderNewOnTop 으로 맨 위, 기준선(policies.json 순서로 넘어옴)은
+   ① 정부24 조회수(views: id → 조회수 Map)가 있는 카드 → 조회수 많은 순
+   ② 조회수가 같으면 lastUpdated 최신순, 그것도 같으면 원래 순서(sortByLastUpdatedDesc 뒤의 안정 정렬)
+   ③ 조회수가 없는 카드(정부24 목록 밖 등) → 맨 아래, 그들끼리는 lastUpdated 최신순
+   views 가 null(policy-views.json 없음·읽기 실패)이면 lastUpdated 최신순만. 오늘 날짜에 따라 달라지지 않는다. */
+function orderMenuPolicies(entries, views) {
+  return orderNewOnTop(entries, (base) => {
+    const byDate = sortByLastUpdatedDesc(base, (e) => e.item.lastUpdated);
+    if (!views) return byDate;
+    const withViews = byDate.filter((e) => views.has(e.item.id));
+    const without = byDate.filter((e) => !views.has(e.item.id));
+    withViews.sort((a, b) => views.get(b.item.id) - views.get(a.item.id)); // Array#sort 는 안정 정렬 → 동률은 ② 순서 유지
+    return withViews.concat(without);
+  });
+}
+
+/* 정부24 조회수(data/policy-views.json — scripts/fetch-views.js 가 월 1회 갱신). 메뉴 정책 카드 정렬에만 쓴다(화면 표시 없음).
+   파일이 없거나 읽을 수 없으면 null → lastUpdated 순으로 만들고 경고만(빌드 실패 아님). 숫자가 아닌 값은 「조회수 없음」으로 본다. */
+const POLICY_VIEWS_FILE = 'policy-views.json';
+const POLICY_VIEWS_STALE_DAYS = 45;
+
+function loadPolicyViews(policies) {
+  let data;
+  try {
+    data = JSON.parse(fs.readFileSync(path.join(DATA_DIR, POLICY_VIEWS_FILE), 'utf8'));
+  } catch (e) {
+    console.warn('[build-pages] 경고: ' + POLICY_VIEWS_FILE + ' 을(를) 읽을 수 없어 메뉴 카드를 lastUpdated 순으로 정렬합니다 (' +
+      (e.code === 'ENOENT' ? '파일 없음' : e.message) + ')');
+    return null;
+  }
+  const raw = data && data.views && typeof data.views === 'object' ? data.views : null;
+  if (!raw) {
+    console.warn('[build-pages] 경고: ' + POLICY_VIEWS_FILE + ' 에 views 가 없어 메뉴 카드를 lastUpdated 순으로 정렬합니다');
+    return null;
+  }
+  const views = new Map();
+  Object.keys(raw).forEach((id) => { if (typeof raw[id] === 'number' && Number.isFinite(raw[id])) views.set(id, raw[id]); });
+
+  const ids = new Set(policies.map((p) => p.id));
+  const unknown = Object.keys(raw).filter((id) => !ids.has(id));
+  if (unknown.length) {
+    console.warn('[build-pages] 경고: ' + POLICY_VIEWS_FILE + ' 에 policies.json 에 없는 id ' + unknown.length + '건: ' + unknown.join(', '));
+  }
+  const { pickGov24Cards } = require('./fetch-views.js'); // 실행 가드 있음 — require 만으로는 API 호출·쓰기 없음
+  const noViews = pickGov24Cards(policies).filter((p) => !views.has(p.id)).map((p) => p.id);
+  if (noViews.length) {
+    console.warn('[build-pages] 경고: 정부24 카드인데 조회수가 없는 카드 ' + noViews.length + '건 (메뉴 맨 아래로 감): ' + noViews.join(', '));
+  }
+  const fetchedAt = data.meta && data.meta.fetchedAt;
+  if (typeof fetchedAt === 'string' && isValidDate(fetchedAt)) {
+    const days = Math.round((Date.parse(todayKst()) - Date.parse(fetchedAt)) / 86400000);
+    if (days > POLICY_VIEWS_STALE_DAYS) {
+      console.warn('[build-pages] 경고: 정부24 조회수가 ' + days + '일 전 값입니다 — node scripts/fetch-views.js 로 갱신하세요');
+    }
+  } else {
+    console.warn('[build-pages] 경고: ' + POLICY_VIEWS_FILE + ' 의 meta.fetchedAt 이 YYYY-MM-DD 가 아님 — ' + JSON.stringify(fetchedAt));
+  }
+  const has = policies.filter((p) => views.has(p.id)).length;
+  console.log('[build-pages] 메뉴 카드 정렬: 정부24 조회수 순 (조회수 있음 ' + has + ' / 없음 ' + (policies.length - has) +
+    ', 기준일 ' + fetchedAt + ')');
+  return views;
 }
 
 /* ── 카테고리 카드 렌더 ──────────────────────────────────── */
@@ -282,8 +340,8 @@ function renderPolicyCard(p, menu, addedAt, targets, articleLink) {
   );
 }
 
-function renderCategoryInner(menu, entries, policyTargets, articleLinks) {
-  const ordered = orderMenuPolicies(entries);
+function renderCategoryInner(menu, entries, policyTargets, articleLinks, views) {
+  const ordered = orderMenuPolicies(entries, views);
   const cards = ordered.map((e) => renderPolicyCard(e.item, menu, e.addedAt, policyTargets[e.item.id], articleLinks[e.item.id]));
   // 대상 필터 버튼 — 이 메뉴 안에서 0건인 대상은 버튼을 만들지 않고, 하나도 없으면 묶음 자체를 만들지 않는다.
   // 기본 hidden: JS(main.js 목록 표시부)가 켜야 보이므로 JS 가 꺼져 있으면 모든 카드가 그대로 보인다.
@@ -894,7 +952,7 @@ function isGradeAId(id, notes) {
    ③ detailUrl 유무와 주 링크 종류가 어긋나면 실패(내부 ↔ detailUrl 있음, 외부 ↔ detailUrl 없음)
    ④ 보조 링크(.pl-link-sub): detailUrl 이 있으면 공식 사이트(sourceUrl), 없으면 policy-article-links.json 의 정리글만
    내부/외부 개수는 실패 조건이 아니라 로그로만 출력한다. */
-function validateCategoryCardLinks(policyMenus, byMenu, articleLinks) {
+function validateCategoryCardLinks(policyMenus, byMenu, articleLinks, views) {
   const notes = loadPolicyNotes();
   let totalInternal = 0;
   let totalExternal = 0;
@@ -927,7 +985,7 @@ function validateCategoryCardLinks(policyMenus, byMenu, articleLinks) {
     const file = path.join(PAGES_DIR, pageFile);
     if (!fs.existsSync(file)) return;
     const html = fs.readFileSync(file, 'utf8');
-    const sorted = orderMenuPolicies(byMenu[m.name]).map((e) => e.item);
+    const sorted = orderMenuPolicies(byMenu[m.name], views).map((e) => e.item);
     const cards = html.split('<div class="pl-card"').slice(1);
 
     if (cards.length !== sorted.length) {
@@ -1764,6 +1822,7 @@ function main() {
   }
 
   warnPeriodDrift(policies); // 자가진단 신청기간 ↔ 카드 신청기한 (경고 전용)
+  const policyViews = loadPolicyViews(policies); // 메뉴 카드 정렬용 정부24 조회수 (없으면 null → lastUpdated 순, 경고만)
 
   // ── 메뉴 페이지 (정책 카드 + 글 카드) ──
   report.articleCounts = {};
@@ -1787,7 +1846,7 @@ function main() {
         ' 을(를) 비우지 않고 종료합니다. (JSON 손상 방지)');
     }
 
-    const inner = renderCategoryInner(menu, list, policyTargets, articleLinks);
+    const inner = renderCategoryInner(menu, list, policyTargets, articleLinks, policyViews);
     let replaced = replaceBetweenMarkers(html.split('\r\n').join('\n'), 'POLICY_CARDS', inner);
     if (replaced === null) fail('AUTOGEN:POLICY_CARDS 마커 없음 — ' + path.relative(ROOT, file));
     replaced = replaceBetweenMarkers(replaced, 'GUIDE_CARDS', renderGuideInner(m, articles));
@@ -1825,7 +1884,7 @@ function main() {
 
   // 메뉴 카드가 detailUrl 을 실제로 링크로 걸었는지 검증 (지시 2).
   // 디스크에 쓰여진 최종 파일을 다시 읽어서 확인한다.
-  validateCategoryCardLinks(policyMenus, byMenu, articleLinks);
+  validateCategoryCardLinks(policyMenus, byMenu, articleLinks, policyViews);
 
   // 계산기·소상공인(도구 전용 탭)에 정책·일반 글 링크가 섞이지 않았는지 검증.
   validateToolTabs();
