@@ -66,6 +66,7 @@
     .check-line input { width: 18px; height: 18px; margin: 1px 0 0; flex: 0 0 auto; }
     .inline-row { display: flex; gap: 8px; }
     .inline-row input { flex: 1 1 auto; min-width: 0; }
+    #importHint { color: var(--primary); }
     .inline-row button { flex: 0 0 auto; padding: 0 12px; background: #fff; color: var(--primary); border: 1.5px solid var(--primary); border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
     .panel-guide { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.6; margin: 20px 0 0; padding: 12px 14px; background: var(--bg-soft); border-radius: 8px; }
     .panel-guide p { margin: 0 0 6px; }
@@ -266,8 +267,9 @@ data-ad-height = "100"></ins>
             <label for="u-hours">주 근무시간 (시간)</label>
             <div class="inline-row">
               <input type="number" id="u-hours" inputmode="decimal" min="0" max="168" step="0.5" placeholder="예) 20">
-              <button type="button" id="importWeekBtn">① 결과 가져오기</button>
+              <button type="button" id="importWeekBtn">① 입력값 가져오기</button>
             </div>
+            <p class="field-hint" id="importHint" role="status" hidden>①번 탭에 근무시간을 먼저 입력해 주세요.</p>
             <p class="field-hint">휴게시간을 뺀 1주 소정근로시간이에요. ① 탭에 넣은 근무시간·시급을 가져올 수 있어요.</p>
           </div>
           <div class="calc-row2">
@@ -514,6 +516,7 @@ data-ad-height = "100"></ins>
       .concat(Object.keys(WAGE_FALLBACK).map(function (k) { return WAGE_FALLBACK[k].hourlyRate; }));
     [wWage, uWage].forEach(function (el) {
       if (el.value === '' || knownRates.indexOf(readWage(el)) !== -1) setWage(el, rate);
+      el.placeholder = '예) ' + rate.toLocaleString('ko-KR');
     });
     current = { year: t.year, wage: rate };
   }
@@ -626,7 +629,7 @@ data-ad-height = "100"></ins>
   });
   resignChk.addEventListener('change', function () { if (resultShown('weekResult')) runWeek(); });
   $('weekResetBtn').addEventListener('click', function () {
-    wWage.value = '';
+    setWage(wWage, current.wage);
     dayInputs.concat(weekInputs).forEach((el) => { el.value = ''; });
     fourWeekChk.checked = false;
     resignChk.checked = false;
@@ -672,6 +675,8 @@ data-ad-height = "100"></ins>
   $('u-end').value = today;
   $('importWeekBtn').addEventListener('click', function () {
     const r = weekInput();
+    if (!(r.basisHours > 0)) { $('importHint').hidden = false; return; }
+    $('importHint').hidden = true;
     $('u-hours').value = r.basisHours;
     setWage(uWage, r.wage);
   });
@@ -721,7 +726,8 @@ data-ad-height = "100"></ins>
     safeTrack(() => window.trackToolRun && window.trackToolRun(TOOL_ID, { mode: 'unpaid' }));
   });
   $('unpaidResetBtn').addEventListener('click', function () {
-    uWage.value = '';
+    setWage(uWage, current.wage);
+    $('importHint').hidden = true;
     $('u-hours').value = '';
     $('u-start').value = '';
     $('u-end').value = today;
