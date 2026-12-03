@@ -6,7 +6,4 @@ Allow: /
 # 관리자 페이지 크롤링 차단
 Disallow: /admin/
 
-# 데이터 파일 크롤링 불필요
-Disallow: /data/
-
 Sitemap: https://benefitson.org/sitemap.xml
