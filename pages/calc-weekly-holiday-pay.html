@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta name="naver-site-verification" content="7275bfd241a8eaef8de75ca865a8e2a6a6093555" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>주휴수당 계산기 2026·2027 — 요일별 근무시간으로 주휴수당·주급 계산 — 혜택on</title>
+  <meta name="description" content="요일별 근무시간과 시급을 넣으면 주휴수당·주급·월급을 계산해요. 2027년 최저시급 10,700원 기준, 주휴수당 포함 시급(12,840원) 확인과 못 받은 주휴수당 계산까지.">
+  <link rel="stylesheet" href="../style.css?v=20261202">
+  <link rel="stylesheet" href="pages.css?v=20260914b">
+  <style>
+    .calc-page-wrap { max-width: 680px; margin: 0 auto; padding: 48px 16px 80px; }
+    .calc-page-title { font-size: 1.6rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 6px; }
+    .calc-page-title::before { content: "📅 "; }
+    .calc-page-sub { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 32px; }
+    .calc-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 28px; box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+    .calc-section-label { font-size: 0.78rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 16px; }
+    .calc-field { margin-bottom: 20px; }
+    .calc-field > label, .calc-field .field-label { display: block; font-size: 0.875rem; font-weight: 600; color: var(--text-dark); margin-bottom: 8px; }
+    .calc-field input {
+      width: 100%; padding: 10px 14px; border: 1.5px solid var(--border);
+      border-radius: 8px; font-size: 0.95rem; color: var(--text-dark);
+      background: var(--bg-soft); transition: border-color .2s; box-sizing: border-box;
+    }
+    .calc-field input:focus { border-color: var(--primary); outline: none; background: #fff; }
+    .calc-field .field-hint { font-size: 0.78rem; color: var(--text-muted); margin-top: 5px; }
+    .calc-row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+    .calc-btn { width: 100%; padding: 14px; background: var(--primary); color: #fff; border: none; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer; margin-top: 8px; transition: background .2s; }
+    .calc-btn:hover { background: var(--primary-dark); }
+    .calc-result { display: none; margin-top: 24px; background: var(--bg-soft); border-radius: 12px; padding: 20px 24px; border-left: 4px solid var(--primary); }
+    .calc-result.show { display: block; animation: fadeInUp .3s ease; }
+    .result-highlight { font-size: 1.6rem; font-weight: 800; color: var(--primary-dark); margin: 4px 0 16px; }
+    .result-rows { display: flex; flex-direction: column; gap: 8px; }
+    .result-row { display: flex; justify-content: space-between; gap: 12px; font-size: 0.9rem; padding: 6px 0; border-bottom: 1px solid var(--border); }
+    .result-row:last-child { border-bottom: none; }
+    .result-row .r-label { color: var(--text-muted); }
+    .result-row .r-val { font-weight: 600; color: var(--text-dark); text-align: right; }
+    .result-note-small { font-size: 0.78rem; color: var(--text-muted); margin-top: 12px; line-height: 1.5; }
+    .result-note-small:empty { display: none; }
+    .result-note-small a { color: var(--primary); }
+    .wage-update-notice { background: #FFF8E6; border: 1px solid #FFD966; border-radius: 8px; padding: 10px 14px; font-size: 0.82rem; color: #7A5700; margin-bottom: 24px; }
+    .breadcrumb { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 24px; }
+    .breadcrumb a { color: var(--primary); text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .year-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .year-tabs button { flex: 1 1 auto; padding: 10px 14px; background: transparent; color: var(--text-muted); border: 1.5px solid var(--border); border-radius: 10px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all .2s; }
+    .year-tabs button:hover { background: var(--bg-soft); color: var(--text-dark); border-color: var(--text-muted); }
+    .year-tabs button[aria-pressed="true"] { background: var(--primary); color: #fff; border-color: var(--primary); }
+    /* 기능 탭 */
+    .func-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px; }
+    .func-tabs button { padding: 10px 6px; background: #fff; color: var(--text-muted); border: 1.5px solid var(--border); border-radius: 10px; font-size: 0.88rem; font-weight: 700; line-height: 1.3; word-break: keep-all; cursor: pointer; transition: all .2s; }
+    .func-tabs button:hover { color: var(--text-dark); border-color: var(--text-muted); }
+    .func-tabs button[aria-selected="true"] { background: var(--primary-dark); color: #fff; border-color: var(--primary-dark); }
+    /* 시급 버튼·요일 칸 */
+    .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .preset-row button { padding: 6px 10px; background: #fff; color: var(--primary); border: 1.5px solid var(--primary); border-radius: 999px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    .preset-row button:hover { background: var(--bg-soft); }
+    .day-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+    .day-grid.weeks { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .day-grid label { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); margin: 0; }
+    .day-grid input { padding: 9px 2px; text-align: center; -moz-appearance: textfield; }
+    .day-grid input::-webkit-outer-spin-button, .day-grid input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .check-line { display: flex; align-items: flex-start; gap: 8px; font-size: 0.88rem; color: var(--text-dark); margin-bottom: 10px; cursor: pointer; }
+    .check-line input { width: 18px; height: 18px; margin: 1px 0 0; flex: 0 0 auto; }
+    .inline-row { display: flex; gap: 8px; }
+    .inline-row input { flex: 1 1 auto; min-width: 0; }
+    .inline-row button { flex: 0 0 auto; padding: 0 12px; background: #fff; color: var(--primary); border: 1.5px solid var(--primary); border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+    .panel-guide { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.6; margin: 20px 0 0; padding: 12px 14px; background: var(--bg-soft); border-radius: 8px; }
+    .panel-guide p { margin: 0 0 6px; }
+    .panel-guide p:last-child { margin-bottom: 0; }
+    .panel-guide a { color: var(--primary); }
+    /* 원형 그림 */
+    .ring-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 16px; }
+    .ring { width: 120px; height: 120px; border-radius: 50%; flex: 0 0 120px; display: flex; align-items: center; justify-content: center; background: var(--border); }
+    .ring-inner { width: 88px; height: 88px; border-radius: 50%; background: var(--bg-soft); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; line-height: 1.2; }
+    .ring-inner strong { font-size: 1.05rem; font-weight: 800; color: var(--text-dark); }
+    .ring-inner span { font-size: 0.75rem; color: var(--text-muted); }
+    .status-band { flex: 1 1 140px; padding: 10px 12px; border-radius: 8px; font-size: 0.92rem; font-weight: 700; line-height: 1.45; background: #EDF2F7; color: var(--text-secondary); }
+    .status-band.ok { background: #E8F5EE; color: var(--accent); }
+    .status-band.warn { background: #FFF8E6; color: #7A5700; }
+    @media (max-width: 420px) {
+      .calc-card { padding: 20px 16px; }
+      .calc-result { padding: 16px; }
+      .result-highlight { font-size: 1.35rem; }
+      .day-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .calc-row2 { grid-template-columns: minmax(0, 1fr); gap: 0; }
+      .article-body th, .article-body td { padding: 8px; }
+    }
+  </style>
+  <link rel="canonical" href="https://benefitson.org/pages/calc-weekly-holiday-pay">
+  <meta property="og:title" content="주휴수당 계산기 2026·2027 — 요일별 근무시간으로 주휴수당·주급 계산 — 혜택on">
+  <meta property="og:description" content="요일별 근무시간과 시급을 넣으면 주휴수당·주급·월급을 계산해요. 2027년 최저시급 10,700원 기준, 주휴수당 포함 시급(12,840원) 확인과 못 받은 주휴수당 계산까지.">
+  <meta property="og:url" content="https://benefitson.org/pages/calc-weekly-holiday-pay">
+  <meta property="og:image" content="https://benefitson.org/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="혜택on">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="주휴수당 계산기 2026·2027 — 요일별 근무시간으로 주휴수당·주급 계산 — 혜택on">
+  <meta name="twitter:description" content="요일별 근무시간과 시급을 넣으면 주휴수당·주급·월급을 계산해요. 2027년 최저시급 10,700원 기준, 주휴수당 포함 시급(12,840원) 확인과 못 받은 주휴수당 계산까지.">
+  <meta name="twitter:image" content="https://benefitson.org/og-image.png">
+  <meta name="robots" content="index, follow">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <!-- Google AdSense -->
+  <meta name="google-adsense-account" content="ca-pub-4871058922328451">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4871058922328451" crossorigin="anonymous"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-K1YVTR39FF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-K1YVTR39FF');
+  </script>
+<script src="/assets/js/analytics.js"></script>
+</head>
+<body>
+<ins class="kakao_ad_area" style="display:none;"
+data-ad-unit = "DAN-ntJWItYnhuyVV5W8"
+data-ad-width = "320"
+data-ad-height = "100"></ins>
+<script type="text/javascript" src="//t1.kakaocdn.net/kas/static/ba.min.js" async></script>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../" class="logo">혜택<span class="on">on</span></a>
+      <nav class="nav-main" aria-label="주요 메뉴">
+        <ul>
+          <li><a href="housing-finance">주거·금융</a></li>
+          <li><a href="jobs-income">일자리·소득</a></li>
+          <li><a href="parenting-education">육아·교육</a></li>
+          <li><a href="living-medical">생활·의료</a></li>
+          <li><a href="senior-pension">노후·연금</a></li>
+          <li><a href="special-support">장애·보훈·다문화</a></li>
+          <li><a href="articles">정리글</a></li>
+          <li><a href="calculators">계산기</a></li>
+          <li><a href="small-business">소상공인</a></li>
+        </ul>
+      </nav>
+      <button class="hamburger" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <nav class="mobile-menu" aria-label="모바일 메뉴">
+    <a href="housing-finance"><span class="m-icon">🏠</span>주거·금융</a>
+    <a href="jobs-income"><span class="m-icon">💼</span>일자리·소득</a>
+    <a href="parenting-education"><span class="m-icon">👶</span>육아·교육</a>
+    <a href="living-medical"><span class="m-icon">🏥</span>생활·의료</a>
+    <a href="senior-pension"><span class="m-icon">👴</span>노후·연금</a>
+    <a href="special-support"><span class="m-icon">🤝</span>장애·보훈·다문화</a>
+    <a href="articles"><span class="m-icon">📚</span>정리글</a>
+    <a href="calculators"><span class="m-icon">🧮</span>계산기</a>
+    <a href="small-business"><span class="m-icon">🏪</span>소상공인</a>
+  </nav>
+
+  <main>
+    <!-- policy-deps: constants:minimumWage.hourlyRate, constants:minimumWage2027.hourlyRate, constants:weeklyHolidayPay.includedHourly2026, constants:weeklyHolidayPay.includedHourly2027 -->
+    <div class="calc-page-wrap">
+      <p class="breadcrumb"><a href="../">홈</a> &rsaquo; <a href="calculators">계산기</a> &rsaquo; 주휴수당 계산기</p>
+      <h1 class="calc-page-title">주휴수당 계산기</h1>
+      <p class="calc-page-sub">요일별 근무시간만 넣으면 주휴수당과 주급을 계산해요.</p>
+
+      <div class="policy-data-badge">✅ <strong data-policy-date>2026-06-18</strong> 기준 최신 데이터</div>
+      <div class="year-tabs" id="yearTabs" role="group" aria-label="적용 연도 선택">
+        <button type="button" data-year="2026" aria-pressed="true">2026년 (지금 적용)</button>
+        <button type="button" data-year="2027" aria-pressed="false">2027년 (1월 1일부터)</button>
+      </div>
+      <div class="wage-update-notice" id="wageNotice">
+        📌 2026년 최저시급: <strong>10,320원</strong> · "주휴수당 포함" 기준 시급: <strong>12,384원</strong> (최저시급 × 1.2)
+      </div>
+
+      <div class="func-tabs" role="tablist" aria-label="계산 종류">
+        <button type="button" role="tab" id="tab-week" aria-controls="panel-week" aria-selected="true">주휴수당 계산</button>
+        <button type="button" role="tab" id="tab-included" aria-controls="panel-included" aria-selected="false" tabindex="-1">포함 시급 확인</button>
+        <button type="button" role="tab" id="tab-unpaid" aria-controls="panel-unpaid" aria-selected="false" tabindex="-1">못 받은 주휴수당</button>
+      </div>
+
+      <div class="calc-card">
+        <!-- ① 주휴수당 계산 -->
+        <section role="tabpanel" id="panel-week" aria-labelledby="tab-week">
+          <div class="calc-section-label">근무 조건 입력</div>
+          <div class="calc-field">
+            <label for="w-wage">시급 (원)</label>
+            <input type="text" id="w-wage" inputmode="numeric" autocomplete="off" placeholder="예) 10,320">
+            <div class="preset-row" id="wagePresets"></div>
+          </div>
+          <div class="calc-field" id="dayField">
+            <span class="field-label" id="dayLabel">요일별 근무시간 (시간)</span>
+            <div class="day-grid" role="group" aria-labelledby="dayLabel">
+              <label>월<input type="number" class="day-h" inputmode="decimal" min="0" max="24" step="0.5" placeholder="0" aria-label="월요일 근무시간"></label>
+              <label>화<input type="number" class="day-h" inputmode="decimal" min="0" max="24" step="0.5" placeholder="0" aria-label="화요일 근무시간"></label>
+              <label>수<input type="number" class="day-h" inputmode="decimal" min="0" max="24" step="0.5" placeholder="0" aria-label="수요일 근무시간"></label>
+              <label>목<input type="number" class="day-h" inputmode="decimal" min="0" max="24" step="0.5" placeholder="0" aria-label="목요일 근무시간"></label>
+              <label>금<input type="number" class="day-h" inputmode="decimal" min="0" max="24" step="0.5" placeholder="0" aria-label="금요일 근무시간"></label>
+              <label>토<input type="number" class="day-h" inputmode="decimal" min="0" max="24" step="0.5" placeholder="0" aria-label="토요일 근무시간"></label>
+              <label>일<input type="number" class="day-h" inputmode="decimal" min="0" max="24" step="0.5" placeholder="0" aria-label="일요일 근무시간"></label>
+            </div>
+            <p class="field-hint">휴게시간은 빼고 입력하세요. 0.5시간 단위로 계산해요.</p>
+          </div>
+          <div class="calc-field" id="weekField" hidden>
+            <span class="field-label" id="weekLabel">주별 근무시간 합계 (시간)</span>
+            <div class="day-grid weeks" role="group" aria-labelledby="weekLabel">
+              <label>1주<input type="number" class="week-h" inputmode="decimal" min="0" max="168" step="0.5" aria-label="1주 근무시간 합계"></label>
+              <label>2주<input type="number" class="week-h" inputmode="decimal" min="0" max="168" step="0.5" aria-label="2주 근무시간 합계"></label>
+              <label>3주<input type="number" class="week-h" inputmode="decimal" min="0" max="168" step="0.5" aria-label="3주 근무시간 합계"></label>
+              <label>4주<input type="number" class="week-h" inputmode="decimal" min="0" max="168" step="0.5" aria-label="4주 근무시간 합계"></label>
+            </div>
+            <p class="field-hint">휴게시간은 빼고 입력하세요. 4주가 안 됐다면 일한 주만 넣으면 그 기간 평균으로 판단해요.</p>
+          </div>
+          <label class="check-line"><input type="checkbox" id="fourWeekChk"> 주마다 근무시간이 달라요 (4주 평균으로 판단)</label>
+          <label class="check-line"><input type="checkbox" id="resignChk"> 이번 주가 퇴사하는 주예요</label>
+          <button type="button" class="calc-btn" id="weekBtn">주휴수당 계산하기</button>
+
+          <div class="calc-result" id="weekResult" aria-live="polite">
+            <div class="calc-section-label">계산 결과</div>
+            <div class="ring-wrap">
+              <div class="ring" id="weekRing" role="img" aria-label=""><div class="ring-inner"><strong id="weekRingMain">—</strong><span id="weekRingSub"></span></div></div>
+              <div class="status-band" id="weekStatus"></div>
+            </div>
+            <div class="result-highlight" id="weekTotal">—</div>
+            <div class="result-rows" id="weekRows"></div>
+            <p class="result-note-small" id="weekOvertime"></p>
+            <p class="result-note-small" id="weekOwner"></p>
+            <p class="result-note-small" id="weekResign"></p>
+            <p class="result-note-small">※ 세금·4대보험을 떼기 전 금액이에요. 그 주 정해진 근무일을 모두 출근했다고 보고 계산했어요.</p>
+          </div>
+        </section>
+
+        <!-- ② 포함 시급 확인 -->
+        <section role="tabpanel" id="panel-included" aria-labelledby="tab-included" hidden>
+          <div class="calc-section-label">받는 시급 입력</div>
+          <div class="calc-field">
+            <label for="i-wage">"주휴수당 포함"으로 받는 시급 (원)</label>
+            <input type="text" id="i-wage" inputmode="numeric" autocomplete="off" placeholder="예) 12,000">
+            <p class="field-hint" id="includedHint">기준: 2026년 최저시급 10,320원 × 1.2 = 12,384원</p>
+          </div>
+          <button type="button" class="calc-btn" id="includedBtn">기준과 비교하기</button>
+
+          <div class="calc-result" id="includedResult" aria-live="polite">
+            <div class="calc-section-label">확인 결과</div>
+            <div class="ring-wrap">
+              <div class="ring" id="includedRing" role="img" aria-label=""><div class="ring-inner"><strong id="includedRingMain">—</strong><span>기준 대비</span></div></div>
+              <div class="status-band" id="includedStatus"></div>
+            </div>
+            <div class="result-rows" id="includedRows"></div>
+            <p class="result-note-small" id="includedBase"></p>
+          </div>
+          <div class="panel-guide">
+            <p>주휴수당을 시급에 포함하려면 근로계약서에 기본시급과 주휴수당이 나뉘어 적혀 있어야 하는 등 조건이 있어요. 판단이 어렵다면 고용노동부 고객상담센터 1350에 문의하세요.</p>
+          </div>
+        </section>
+
+        <!-- ③ 못 받은 주휴수당 -->
+        <section role="tabpanel" id="panel-unpaid" aria-labelledby="tab-unpaid" hidden>
+          <div class="calc-section-label">근무 기간 입력</div>
+          <div class="calc-field">
+            <label for="u-wage">시급 (원)</label>
+            <input type="text" id="u-wage" inputmode="numeric" autocomplete="off" placeholder="예) 10,320">
+          </div>
+          <div class="calc-field">
+            <label for="u-hours">주 근무시간 (시간)</label>
+            <div class="inline-row">
+              <input type="number" id="u-hours" inputmode="decimal" min="0" max="168" step="0.5" placeholder="예) 20">
+              <button type="button" id="importWeekBtn">① 결과 가져오기</button>
+            </div>
+            <p class="field-hint">휴게시간을 뺀 1주 소정근로시간이에요. ① 탭에 넣은 근무시간·시급을 가져올 수 있어요.</p>
+          </div>
+          <div class="calc-row2">
+            <div class="calc-field">
+              <label for="u-start">근무 시작일</label>
+              <input type="date" id="u-start">
+            </div>
+            <div class="calc-field">
+              <label for="u-end">근무 종료일</label>
+              <input type="date" id="u-end">
+            </div>
+          </div>
+          <div class="calc-field">
+            <label for="u-absent">결근한 주 수</label>
+            <input type="number" id="u-absent" inputmode="numeric" min="0" step="1" value="0">
+            <p class="field-hint">정해진 근무일에 결근한 주는 주휴수당이 생기지 않아 빼고 계산해요.</p>
+          </div>
+          <button type="button" class="calc-btn" id="unpaidBtn">못 받은 주휴수당 계산하기</button>
+
+          <div class="calc-result" id="unpaidResult" aria-live="polite">
+            <div class="calc-section-label">계산 결과</div>
+            <div class="ring-wrap">
+              <div class="ring" id="unpaidRing" role="img" aria-label=""><div class="ring-inner"><strong id="unpaidRingMain">—</strong><span id="unpaidRingSub"></span></div></div>
+              <div class="status-band" id="unpaidStatus"></div>
+            </div>
+            <div class="result-highlight" id="unpaidTotal">—</div>
+            <div class="result-rows" id="unpaidRows"></div>
+            <p class="result-note-small" id="unpaidNote"></p>
+          </div>
+          <div class="panel-guide">
+            <p>임금을 받을 권리는 3년이 지나면 사라지고, 기한은 급여일마다 따로 계산돼요(근로기준법 제49조).</p>
+            <p>기간 중 시급이 바뀌었다면(예: 2026년 → 2027년) 구간을 나눠 두 번 계산하세요.</p>
+            <p>진정은 <a href="https://minwon.moel.go.kr" target="_blank" rel="noopener">고용노동부 민원마당 ↗</a> 또는 1350.</p>
+          </div>
+        </section>
+      </div>
+
+      <div class="article-body" style="margin-top:8px;">
+        <h2>주휴수당이란?</h2>
+        <p>근로기준법 제55조 제1항은 사용자가 근로자에게 1주에 평균 1회 이상 유급휴일을 주도록 정하고 있어요. 같은 법 시행령 제30조 제1항은 이 유급휴일을 1주 동안 정해진 근무일(소정근로일)을 모두 출근한 근로자에게 주도록 했어요. 이렇게 일하지 않는 날에도 받는 하루치 임금이 주휴수당이에요.</p>
+
+        <h2>주휴수당을 받는 조건</h2>
+        <ol>
+          <li><strong>4주 평균 1주 소정근로시간이 15시간 이상</strong> — 정확히 15시간이어도 해당돼요. 4주(4주가 안 됐다면 그 기간) 평균이 15시간 미만이면 주휴일 규정이 적용되지 않아요(근로기준법 제18조 제3항).</li>
+          <li><strong>그 주 소정근로일을 모두 출근(개근)</strong> — 정해진 근무일에 빠지지 않고 출근해야 해요.</li>
+        </ol>
+        <p>예를 들어 하루 3시간 × 주 5일 = 15시간이면 해당되고, 하루 3시간 × 주 4일 = 12시간이면 해당되지 않아요. 소정근로시간은 1일 8시간·1주 40시간 범위 안에서 정한 시간이라(근로기준법 제2조 제1항 제8호·제50조), 이를 넘는 연장근로 시간은 주휴수당 계산에 넣지 않아요.</p>
+
+        <h2>계산 방법</h2>
+        <table>
+          <thead><tr><th>단계</th><th>계산식</th></tr></thead>
+          <tbody>
+            <tr><td>주휴시간</td><td>주 소정근로시간 ÷ 40 × 8 (최대 8시간)</td></tr>
+            <tr><td>주휴수당</td><td>주휴시간 × 시급</td></tr>
+            <tr><td>주급</td><td>(주 소정근로시간 + 주휴시간) × 시급</td></tr>
+            <tr><td>월 환산</td><td>(주 소정근로시간 + 주휴시간) × 4.345주 (시간은 반올림) × 시급</td></tr>
+          </tbody>
+        </table>
+        <table>
+          <thead><tr><th>주 근무시간</th><th>2026년 (시급 10,320원)</th><th>2027년 (시급 10,700원)</th></tr></thead>
+          <tbody>
+            <tr><td>15시간 (주휴 3시간)</td><td>주휴수당 30,960원<br>주급 185,760원</td><td>주휴수당 32,100원<br>주급 192,600원</td></tr>
+            <tr><td>20시간 (주휴 4시간)</td><td>주휴수당 41,280원<br>주급 247,680원</td><td>주휴수당 42,800원<br>주급 256,800원</td></tr>
+            <tr><td>40시간 (주휴 8시간)</td><td>주휴수당 82,560원<br>주급 495,360원</td><td>주휴수당 85,600원<br>주급 513,600원</td></tr>
+          </tbody>
+        </table>
+        <p>4.345는 1년(365일)을 12개월·7일로 나눈 평균 주 수예요. 월 환산 방식은 <a href="calc-minimum-wage">최저임금 월급 계산기</a>와 같아서, 같은 조건이면 두 계산기의 월 금액이 같아요.</p>
+
+        <h2>"시급에 주휴수당 포함"이라는 말을 들었다면</h2>
+        <p>주 15시간 이상 일하면 주휴시간은 근무시간의 5분의 1(40시간에 8시간)이라, 주휴수당을 시급에 넣어 받는다면 시급이 최저시급의 1.2배 이상이어야 해요. 기준은 2026년 <strong>12,384원</strong>(최저시급 10,320원 × 1.2), 2027년 <strong>12,840원</strong>(최저시급 10,700원 × 1.2)이에요. 이보다 낮다면 주휴수당까지 받지 못했거나 최저임금에 못 미칠 수 있어요. 위 계산기의 [포함 시급 확인] 탭에서 바로 비교해 보세요.</p>
+
+        <h2>퇴사하는 주에도 받을 수 있나요?</h2>
+        <p>2021년 고용노동부 해석에 따르면 1주간 근로관계가 유지되고 그 주 소정근로일을 모두 출근했다면, 다음 주 근무가 없어도 주휴수당이 발생합니다. 예를 들어 월~금 근무자가 금요일까지 일하고 그 주 토요일 이후 퇴사했다면 그 주 주휴수당을 받을 수 있어요. 자세한 내용은 <a href="https://www.moel.go.kr/policy/policydata/view.do?bbs_seq=20210802167" target="_blank" rel="noopener">고용노동부 안내 ↗</a>를 참고하세요.</p>
+
+        <h2>못 받았다면</h2>
+        <p>주휴수당도 임금이라 받을 권리는 3년이 지나면 사라져요(근로기준법 제49조). 기한은 급여일마다 따로 계산되니 오래된 것부터 기한이 지나요. 먼저 사업주에게 요청하고, 해결되지 않으면 <a href="https://minwon.moel.go.kr" target="_blank" rel="noopener">고용노동부 민원마당 ↗</a>에서 임금체불 진정을 하거나 고객상담센터 1350에 문의하세요.</p>
+
+        <h2>자주 묻는 질문</h2>
+        <h3>Q. 직원 5명 미만 가게도 주휴수당을 줘야 하나요?</h3>
+        <p>네. 근로기준법 시행령 별표 1에 따라 상시 4명 이하 사업장에도 주휴일(제55조 제1항)이 적용돼요.</p>
+        <h3>Q. 지각이나 조퇴를 하면 주휴수당이 없나요?</h3>
+        <p>고용노동부는 지각·조퇴를 결근과 같게 보지 않아요. 다만 정해진 근무일에 출근하지 않으면 개근이 아닐 수 있으니 애매하면 1350에 확인하세요.</p>
+        <h3>Q. 주중에 공휴일이 있으면요?</h3>
+        <p>법제처는 주중 공휴일을 뺀 나머지 소정근로일을 개근했다면 주휴일을 줘야 한다고 해석했어요(2024.10.8). 공휴일 자체를 유급으로 쉬는 것은 상시 5명 이상 사업장에 적용돼요. <a href="https://opinion.lawmaking.go.kr/nl4li/lsItptEmp/441012" target="_blank" rel="noopener">법제처 법령해석 보기 ↗</a></p>
+        <h3>Q. 월급제도 주휴수당을 따로 받나요?</h3>
+        <p>월급제는 보통 월급에 주휴시간이 포함돼 있어요(주 40시간이면 월 209시간). <a href="calc-minimum-wage">최저임금 월급 계산기</a>에서 확인하세요.</p>
+
+        <h2>함께 보면 좋은 계산기</h2>
+        <ul>
+          <li><a href="calc-minimum-wage">최저임금 월급 계산기</a> — 근무시간으로 주휴수당 포함 월급 환산</li>
+          <li><a href="calc-net-salary">실수령액 계산기</a> — 4대보험·세금을 뗀 실제 수령액</li>
+          <li><a href="tools/employer-insurance-calc/">사장님 4대보험 부담금 계산기</a> — 직원을 쓸 때 사장님이 내는 4대보험</li>
+        </ul>
+        <!-- AUTOGEN:CALC_BASIS:START — data/value-sources.json 으로 scripts/build-pages.js 가 채운다. 직접 고치지 않는다. -->
+        <div class="highlight-box calc-basis">
+          <p><strong>이 계산기의 기준</strong></p>
+          <ul>
+            <li>최저임금 — 고용노동부 2025.08.05 고시 · 기준 연도 2026</li>
+            <li>최저임금 (2027년) — 고용노동부 2026.08.05 고시 (2027년 적용 최저임금) · 기준 연도 2027</li>
+            <li>주휴수당 지급 요건·계산 기준 — 근로기준법 제18조 제3항·제55조 제1항, 같은 법 시행령 제30조 제1항 (국가법령정보센터) · <a href="https://www.law.go.kr/법령/근로기준법" target="_blank" rel="noopener" style="color: var(--primary);">출처 ↗</a></li>
+          </ul>
+          <p style="margin-bottom:0;">계산 결과는 참고용입니다. 바로잡은 내용은 <a href="updates" style="color: var(--primary);">업데이트 기록</a>에서 볼 수 있습니다.</p>
+        </div>
+        <!-- AUTOGEN:CALC_BASIS:END -->
+      </div>
+    </div>
+  </main>
+
+
+  <!-- ─── 결과 하단 광고 ─── -->
+  <div class="container" style="margin:24px auto;text-align:center;">
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-4871058922328451"
+         data-ad-slot="2452607788"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+<footer class="footer-simple">
+    <div class="container footer-simple-inner">
+      <span class="footer-copy">혜택on은 트리플20(Pixel Vibe)이 운영하는 무료 정보 서비스입니다.<br>
+      대표자:&nbsp;박현봉 | 사업자등록번호:&nbsp;342-29-01302 | 문의:&nbsp;<a href="mailto:parkhb018@gmail.com">parkhb018@gmail.com</a><br>
+      © 2026 혜택on, 본 사이트의 정보는 참고용이며, 정확한 내용은 정부24·복지로 등 공식 사이트에서 확인하세요.</span>
+      <div class="footer-simple-links">
+        <a href="about">사이트 소개</a>
+        <a href="contact">문의하기</a>
+        <a href="privacy">개인정보처리방침</a>
+        <a href="updates">업데이트 기록</a>
+        <a href="articles">정리글 모음</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../data/policy-loader.js?v=20261130"></script>
+  <script src="../main.js?v=20261203"></script>
+  <script type="module">
+  import { calcWeek, calcFourWeek, checkIncludedWage, calcUnpaid } from '../engine/weekly-holiday-pay-calculator.js';
+
+  // ===== GA4 맞춤 이벤트 (assets/js/analytics.js) =====
+  // gtag·analytics.js 미로딩(광고차단 등) 환경에서도 계산기가 정상 동작해야 하므로 항상 try/catch로 감싼다.
+  // 연도 탭·기능 탭 전환에는 이벤트를 보내지 않는다.
+  const TOOL_ID = 'calc-weekly-holiday-pay';
+  function safeTrack(fn) { try { fn(); } catch (e) { /* 조용히 무시 */ } }
+  document.querySelector('main').addEventListener('input', function (e) {
+    if (e.target.matches('input, select')) {
+      safeTrack(() => window.trackToolStart && window.trackToolStart(TOOL_ID));
+    }
+  }, { once: true });
+
+  // ===== 기준값 (data/constants.json 의 calcYearTabs · minimumWage* · weeklyHolidayPay) =====
+  // 아래 폴백은 constants.json 불러오기 실패·관리자 localStorage에 옛 constants가 남은 경우에만 쓴다.
+  const YEAR_TABS_FALLBACK = [
+    { year: 2026, effectiveFrom: '2026-01-01', wage: 'minimumWage' },
+    { year: 2027, effectiveFrom: '2027-01-01', wage: 'minimumWage2027' },
+  ];
+  const WAGE_FALLBACK = {
+    minimumWage:     { hourlyRate: 10320 },
+    minimumWage2027: { hourlyRate: 10700 },
+  };
+  const RULES_FALLBACK = {
+    minWeeklyHours: 15, fullTimeWeeklyHours: 40, fullTimeDailyHours: 8, holidayHoursPerFullWeek: 8,
+    weeksPerMonth: 4.345, includedMultiplier: 1.2, claimYears: 3,
+  };
+  function rules() { return (window.POLICY_DATA && window.POLICY_DATA.weeklyHolidayPay) || RULES_FALLBACK; }
+
+  const $ = (id) => document.getElementById(id);
+  const yearTabsEl = $('yearTabs');
+  const wWage = $('w-wage');
+  const iWage = $('i-wage');
+  const uWage = $('u-wage');
+  const dayInputs = Array.from(document.querySelectorAll('.day-h'));
+  const weekInputs = Array.from(document.querySelectorAll('.week-h'));
+  const fourWeekChk = $('fourWeekChk');
+  const resignChk = $('resignChk');
+
+  // 오늘(한국 시간). 확인용으로 ?calc_date=YYYY-MM-DD 를 주면 그 날짜를 오늘로 본다.
+  const today = (function () {
+    const q = new URLSearchParams(location.search).get('calc_date');
+    if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) return q;
+    return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  }());
+  let selectedYear = null;
+  let current = null; // { year, wage } — applyYear()가 채운다
+
+  function won(n) { return n.toLocaleString('ko-KR') + '원'; }
+  function hrs(n) { return n.toLocaleString('ko-KR', { maximumFractionDigits: 2 }) + '시간'; }
+  function startText(t) { const p = t.effectiveFrom.split('-'); return Number(p[1]) + '월 ' + Number(p[2]) + '일'; }
+  function wageOf(t) { return (window.POLICY_DATA && window.POLICY_DATA[t.wage]) || WAGE_FALLBACK[t.wage]; }
+  function readWage(el) { return Number(el.value.replace(/[^\d]/g, '')) || 0; }
+  function setWage(el, n) { el.value = n ? n.toLocaleString('ko-KR') : ''; }
+  function rowsHtml(rows) {
+    return rows.map(([l, v]) => `<div class="result-row"><span class="r-label">${l}</span><span class="r-val">${v}</span></div>`).join('');
+  }
+  function paintRing(el, percent, color, rest) {
+    const p = Math.max(0, Math.min(percent, 100));
+    el.style.background = `conic-gradient(${color} 0 ${p}%, ${rest || 'var(--border)'} ${p}% 100%)`;
+  }
+
+  // 시급 칸: 숫자만 받고 콤마를 붙인다.
+  [wWage, iWage, uWage].forEach((el) => {
+    el.addEventListener('input', () => {
+      const d = el.value.replace(/[^\d]/g, '').slice(0, 7);
+      el.value = d ? Number(d).toLocaleString('ko-KR') : '';
+    });
+  });
+
+  function yearTabsConfig() {
+    const cfg  = window.POLICY_DATA && window.POLICY_DATA.calcYearTabs;
+    const list = cfg && Array.isArray(cfg[TOOL_ID]) && cfg[TOOL_ID].length ? cfg[TOOL_ID] : YEAR_TABS_FALLBACK;
+    const visible = list.slice(-((cfg && cfg.show) || 2));
+    let def = list[0];
+    list.forEach(function (t) { if (t.effectiveFrom <= today) def = t; });
+    if (visible.indexOf(def) === -1) def = visible[0];
+    return { visible: visible, defaultYear: def.year };
+  }
+
+  // 탭·안내 문구·시급 입력칸을 선택 연도로 맞춘다.
+  function applyYear() {
+    const c = yearTabsConfig();
+    if (!c.visible.some(function (t) { return t.year === selectedYear; })) selectedYear = c.defaultYear;
+    yearTabsEl.innerHTML = c.visible.map(function (t) {
+      const label = t.year === c.defaultYear ? t.year + '년 (지금 적용)'
+        : t.effectiveFrom > today ? t.year + '년 (' + startText(t) + '부터)'
+        : t.year + '년';
+      return '<button type="button" data-year="' + t.year + '" aria-pressed="' + (t.year === selectedYear) + '">' + label + '</button>';
+    }).join('');
+
+    const t = c.visible.find(function (v) { return v.year === selectedYear; });
+    const rate = wageOf(t).hourlyRate;
+    const included = Math.round(rate * rules().includedMultiplier);
+    const future = t.effectiveFrom > today;
+    $('wageNotice').innerHTML =
+      '📌 ' + t.year + '년 최저시급: <strong>' + won(rate) + '</strong> · "주휴수당 포함" 기준 시급: <strong>' + won(included) +
+      '</strong> (최저시급 × ' + rules().includedMultiplier + ')' + (future ? ' · ' + t.year + '년 ' + startText(t) + '부터 적용' : '');
+    $('includedHint').textContent = '기준: ' + t.year + '년 최저시급 ' + won(rate) + ' × ' + rules().includedMultiplier + ' = ' + won(included);
+    $('wagePresets').innerHTML = c.visible.map(function (v) {
+      return '<button type="button" data-rate="' + wageOf(v).hourlyRate + '">' + v.year + ' 최저시급</button>';
+    }).join('');
+
+    // 시급 칸이 비었거나 어느 연도의 최저시급 그대로면 선택 연도 시급으로 바꾸고, 직접 넣은 값은 둔다.
+    const knownRates = c.visible.map(function (v) { return wageOf(v).hourlyRate; })
+      .concat(Object.keys(WAGE_FALLBACK).map(function (k) { return WAGE_FALLBACK[k].hourlyRate; }));
+    [wWage, uWage].forEach(function (el) {
+      if (el.value === '' || knownRates.indexOf(readWage(el)) !== -1) setWage(el, rate);
+    });
+    current = { year: t.year, wage: rate };
+  }
+
+  const resultShown = (id) => $(id).classList.contains('show');
+  function refreshYear() {
+    applyYear();
+    // 결과가 보이는 탭은 같은 입력으로 다시 계산한다 (GA 실행 이벤트는 보내지 않음)
+    if (resultShown('weekResult')) runWeek();
+    if (resultShown('includedResult')) runIncluded();
+    if (resultShown('unpaidResult')) runUnpaid();
+  }
+
+  yearTabsEl.addEventListener('click', function (e) {
+    const btn = e.target.closest('button[data-year]');
+    if (!btn) return;
+    selectedYear = Number(btn.dataset.year);
+    refreshYear();
+  });
+  $('wagePresets').addEventListener('click', function (e) {
+    const btn = e.target.closest('button[data-rate]');
+    if (btn) setWage(wWage, Number(btn.dataset.rate));
+  });
+
+  // ===== 기능 탭 =====
+  const funcTabs = Array.from(document.querySelectorAll('[role="tab"]'));
+  function selectTab(tab, focus) {
+    funcTabs.forEach(function (t) {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      $(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  funcTabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { selectTab(t, false); });
+    t.addEventListener('keydown', function (e) {
+      let n = null;
+      if (e.key === 'ArrowRight') n = (i + 1) % funcTabs.length;
+      else if (e.key === 'ArrowLeft') n = (i - 1 + funcTabs.length) % funcTabs.length;
+      else if (e.key === 'Home') n = 0;
+      else if (e.key === 'End') n = funcTabs.length - 1;
+      if (n === null) return;
+      e.preventDefault();
+      selectTab(funcTabs[n], true);
+    });
+  });
+
+  // ===== ① 주휴수당 계산 =====
+  fourWeekChk.addEventListener('change', function () {
+    $('dayField').hidden = fourWeekChk.checked;
+    $('weekField').hidden = !fourWeekChk.checked;
+  });
+
+  function weekInput() {
+    const wage = readWage(wWage) || current.wage;
+    if (fourWeekChk.checked) {
+      const list = weekInputs.map((el) => el.value.trim()).filter((v) => v !== '');
+      const r = calcFourWeek({ weeklyHours: list, hourlyWage: wage }, rules());
+      return Object.assign({ wage, fourWeek: true, weeks: list.length, basisHours: r.avgHours, overtimeHours: 0 }, r);
+    }
+    return Object.assign({ wage, fourWeek: false }, calcWeek({ dailyHours: dayInputs.map((el) => el.value), hourlyWage: wage }, rules()));
+  }
+
+  function runWeek() {
+    const R = rules();
+    const r = weekInput();
+    const full = R.fullTimeWeeklyHours;
+    const ring = $('weekRing');
+    paintRing(ring, r.basisHours / full * 100, r.eligible ? 'var(--accent)' : 'var(--text-muted)');
+    $('weekRingMain').textContent = hrs(r.basisHours);
+    $('weekRingSub').textContent = '/ ' + hrs(full);
+    ring.setAttribute('aria-label', (r.fourWeek ? '평균 ' : '') + '주 ' + hrs(full) + ' 중 ' + hrs(r.basisHours) +
+      ', 기준 ' + hrs(R.minWeeklyHours) + (r.eligible ? ' 이상' : ' 미만'));
+
+    const status = $('weekStatus');
+    status.className = 'status-band' + (r.eligible ? ' ok' : '');
+    status.textContent = r.eligible
+      ? '주휴수당 발생 — ' + (r.fourWeek ? '평균 ' : '') + '주 ' + hrs(r.basisHours) + ' ≥ ' + hrs(R.minWeeklyHours)
+      : '주 ' + hrs(R.minWeeklyHours) + ' 미만이라 주휴수당이 없어요';
+
+    $('weekTotal').textContent = '주휴수당 주 ' + won(r.holidayPay);
+    $('weekRows').innerHTML = rowsHtml([
+      ['적용 연도', current.year + '년 (최저시급 ' + won(current.wage) + ')'],
+      ['시급', won(r.wage)],
+      [r.fourWeek ? '평균 주 근무시간 (' + (r.weeks || 0) + '주)' : '주 소정근로시간', hrs(r.basisHours)],
+      ['주휴시간', hrs(r.holidayHours)],
+      ['주휴수당 (1주)', won(r.holidayPay)],
+      ['주급 (주휴수당 포함)', won(r.weeklyPay)],
+      ['월 환산 (' + R.weeksPerMonth + '주)', won(r.monthlyPay)],
+    ]);
+    $('weekOvertime').textContent = r.overtimeHours > 0
+      ? '하루 ' + hrs(R.fullTimeDailyHours) + '·주 ' + hrs(full) + '을 넘는 ' + hrs(r.overtimeHours) +
+        '은 연장근로라 주휴수당 계산에서 뺐어요(연장근로수당은 별도).'
+      : '';
+    $('weekOwner').innerHTML = '사장님 참고: 주휴수당까지 더한 실제 인건비는 시간당 ' + won(r.ownerHourlyCost) +
+      '이에요. 4대보험 몫은 <a href="tools/employer-insurance-calc/">사장님 4대보험 부담금 계산기</a>에서 확인하세요.';
+    $('weekResign').innerHTML = resignChk.checked
+      ? '2021년 고용노동부 해석에 따르면 1주간 근로관계가 유지되고 그 주 소정근로일을 모두 출근했다면, 다음 주 근무가 없어도 주휴수당이 발생합니다. ' +
+        '<a href="https://www.moel.go.kr/policy/policydata/view.do?bbs_seq=20210802167" target="_blank" rel="noopener">고용노동부 안내 ↗</a>'
+      : '';
+    $('weekResult').classList.add('show');
+  }
+
+  $('weekBtn').addEventListener('click', function () {
+    runWeek();
+    $('weekResult').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    safeTrack(() => window.trackToolRun && window.trackToolRun(TOOL_ID, { mode: 'week' }));
+  });
+  resignChk.addEventListener('change', function () { if (resultShown('weekResult')) runWeek(); });
+
+  // ===== ② 포함 시급 확인 =====
+  function runIncluded() {
+    const received = readWage(iWage);
+    if (!received) { iWage.focus(); return false; }
+    const r = checkIncludedWage({ receivedHourly: received, minWage: current.wage }, rules());
+    const ring = $('includedRing');
+    paintRing(ring, received / r.threshold * 100, r.ok ? 'var(--accent)' : 'var(--warn)');
+    $('includedRingMain').textContent = r.percent + '%';
+    ring.setAttribute('aria-label', '기준 ' + won(r.threshold) + ' 대비 ' + r.percent + '%, ' + (r.ok ? '기준 충족' : '기준 미달'));
+    const status = $('includedStatus');
+    status.className = 'status-band ' + (r.ok ? 'ok' : 'warn');
+    status.textContent = r.ok ? '기준 ' + won(r.threshold) + ' 이상이에요' : '기준 ' + won(r.threshold) + '보다 ' + won(r.diff) + ' 낮아요';
+    $('includedRows').innerHTML = rowsHtml([
+      ['적용 연도', current.year + '년 (최저시급 ' + won(current.wage) + ')'],
+      ['기준 시급 (최저시급 × ' + rules().includedMultiplier + ')', won(r.threshold)],
+      ['받는 시급', won(received)],
+    ]);
+    $('includedBase').textContent = '이 시급을 주휴수당 빼고 환산하면 시간당 약 ' + won(r.baseEquivalent) + '이에요.';
+    $('includedResult').classList.add('show');
+    return true;
+  }
+  $('includedBtn').addEventListener('click', function () {
+    if (!runIncluded()) return;
+    $('includedResult').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    safeTrack(() => window.trackToolRun && window.trackToolRun(TOOL_ID, { mode: 'included' }));
+  });
+
+  // ===== ③ 못 받은 주휴수당 =====
+  $('u-end').value = today;
+  $('importWeekBtn').addEventListener('click', function () {
+    const r = weekInput();
+    $('u-hours').value = r.basisHours;
+    setWage(uWage, r.wage);
+  });
+
+  function runUnpaid() {
+    const R = rules();
+    const wage = readWage(uWage) || current.wage;
+    const hours = Number($('u-hours').value);
+    const start = $('u-start').value;
+    const end = $('u-end').value || today;
+    if (!(hours > 0)) { $('u-hours').focus(); return false; }
+    if (!start) { $('u-start').focus(); return false; }
+    const week = calcFourWeek({ weeklyHours: [hours], hourlyWage: wage }, R);
+    const r = calcUnpaid({ start, end, today, absentWeeks: $('u-absent').value, holidayPay: week.holidayPay }, R);
+
+    const ring = $('unpaidRing');
+    if (r.weeks > 0) paintRing(ring, r.withinWeeks / r.weeks * 100, 'var(--accent)', 'var(--text-muted)');
+    else paintRing(ring, 0, 'var(--accent)');
+    $('unpaidRingMain').textContent = r.withinWeeks + '주';
+    $('unpaidRingSub').textContent = '/ ' + r.weeks + '주';
+    ring.setAttribute('aria-label', '전체 ' + r.weeks + '주 중 3년 안 ' + r.withinWeeks + '주, 3년 지난 ' + r.expiredWeeks + '주');
+
+    const status = $('unpaidStatus');
+    status.className = 'status-band' + (r.amount > 0 ? ' ok' : '');
+    status.textContent = !week.eligible ? '주 ' + hrs(R.minWeeklyHours) + ' 미만이라 주휴수당이 없어요'
+      : r.weeks === 0 ? (end < start ? '종료일이 시작일보다 앞이에요' : '근무 기간이 7일보다 짧아 계산할 주가 없어요')
+      : '3년 안 ' + r.withinWeeks + '주 · 3년 지남 ' + r.expiredWeeks + '주';
+
+    $('unpaidTotal').textContent = '청구 가능 추정 ' + won(r.amount);
+    $('unpaidRows').innerHTML = rowsHtml([
+      ['근무 기간', start.replace(/-/g, '.') + ' ~ ' + end.replace(/-/g, '.')],
+      ['전체 주 수 (7일 단위)', r.weeks + '주'],
+      ['3년 안의 주', r.withinWeeks + '주'],
+      ['결근한 주', Math.max(Math.floor(Number($('u-absent').value) || 0), 0) + '주'],
+      ['청구 가능 주', r.claimableWeeks + '주'],
+      ['1주 주휴수당 (주 ' + hrs(week.avgHours) + ')', won(week.holidayPay)],
+    ]);
+    $('unpaidNote').textContent = r.expiredWeeks > 0
+      ? '3년이 지난 ' + r.expiredWeeks + '주는 청구 기한이 지났을 수 있어요. 금액은 그 주 정해진 근무일을 모두 출근했다고 본 추정치예요.'
+      : '금액은 그 주 정해진 근무일을 모두 출근했다고 본 추정치예요.';
+    $('unpaidResult').classList.add('show');
+    return true;
+  }
+  $('unpaidBtn').addEventListener('click', function () {
+    if (!runUnpaid()) return;
+    $('unpaidResult').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    safeTrack(() => window.trackToolRun && window.trackToolRun(TOOL_ID, { mode: 'unpaid' }));
+  });
+
+  applyYear();
+  // POLICY_DATA는 늦게 올 수 있다 — 도착하면(최대 3초, 50ms 간격 확인) 선택한 연도를 유지한 채 다시 그린다.
+  (function waitForPolicyData() {
+    let waited = 0;
+    const timer = setInterval(function () {
+      waited += 50;
+      if (window.POLICY_DATA) { clearInterval(timer); refreshYear(); }
+      else if (waited >= 3000) clearInterval(timer);
+    }, 50);
+  }());
+  </script>
+</body>
+</html>

@@ -297,12 +297,20 @@
       "sourceUrl": "https://easylaw.go.kr/CSP/CsmMain.laf?csmSeq=999",
       "baseYear": null,
       "verifiedAt": "2026-12-02"
+    },
+    "constants.weeklyHolidayPay": {
+      "label": "주휴수당 지급 요건·계산 기준",
+      "sourceName": "근로기준법 제18조 제3항·제55조 제1항, 같은 법 시행령 제30조 제1항 (국가법령정보센터)",
+      "sourceUrl": "https://www.law.go.kr/법령/근로기준법",
+      "baseYear": null,
+      "verifiedAt": null
     }
   },
   "calculators": {
     "calc-eitc": ["constants.eitc"],
     "calc-median-income": ["constants.medianIncome2026", "constants.medianIncomeBenefitRatios2026", "constants.medianIncome2027", "constants.medianIncomeBenefitRatios2027"],
     "calc-minimum-wage": ["constants.minimumWage", "constants.minimumWage2027"],
+    "calc-weekly-holiday-pay": ["constants.minimumWage", "constants.minimumWage2027", "constants.weeklyHolidayPay"],
     "calc-unemployment": ["constants.unemployment"],
     "calc-net-salary": ["income-tax.insurance", "income-tax.wageDeduction", "income-tax.basicDeductionPerPerson", "income-tax.incomeTaxBrackets", "income-tax.wageIncomeTaxCredit", "income-tax.localIncomeTax"],
     "calc-tax-refund": ["income-tax.wageDeduction", "income-tax.basicDeductionPerPerson", "income-tax.incomeTaxBrackets", "income-tax.wageIncomeTaxCredit"],
