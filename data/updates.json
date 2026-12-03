@@ -1,4 +1,5 @@
 [
+  { "date": "2026-12-04", "type": "신규", "scope": "content", "title": "주휴수당 계산기 추가", "summary": "요일별 근무시간으로 주휴수당·주급을 계산하고, 주휴수당 포함 시급 확인과 못 받은 주휴수당 계산을 할 수 있습니다. 2027년 1월 1일부터는 2027년 최저시급이 기본으로 선택됩니다.", "pages": ["/pages/calc-weekly-holiday-pay"], "source": { "name": "국가법령정보센터 근로기준법", "url": "https://www.law.go.kr/법령/근로기준법" } },
   { "date": "2026-12-02", "type": "신규", "scope": "content", "title": "2027 사장님 4대보험 부담금 계산기 추가", "summary": "직원을 고용할 때 사장님이 내는 국민연금·건강보험·장기요양보험 몫을 직원별로 계산하고 2026년과 비교할 수 있습니다. 고용·산재보험은 2027년 요율이 고시되면 추가합니다.", "pages": ["/pages/tools/employer-insurance-calc/"], "source": { "name": "국민연금공단 연금보험료 안내", "url": "https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0038M0.do" } },
   {
     "date": "2026-12-02",
