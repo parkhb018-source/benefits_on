@@ -27,6 +27,8 @@
     .calc-row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
     .calc-btn { width: 100%; padding: 14px; background: var(--primary); color: #fff; border: none; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer; margin-top: 8px; transition: background .2s; }
     .calc-btn:hover { background: var(--primary-dark); }
+    .calc-btn-reset { width: 100%; padding: 12px; background: transparent; color: var(--text-muted); border: 1.5px solid var(--border); border-radius: 10px; font-size: 0.95rem; font-weight: 600; cursor: pointer; margin-top: 8px; transition: all .2s; }
+    .calc-btn-reset:hover { background: var(--bg-soft); color: var(--text-dark); border-color: var(--text-muted); }
     .calc-result { display: none; margin-top: 24px; background: var(--bg-soft); border-radius: 12px; padding: 20px 24px; border-left: 4px solid var(--primary); }
     .calc-result.show { display: block; animation: fadeInUp .3s ease; }
     .result-highlight { font-size: 1.6rem; font-weight: 800; color: var(--primary-dark); margin: 4px 0 16px; }
@@ -211,6 +213,7 @@ data-ad-height = "100"></ins>
           <label class="check-line"><input type="checkbox" id="fourWeekChk"> 주마다 근무시간이 달라요 (4주 평균으로 판단)</label>
           <label class="check-line"><input type="checkbox" id="resignChk"> 이번 주가 퇴사하는 주예요</label>
           <button type="button" class="calc-btn" id="weekBtn">주휴수당 계산하기</button>
+          <button type="button" class="calc-btn-reset" id="weekResetBtn">초기화</button>
 
           <div class="calc-result" id="weekResult" aria-live="polite">
             <div class="calc-section-label">계산 결과</div>
@@ -236,6 +239,7 @@ data-ad-height = "100"></ins>
             <p class="field-hint" id="includedHint">기준: 2026년 최저시급 10,320원 × 1.2 = 12,384원</p>
           </div>
           <button type="button" class="calc-btn" id="includedBtn">기준과 비교하기</button>
+          <button type="button" class="calc-btn-reset" id="includedResetBtn">초기화</button>
 
           <div class="calc-result" id="includedResult" aria-live="polite">
             <div class="calc-section-label">확인 결과</div>
@@ -282,6 +286,7 @@ data-ad-height = "100"></ins>
             <p class="field-hint">정해진 근무일에 결근한 주는 주휴수당이 생기지 않아 빼고 계산해요.</p>
           </div>
           <button type="button" class="calc-btn" id="unpaidBtn">못 받은 주휴수당 계산하기</button>
+          <button type="button" class="calc-btn-reset" id="unpaidResetBtn">초기화</button>
 
           <div class="calc-result" id="unpaidResult" aria-live="polite">
             <div class="calc-section-label">계산 결과</div>
@@ -620,6 +625,16 @@ data-ad-height = "100"></ins>
     safeTrack(() => window.trackToolRun && window.trackToolRun(TOOL_ID, { mode: 'week' }));
   });
   resignChk.addEventListener('change', function () { if (resultShown('weekResult')) runWeek(); });
+  $('weekResetBtn').addEventListener('click', function () {
+    wWage.value = '';
+    dayInputs.concat(weekInputs).forEach((el) => { el.value = ''; });
+    fourWeekChk.checked = false;
+    resignChk.checked = false;
+    $('dayField').hidden = false;
+    $('weekField').hidden = true;
+    $('weekResult').classList.remove('show');
+    wWage.focus();
+  });
 
   // ===== ② 포함 시급 확인 =====
   function runIncluded() {
@@ -646,6 +661,11 @@ data-ad-height = "100"></ins>
     if (!runIncluded()) return;
     $('includedResult').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     safeTrack(() => window.trackToolRun && window.trackToolRun(TOOL_ID, { mode: 'included' }));
+  });
+  $('includedResetBtn').addEventListener('click', function () {
+    iWage.value = '';
+    $('includedResult').classList.remove('show');
+    iWage.focus();
   });
 
   // ===== ③ 못 받은 주휴수당 =====
@@ -699,6 +719,15 @@ data-ad-height = "100"></ins>
     if (!runUnpaid()) return;
     $('unpaidResult').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     safeTrack(() => window.trackToolRun && window.trackToolRun(TOOL_ID, { mode: 'unpaid' }));
+  });
+  $('unpaidResetBtn').addEventListener('click', function () {
+    uWage.value = '';
+    $('u-hours').value = '';
+    $('u-start').value = '';
+    $('u-end').value = today;
+    $('u-absent').value = '0';
+    $('unpaidResult').classList.remove('show');
+    uWage.focus();
   });
 
   applyYear();
