@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-05",
-  "count": 1133,
+  "updatedAt": "2026-12-06",
+  "count": 1126,
   "items": [
     {
       "id": "PBLN_000000000128272",
@@ -9770,62 +9770,6 @@
       "source": "bizinfo"
     },
     {
-      "id": "PBLN_000000000127845",
-      "title": "2026년 소상공인 법률ㆍ노무 현장 상담 지원사업 모집 공고",
-      "summary": "소상공인분들의 경영 애로 해소와 전문 분야 법률 격차 해소를 위해 ‘2026년 소상공인 법률ㆍ노무 현장 상담 지원사업’을 추진합니다. 각 분야 전문가가 사업장으로 직접 찾아가는 무료 1:1 맞춤형 방문 상담이오니,…",
-      "summaryLength": 287,
-      "agency": "중소벤처기업부",
-      "fields": [
-        "경영"
-      ],
-      "fieldMid": "컨설팅",
-      "sigungu": null,
-      "regionFixed": false,
-      "regionCount": 16,
-      "regionLabel": "전국",
-      "conditions": [
-        {
-          "type": "region",
-          "op": "in",
-          "value": [
-            "서울",
-            "부산",
-            "대구",
-            "인천",
-            "전남광주",
-            "대전",
-            "울산",
-            "세종",
-            "경기",
-            "강원",
-            "충북",
-            "충남",
-            "전북",
-            "경북",
-            "경남",
-            "제주"
-          ],
-          "required": true
-        },
-        {
-          "type": "businessType",
-          "op": "in",
-          "value": [
-            "소상공인"
-          ],
-          "required": true
-        }
-      ],
-      "period": {
-        "raw": "예산 소진시까지",
-        "start": null,
-        "end": null,
-        "always": true
-      },
-      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127845",
-      "source": "bizinfo"
-    },
-    {
       "id": "PBLN_000000000127843",
       "title": "[경기] 성남시 2026년 중소기업 온라인 판로지원 사업 누리성남 입점 기업 모집 공고",
       "summary": "성남산업진흥원과 경기테크노파크는 중소기업의 판로 확대와 홍보 강화를 위해 우수 제품 온라인 홍보관 「누리성남」 입점 기업을 모집합니다. 관심 있는 기업의 많은 참여 바랍니다.☞ 네이버 스마트스토어 또는 홈페이지 운…",
@@ -13741,47 +13685,6 @@
       "source": "bizinfo"
     },
     {
-      "id": "PBLN_000000000126954",
-      "title": "[울산] 2026년 수출 전문가 컨설팅 지원사업 참여기업 모집 공고",
-      "summary": "울산지역 중소벤처기업의 수출 지원을 위한 「2026년 울산지역 수출 전문가 컨설팅 지원사업」 참여기업 모집 계획을 다음과 같이 공고합니다.☞ 다음 조건을 모두 충족하는 기업- 「중소기업기본법」 제2조 및 시행령 제…",
-      "summaryLength": 222,
-      "agency": "중소벤처기업부",
-      "fields": [
-        "수출"
-      ],
-      "fieldMid": "해외진출준비",
-      "sigungu": null,
-      "regionFixed": false,
-      "regionCount": 1,
-      "regionLabel": "울산",
-      "conditions": [
-        {
-          "type": "region",
-          "op": "in",
-          "value": [
-            "울산"
-          ],
-          "required": true
-        },
-        {
-          "type": "businessType",
-          "op": "in",
-          "value": [
-            "중소기업"
-          ],
-          "required": true
-        }
-      ],
-      "period": {
-        "raw": "선착순 접수",
-        "start": null,
-        "end": null,
-        "always": true
-      },
-      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126954",
-      "source": "bizinfo"
-    },
-    {
       "id": "PBLN_000000000126944",
       "title": "[경기] 안산시 2026년 소상공인 특례보증 추가 지원 계획 공고",
       "summary": "안산시 소재 소상공인에 대한 2026년도 특례보증 지원 계획을 다음과 같이 공고합니다.☞ 안산시 관내 소재 소상공인☞ 1개 업체당 최대 50백만원 이내 지원",
@@ -14178,47 +14081,6 @@
         "always": true
       },
       "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126877",
-      "source": "bizinfo"
-    },
-    {
-      "id": "PBLN_000000000126854",
-      "title": "[경북] 2026년 경북형 사회적경제 맞춤형 컨설팅 상시 모집 공고",
-      "summary": "경상북도 사회적경제지원센터에서는 도내 사회적경제 활성화 및 사회적경제기업 성장지원을 위하여 다음과 같이 「2026 경북형 사회적경제 맞춤형 컨설팅」 참가 기업을 모집하오니 많은 참여 바랍니다.☞ 경상북도 소재 사회…",
-      "summaryLength": 316,
-      "agency": "경상북도",
-      "fields": [
-        "경영"
-      ],
-      "fieldMid": "컨설팅",
-      "sigungu": null,
-      "regionFixed": false,
-      "regionCount": 1,
-      "regionLabel": "경북",
-      "conditions": [
-        {
-          "type": "region",
-          "op": "in",
-          "value": [
-            "경북"
-          ],
-          "required": true
-        },
-        {
-          "type": "businessType",
-          "op": "in",
-          "value": [
-            "사회적기업"
-          ],
-          "required": true
-        }
-      ],
-      "period": {
-        "raw": "상시 접수",
-        "start": null,
-        "end": null,
-        "always": true
-      },
-      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126854",
       "source": "bizinfo"
     },
     {
@@ -29257,47 +29119,6 @@
       "source": "bizinfo"
     },
     {
-      "id": "PBLN_000000000121397",
-      "title": "[강원] 2026년 바이오기업 애로해소 인허가 컨설팅 지원기업 상시모집 공고",
-      "summary": "춘천바이오산업진흥원에서는 도내 바이오ㆍ의료기기ㆍ체외진단 기업의 인허가 획득을 체계적으로 지원하여 제품 상용화를 촉진하고 시장 진입 소요기간 단축을 통해 기업의 실질적 매출 창출 기반을 마련하고자, 「2026년 강원…",
-      "summaryLength": 253,
-      "agency": "강원특별자치도",
-      "fields": [
-        "경영"
-      ],
-      "fieldMid": "컨설팅",
-      "sigungu": null,
-      "regionFixed": false,
-      "regionCount": 1,
-      "regionLabel": "강원",
-      "conditions": [
-        {
-          "type": "region",
-          "op": "in",
-          "value": [
-            "강원"
-          ],
-          "required": true
-        },
-        {
-          "type": "businessType",
-          "op": "in",
-          "value": [
-            "중소기업"
-          ],
-          "required": true
-        }
-      ],
-      "period": {
-        "raw": "예산 소진시까지",
-        "start": null,
-        "end": null,
-        "always": true
-      },
-      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000121397",
-      "source": "bizinfo"
-    },
-    {
       "id": "PBLN_000000000121392",
       "title": "[충북] 2026년 2차 식품근로자 및 기업 고용안정 지원사업 모집 공고(지역상생형 일터혁신 프로젝트)",
       "summary": "고용노동부, 충청북도, 충주시, 제천시, 보은군, 옥천군, 증평군, 진천군, 괴산군, 음성군, 충청북도기업진흥원은 도내 식품제조기업의 인력난 해소와 경쟁력 강화를 위해 「2026 충북식품 근로자 및 기업 고용안정 …",
@@ -34982,61 +34803,6 @@
         "always": true
       },
       "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119918",
-      "source": "bizinfo"
-    },
-    {
-      "id": "PBLN_000000000119910",
-      "title": "2026년 정보보호제품 신속확인 신규 제품 수수료  지원 사업 안내 공고",
-      "summary": "한국인터넷진흥원은 신기술ㆍ융복합 정보보호제품의 보안 내재화 역량강화 및 적기에 시장 진출 지원을 위해「정보보호제품 신속확인제」를 운영하고 있습니다. 제도 활성화를 위해 국내 중소기업 신속확인 신규 제품 대상 지원을…",
-      "summaryLength": 292,
-      "agency": "과학기술정보통신부",
-      "fields": [
-        "기술"
-      ],
-      "fieldMid": "시험/인증",
-      "sigungu": null,
-      "regionFixed": false,
-      "regionCount": 15,
-      "regionLabel": "전국",
-      "conditions": [
-        {
-          "type": "region",
-          "op": "in",
-          "value": [
-            "서울",
-            "부산",
-            "대구",
-            "인천",
-            "대전",
-            "울산",
-            "세종",
-            "경기",
-            "강원",
-            "충북",
-            "충남",
-            "전북",
-            "경북",
-            "경남",
-            "제주"
-          ],
-          "required": true
-        },
-        {
-          "type": "businessType",
-          "op": "in",
-          "value": [
-            "중소기업"
-          ],
-          "required": true
-        }
-      ],
-      "period": {
-        "raw": "예산 소진시까지",
-        "start": null,
-        "end": null,
-        "always": true
-      },
-      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119910",
       "source": "bizinfo"
     },
     {
@@ -48081,88 +47847,6 @@
         "always": true
       },
       "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117258",
-      "source": "bizinfo"
-    },
-    {
-      "id": "PBLN_000000000117269",
-      "title": "[경남] 진주시 2026년 GAP 안전성 분석(안전성 검사비) 지원사업 신청 공고",
-      "summary": "「농수산물품질관리법」에 따라 2026년 GAP 안전성 분석(안전성 검사비) 지원사업의 신청을 다음과 같이 공고합니다.☞ 신청일 기준으로 GAP 인증을 유지하고 있는자- GAP 인증취득 농가, 작목반, 단체, 법인 …",
-      "summaryLength": 218,
-      "agency": "경상남도",
-      "fields": [
-        "기술"
-      ],
-      "fieldMid": "시험/인증",
-      "sigungu": "진주시",
-      "regionFixed": false,
-      "regionCount": 1,
-      "regionLabel": "경남",
-      "conditions": [
-        {
-          "type": "region",
-          "op": "in",
-          "value": [
-            "경남"
-          ],
-          "required": true
-        },
-        {
-          "type": "businessType",
-          "op": "in",
-          "value": [
-            "중소기업"
-          ],
-          "required": true
-        }
-      ],
-      "period": {
-        "raw": "예산 소진시까지",
-        "start": null,
-        "end": null,
-        "always": true
-      },
-      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117269",
-      "source": "bizinfo"
-    },
-    {
-      "id": "PBLN_000000000117268",
-      "title": "[경남] 진주시 2026년 농산물우수관리(GAP) 인증수수료 지원사업 신청 공고",
-      "summary": "「농수산물품질관리법」에 따라 2026년 농산물우수관리(GAP) 인증수수료의 신청을 다음과 같이 공고합니다.☞ 신청일 기준으로 GAP 인증을 유지하고 있는자- GAP 인증취득 농가, 작목반, 단체, 법인 농산물 우수…",
-      "summaryLength": 211,
-      "agency": "경상남도",
-      "fields": [
-        "기술"
-      ],
-      "fieldMid": "시험/인증",
-      "sigungu": "진주시",
-      "regionFixed": false,
-      "regionCount": 1,
-      "regionLabel": "경남",
-      "conditions": [
-        {
-          "type": "region",
-          "op": "in",
-          "value": [
-            "경남"
-          ],
-          "required": true
-        },
-        {
-          "type": "businessType",
-          "op": "in",
-          "value": [
-            "중소기업"
-          ],
-          "required": true
-        }
-      ],
-      "period": {
-        "raw": "예산 소진시까지",
-        "start": null,
-        "end": null,
-        "always": true
-      },
-      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117268",
       "source": "bizinfo"
     },
     {
