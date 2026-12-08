@@ -89,7 +89,7 @@ const PRESETS = [
 
 const init = () => ({
   type: 'g', biz: 'rest', mode: 'easy', period: defaultPeriodId(policy, 'g', TODAY), pct: '15',
-  sample: PRESETS[0].label, v: { ...ZERO(), ...T1 },
+  sample: '', v: ZERO(),
 });
 
 const perOf = (s) => findPeriod(policy, s.type, s.period);
@@ -135,13 +135,15 @@ function renderResult() {
   const r = calcVat(st, policy, TODAY);
   last = r;
   const refund = r.fin < 0;
+  // 금액을 하나도 넣지 않은 처음 상태: 0원 결과에 경고·배지·"모을 돈 없음"을 띄우지 않는다
+  const empty = !Object.values(st.v).some((v) => typeof v === 'number' && v > 0);
   $('totLab').textContent = refund ? '환급 예상' : `예상 납부액 · ${r.per.label}`;
   $('totBig').textContent = won(Math.abs(r.fin)) + '원';
   $('miniTot').textContent = (refund ? '환급 ' : '') + won(Math.abs(r.fin)) + '원';
-  $('totSub').textContent = (r.sales && r.fin > 0 ? `매출의 ${r.plan.ratio.toFixed(1)}% · ` : '') +
+  $('totSub').textContent = empty ? '매출과 매입 금액을 넣으면 바로 계산돼요' : (r.sales && r.fin > 0 ? `매출의 ${r.plan.ratio.toFixed(1)}% · ` : '') +
     (r.checkCount ? `확인 필요 ${r.checkCount}건` : '확인 필요 항목 없음') +
     (r.factor > 1 ? ` · 기간 전체로 늘려 잡은 추정치(×${r.factor.toFixed(2)})` : '');
-  $('lines').innerHTML = r.rows.map((x) => `<tr class="${x.na ? 'na' : ''}"><td>${x.l}${x.na ? '' : `<span class="badge b-${x.b}">${x.b === 'ok' ? '확인됨' : '확인 필요'}</span>`}</td><td class="num">${x.na ? '해당 없음' : (x.a < 0 ? '−' : '') + won(Math.abs(x.a))}</td></tr>`).join('') +
+  $('lines').innerHTML = r.rows.map((x) => `<tr class="${x.na ? 'na' : ''}"><td>${x.l}${x.na || empty ? '' : `<span class="badge b-${x.b}">${x.b === 'ok' ? '확인됨' : '확인 필요'}</span>`}</td><td class="num">${x.na ? '해당 없음' : (x.a < 0 ? '−' : '') + won(Math.abs(x.a))}</td></tr>`).join('') +
     `<tr><td><b>${refund ? '환급 예상' : '예상 납부액'}</b></td><td class="num"><b>${won(Math.abs(r.fin))}</b></td></tr>`;
 
   const mx = Math.max(r.simple, Math.max(0, r.fin), 1);
@@ -150,12 +152,13 @@ function renderResult() {
     `<div class="note">${r.type === 'g' ? `단순 계산 = (매출 − 매입) × ${policy.vatRatePct}%. 대부분의 무료 계산기가 여기서 멈춰요.` :`공제 전 = 매출 × 부가가치율 × ${policy.vatRatePct}%`}</div>`;
 
   const p = r.plan;
-  $('plan').innerHTML = r.fin <= 0 ? '<b>모을 돈 없음</b><p>낼 세금이 없을 것으로 보여요.</p>'
+  $('plan').innerHTML = empty ? '<b>매달 모을 돈</b><p>금액을 넣으면 신고일까지 매달 얼마를 떼어 두면 되는지 알려 드려요.</p>'
+    : r.fin <= 0 ? '<b>모을 돈 없음</b><p>낼 세금이 없을 것으로 보여요.</p>'
     : p.past ? `<b>기한이 지났어요</b><p>${p.due} 납부기한이 지났습니다. 홈택스에서 기한 후 신고를 확인하세요.</p>`
       : p.need === 0 ? '<b>충분히 모았어요</b><p>이미 모은 돈이 예상 납부액보다 많아요.</p>'
         : `<p>매달 모을 돈</p><b class="num">${won(p.monthly)}원 × ${p.months}달</b><p>${p.due}까지 · 매출 100만 원마다 ${won(Math.round(p.ratio * 10000))}원씩 떼어 두면 맞아요</p>`;
 
-  $('checks').innerHTML = sortWarnings(r.warn).map(([l, t]) => `<li><span class="dot d-${l}"></span><span>${t}</span></li>`).join('') ||
+  $('checks').innerHTML = empty ? '<li><span class="dot d-b"></span><span>금액을 넣으면 빠지거나 두 번 넣은 매출, 놓친 공제를 여기서 점검해요</span></li>' : sortWarnings(r.warn).map(([l, t]) => `<li><span class="dot d-${l}"></span><span>${t}</span></li>`).join('') ||
     '<li><span class="dot d-b"></span><span>걸리는 점검 항목이 없어요</span></li>';
   $('basis').innerHTML = `<p>기준: ${r.per.label} 규칙 · 확인일 ${policy.meta.verifiedAt}</p>${r.basis.map((b) => `<p>${b}</p>`).join('')}<p>신고를 대신하지 않는 예상액입니다. 실제 신고는 홈택스 자료와 세무사 안내를 기준으로 하세요.</p>`;
   drawFall();
@@ -194,7 +197,7 @@ function drawFall() {
     const fill = b.total ? 'var(--red)' : b.first ? 'var(--tot)' : 'var(--slate)';
     s += `<rect x="${x}" y="${y1}" width="${bw}" height="${h}" rx="2" fill="${fill}" opacity="${b.total || b.first ? 1 : 0.75}"><title>${b.l}: ${won(b.a)}원</title></rect>`;
     if (i < n - 1 && !b.total) s += `<line x1="${x + bw}" x2="${(i + 1) * band + (band - bw) / 2}" y1="${y(b.to)}" y2="${y(b.to)}" stroke="var(--rule)"/>`;
-    const v = b.total || b.first ? man(b.a) : (b.a < 0 ? '−' : '+') + man(Math.abs(b.a));
+    const v = b.a === 0 ? '0' : b.total || b.first ? man(b.a) : (b.a < 0 ? '−' : '+') + man(Math.abs(b.a));
     s += `<text x="${x + bw / 2}" y="${y1 - 7}" text-anchor="middle" font-size="${short ? 11 : 13}" fill="var(--ink)" font-weight="${b.total ? 700 : 400}">${b.a === 0 && !b.total ? '0' : v}</text>`;
     const lab = short ? b.l.replace('발행 ', '').replace('예상 ', '').slice(0, 5) : b.l;
     s += `<text x="${x + bw / 2}" y="${H - 10}" text-anchor="middle" font-size="${short ? 11 : 12.5}" fill="var(--mute)">${lab}</text>`;

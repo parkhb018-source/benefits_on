@@ -24,7 +24,12 @@ button,select,input{font:inherit;color:inherit}
 .setup label.cap{display:block;font-size:13px;color:var(--mute);margin-bottom:4px;font-weight:500}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 select{min-height:40px;width:100%;padding:6px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--field);font-size:15px}
-.presets{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px;font-size:13px;color:var(--mute)}
+.presets{margin-top:12px;font-size:13px;color:var(--mute)}
+.presets-label{display:block;margin-bottom:6px}
+.preset-grid{display:flex;flex-wrap:wrap;gap:6px}
+#presetBtns{display:contents}
+#clearBtn{color:var(--ink);font-weight:600}
+@media(max-width:600px){.preset-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.preset-grid button{width:100%;padding:4px 6px}}
 .presets button{min-height:36px;padding:4px 10px;border:1px solid var(--rule);background:transparent;border-radius:999px;cursor:pointer;font-size:13px}
 .presets button:hover{border-color:var(--slate)}
 
