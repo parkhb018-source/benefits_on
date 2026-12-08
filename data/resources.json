@@ -1,8 +1,18 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-08"
   },
   "resources": [
+    {
+      "id": "vat-calc",
+      "title": "사장님 부가세 계산기",
+      "description": "이번 부가세 예상 납부액·놓친 공제·매달 모을 돈을 한 번에",
+      "version": "",
+      "icon": "🧾",
+      "category": "계산기",
+      "updatedAt": "2026-12-08",
+      "url": "tools/vat-calc/"
+    },
     {
       "id": "employer-insurance-calc",
       "title": "2027 사장님 4대보험 부담금 계산기",

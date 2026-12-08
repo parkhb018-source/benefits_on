@@ -243,9 +243,9 @@
     <div class="container">
       <h2 class="section-title">최근 업데이트</h2>
       <ul class="article-list">
+        <li class="article-list-item"><a href="/pages/tools/vat-calc/">2026.12.08 · [신규] 사장님 부가세 계산기 추가</a></li>
         <li class="article-list-item"><a href="/pages/calc-weekly-holiday-pay">2026.12.04 · [신규] 주휴수당 계산기 추가</a></li>
         <li class="article-list-item"><a href="/pages/tools/employer-insurance-calc/">2026.12.02 · [신규] 2027 사장님 4대보험 부담금 계산기 추가</a></li>
-        <li class="article-list-item"><a href="/pages/calc-minimum-wage">2026.12.02 · [보강] 최저임금·기준중위소득 계산기에 2027년 기준 추가</a></li>
       </ul>
       <a href="pages/updates" class="article-list-more">업데이트 기록 전체 보기 →</a>
     </div>
@@ -274,14 +274,6 @@
         <!-- Left: main card + secondary card stacked -->
         <div class="calc-main-col">
           <div class="calc-main-card">
-            <div class="calc-icon-wrap orange">
-              <span>₩</span>
-            </div>
-            <h3 class="calc-main-title">최저임금 월급 계산기</h3>
-            <p class="calc-main-desc">시급과 하루 근무시간·주 근무일수를 넣으면 주휴수당을 포함한 월급으로 환산해요. 가장 많이 찾는 계산기에요.</p>
-            <a href="pages/calc-minimum-wage" class="calc-main-link">바로 계산하기 →</a>
-          </div>
-          <div class="calc-main-card">
             <div class="calc-icon-wrap blue">
               <span>📑</span>
             </div>
@@ -289,21 +281,22 @@
             <p class="calc-main-desc">연봉·부양가족 수·카드 사용액·공제 항목을 넣으면 예상 환급액(또는 추가 납부액)을 미리 계산해요.</p>
             <a href="pages/calc-tax-refund" class="calc-main-link">바로 계산하기 →</a>
           </div>
+          <div class="calc-main-card">
+            <div class="calc-icon-wrap orange">
+              <span>₩</span>
+            </div>
+            <h3 class="calc-main-title">최저임금 월급 계산기</h3>
+            <p class="calc-main-desc">시급과 하루 근무시간·주 근무일수를 넣으면 주휴수당을 포함한 월급으로 환산해요. 가장 많이 찾는 계산기에요.</p>
+            <a href="pages/calc-minimum-wage" class="calc-main-link">바로 계산하기 →</a>
+          </div>
         </div>
         <!-- Right: 2x2 sub grid -->
         <div class="calc-sub-grid">
-          <a href="pages/calc-net-salary" class="calc-sub-card">
-            <div class="calc-sub-icon orange-light">🔥</div>
+          <a href="pages/calc-retirement-pay" class="calc-sub-card">
+            <div class="calc-sub-icon gray-light">💼</div>
             <div>
-              <div class="calc-sub-title">실수령액 계산기</div>
-              <div class="calc-sub-desc">연봉(또는 월급)·부양가족 수로 4대보험·세금 뺀 월 실수령액 계산</div>
-            </div>
-          </a>
-          <a href="pages/calc-youth-deposit" class="calc-sub-card">
-            <div class="calc-sub-icon gray-light">🏘️</div>
-            <div>
-              <div class="calc-sub-title">서울시 청년 임차보증금 계산기</div>
-              <div class="calc-sub-desc">보증금·나이·소득·무주택 세대주 여부로 예상 대출 가능금액과 이자 계산</div>
+              <div class="calc-sub-title">퇴직금 계산기</div>
+              <div class="calc-sub-desc">입사일·퇴사일·급여로 예상 퇴직금과 세금 뗀 실수령액 계산</div>
             </div>
           </a>
           <a href="pages/calc-unemployment" class="calc-sub-card">
@@ -313,11 +306,18 @@
               <div class="calc-sub-desc">평균 월급·가입기간·나이·퇴직 사유로 하루 수급액과 수급 기간 계산</div>
             </div>
           </a>
-          <a href="pages/calc-eitc" class="calc-sub-card">
-            <div class="calc-sub-icon green-light">🏠</div>
+          <a href="pages/calc-net-salary" class="calc-sub-card">
+            <div class="calc-sub-icon orange-light">🔥</div>
             <div>
-              <div class="calc-sub-title">근로장려금 계산기</div>
-              <div class="calc-sub-desc">가구 유형·연간 총소득으로 예상 지급액 계산 (재산 기준은 미반영)</div>
+              <div class="calc-sub-title">실수령액 계산기</div>
+              <div class="calc-sub-desc">연봉(또는 월급)·부양가족 수로 4대보험·세금 뺀 월 실수령액 계산</div>
+            </div>
+          </a>
+          <a href="pages/calc-parental-leave" class="calc-sub-card">
+            <div class="calc-sub-icon green-light">👶</div>
+            <div>
+              <div class="calc-sub-title">육아휴직 급여 계산기</div>
+              <div class="calc-sub-desc">월 통상임금·사용 개월 수로 개월별 육아휴직 급여 계산 (6+6·한부모 포함)</div>
             </div>
           </a>
         </div>
