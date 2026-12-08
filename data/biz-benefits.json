@@ -1,7 +1,1376 @@
 {
-  "updatedAt": "2026-12-07",
-  "count": 1122,
+  "updatedAt": "2026-12-08",
+  "count": 1136,
   "items": [
+    {
+      "id": "PBLN_000000000128304",
+      "title": "2027년 전주 서부시장상점가 청년창업공간 청춘시전 상인 모집 공고",
+      "summary": "전주시와 서부시장상점가상인회에서는 서부시장상점가 청년창업공간을 통해 청년창업자들에게 창업 기회를 제공하고 있습니다. 2027년에는 청년창업공간 활성화를 위하여 청년상인 및 중장년상인을 아래와 같이 모집하오니, 함께…",
+      "summaryLength": 385,
+      "agency": "전북특별자치도",
+      "fields": [
+        "창업"
+      ],
+      "fieldMid": "창업공간지원",
+      "sigungu": "전주시",
+      "regionFixed": true,
+      "regionCount": 1,
+      "regionLabel": "전북",
+      "conditions": [
+        {
+          "type": "region",
+          "op": "in",
+          "value": [
+            "전북"
+          ],
+          "required": true
+        },
+        {
+          "type": "businessType",
+          "op": "in",
+          "value": [
+            "창업벤처"
+          ],
+          "required": true
+        }
+      ],
+      "period": {
+        "raw": "2026-12-08 ~ 2026-12-18",
+        "start": "2026-12-08",
+        "end": "2026-12-18",
+        "always": false
+      },
+      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128304",
+      "source": "bizinfo"
+    },
+    {
+      "id": "PBLN_000000000128303",
+      "title": "[경북] 2026년 경북PRIDE기업 노후 현판 고도화 지원사업 참여기업 모집 연장 공고",
+      "summary": "경상북도와 경상북도경제진흥원은 경북PRIDE기업의 노후화된 현판을 재정비(Renewal)하여 기업의 자긍심 고취 및 대외 신뢰도 제고를 위해 「노후 현판 고도화 지원사업」을 다음과 같이 연장공고하오니 많은 관심과 …",
+      "summaryLength": 192,
+      "agency": "경상북도",
+      "fields": [
+        "경영"
+      ],
+      "fieldMid": "시설/입지지원",
+      "sigungu": null,
+      "regionFixed": false,
+      "regionCount": 1,
+      "regionLabel": "경북",
+      "conditions": [
+        {
+          "type": "region",
+          "op": "in",
+          "value": [
+            "경북"
+          ],
+          "required": true
+        },
+        {
+          "type": "businessType",
+          "op": "in",
+          "value": [
+            "중소기업"
+          ],
+          "required": true
+        }
+      ],
+      "period": {
+        "raw": "2026-12-07 ~ 2026-12-10",
+        "start": "2026-12-07",
+        "end": "2026-12-10",
+        "always": false
+      },
+      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128303",
+      "source": "bizinfo"
+    },
+    {
+      "id": "PBLN_000000000128302",
+      "title": "[강원] 태백시 청년 창업자 DB 및 홍보 운영 참여 기업 모집 공고(태백청년센터)",
+      "summary": "태백 관내 청년 창업자의 사업화 지원을 위해 아래와 같이 청년 창업자 DB 및 제품 홍보 지원 참여 기업을 모집하오니 관심이 있는 분들의 많은 참여를 바랍니다.☞ 태백 소재 청년 창업자(만18세 이상 49세 이하)…",
+      "summaryLength": 309,
+      "agency": "강원특별자치도",
+      "fields": [
+        "창업"
+      ],
+      "fieldMid": "사업화지원",
+      "sigungu": "태백시",
+      "regionFixed": false,
+      "regionCount": 1,
+      "regionLabel": "강원",
+      "conditions": [
+        {
+          "type": "region",
+          "op": "in",
+          "value": [
+            "강원"
+          ],
+          "required": true
+        },
+        {
+          "type": "businessType",
+          "op": "in",
+          "value": [
+            "창업벤처"
+          ],
+          "required": true
+        }
+      ],
+      "period": {
+        "raw": "2026-12-07 ~ 2027-10-29",
+        "start": "2026-12-07",
+        "end": "2027-10-29",
+        "always": false
+      },
+      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128302",
+      "source": "bizinfo"
+    },
+    {
+      "id": "PBLN_000000000128301",
+      "title": "[전북] 2026년 전북지역기술혁신허브 해외 진출 컨설팅 지원 추가모집 공고",
+      "summary": "전북특별자치도 이차전지 기업의 해외시장 진출 역량 강화와 협력 기반 조성을 위해 해외 진출 컨설팅 지원 기업을 다음과 같이 모집하오니 많은 참여 바랍니다.☞ 공고일 기준 도내에 사업장을 둔 이차전지 전후방 관련 기…",
+      "summaryLength": 331,
+      "agency": "전북특별자치도",
+      "fields": [
+        "수출"
+      ],
+      "fieldMid": "해외진출준비",
+      "sigungu": null,
+      "regionFixed": false,
+      "regionCount": 1,
+      "regionLabel": "전북",
+      "conditions": [
+        {
+          "type": "region",
+          "op": "in",
+          "value": [
+            "전북"
+          ],
+          "required": true
+        },
+        {
+          "type": "businessType",
+          "op": "in",
+          "value": [
+            "중소기업"
+          ],
+          "required": true
+        }
+      ],
+      "period": {
+        "raw": "2026-12-07 ~ 2026-12-10",
+        "start": "2026-12-07",
+        "end": "2026-12-10",
+        "always": false
+      },
+      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128301",
+      "source": "bizinfo"
+    },
+    {
+      "id": "PBLN_000000000128299",
+      "title": "2027년 제31회 중국 상하이 미용 전시회(CBE)(The 31th China Beauty Expo - Shanghai 2027) 한국관 참가기업 모집 공고",
+      "summary": "KOTRA와 주식회사 코이코는 2027년 05월 12일 ~ 05월 14일 (3일간) 중국 상하이에서 개최되는 ‘2027 제31회 중국 상하이 미용 박람회(CBE) (The 31th China Beauty Expo …",
+      "summaryLength": 402,
+      "agency": "산업통상부",
+      "fields": [
+        "수출"
+      ],
+      "fieldMid": "시장개척",
+      "sigungu": null,
+      "regionFixed": false,
+      "regionCount": 16,
+      "regionLabel": "전국",
+      "conditions": [
+        {
+          "type": "region",
+          "op": "in",
+          "value": [
+            "서울",
+            "부산",
+            "대구",
+            "인천",
+            "전남광주",
+            "대전",
+            "울산",
+            "세종",
+            "경기",
+            "강원",
+            "충북",
+            "충남",
+            "전북",
+            "경북",
+            "경남",
+            "제주"
+          ],
+          "required": true
+        },
+        {
+          "type": "businessType",
+          "op": "in",
+          "value": [
+            "중소기업"
+          ],
+          "required": true
+        }
+      ],
+      "period": {
+        "raw": "2026-12-07 ~ 2026-12-18",
+        "start": "2026-12-07",
+        "end": "2026-12-18",
+        "always": false
+      },
+      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128299",
+      "source": "bizinfo"
+    },
+    {
+      "id": "PBLN_000000000128298",
+      "title": "[충남] 2026년 프랜차이즈 가맹 소상공인 법률 지원사업 모집 공고",
+      "summary": "충청남도 내 프랜차이즈 가맹 소상공인의 불공정 거래 피해 예방 및 분쟁 해결을 지원하기 위해「2026년 프랜차이즈 가맹 소상공인 법률 지원사업」대상자를 다음과 같이 모집하오니 많은 참여 바랍니다.☞ 충청남도 내 사…",
+      "summaryLength": 273,
+      "agency": "충청남도",
+      "fields": [
+        "경영"
+      ],
+      "fieldMid": "디자인/상품화/사업화",
+      "sigungu": null,
+      "regionFixed": false,
+      "regionCount": 1,
+      "regionLabel": "충남",
+      "conditions": [
+        {
+          "type": "region",
+          "op": "in",
+          "value": [
+            "충남"
+          ],
+          "required": true
+        },
+        {
+          "type": "businessType",
+          "op": "in",
+          "value": [
+            "소상공인"
+          ],
+          "required": true
+        }
+      ],
+      "period": {
+        "raw": "2026-12-07 ~ 2026-12-16",
+        "start": "2026-12-07",
+        "end": "2026-12-16",
+        "always": false
+      },
+      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128298",
+      "source": "bizinfo"
+    },
+    {
+      "id": "PBLN_000000000128297",
+      "title": "2027년 상반기 글로벌 패션 전시회 참가 지원 모집 공고",
+      "summary": "한국패션협회는 ‘K-섬유패션 협력강화 및 글로벌 브랜드 육성 사업’의 일환으로 국내 패션 브랜드의 해외 시장 진출 지원을 위한 ‘K-Fashion Trade 지원 (글로벌 패션 전시회 참가 지원)’ 사업을 진행하오…",
+      "summaryLength": 375,
+      "agency": "산업통상부",
+      "fields": [
+        "수출"
+      ],
+      "fieldMid": "시장개척",
+      "sigungu": null,
+      "regionFixed": false,
+      "regionCount": 16,
+      "regionLabel": "전국",
+      "conditions": [
+        {
+          "type": "region",
+          "op": "in",
+          "value": [
+            "서울",
+            "부산",
+            "대구",
+            "인천",
+            "전남광주",
+            "대전",
+            "울산",
+            "세종",
+            "경기",
+            "강원",
+            "충북",
+            "충남",
+            "전북",
+            "경북",
+            "경남",
+            "제주"
+          ],
+          "required": true
+        },
+        {
+          "type": "businessType",
+          "op": "in",
+          "value": [
+            "중소기업"
+          ],
+          "required": true
+        }
+      ],
+      "period": {
+        "raw": "2026-12-07 ~ 2026-12-18",
+        "start": "2026-12-07",
+        "end": "2026-12-18",
+        "always": false
+      },
+      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128297",
+      "source": "bizinfo"
+    },
+    {
+      "id": "PBLN_000000000128296",
+      "title": "2027년 AX실증밸리조성(R&D) 사업 신규지원 대상과제 공고",
+      "summary": "2027년 AX실증밸리조성(R&D) 사업 신규 지원 대상 연구개발과제를 다음과 같이 공고하오니 참여를 희망하는 연구개발기관은 신청하여 주시기 바랍니다.☞ 국가연구개발혁신법 시행령 제19조제1항제1호부터 제4호까지(…",
+      "summaryLength": 236,
+      "agency": "과학기술정보통신부",
+      "fields": [
+        "기술"
+      ],
+      "fieldMid": "공동기술개발",
+      "sigungu": null,
+      "regionFixed": false,
+      "regionCount": 16,
+      "regionLabel": "전국",
+      "conditions": [
+        {
+          "type": "region",
+          "op": "in",
+          "value": [
+            "서울",
+            "부산",
+            "대구",
+            "인천",
+            "전남광주",
+            "대전",
+            "울산",
+            "세종",
+            "경기",
+            "강원",
+            "충북",
+            "충남",
+            "전북",
+            "경북",
+            "경남",
+            "제주"
+          ],
+          "required": true
+        },
+        {
+          "type": "businessType",
+          "op": "in",
+          "value": [
+            "중소기업"
+          ],
+          "required": true
+        }
+      ],
+      "period": {
+        "raw": "2026-12-17 ~ 2027-01-06",
+        "start": "2026-12-17",
+        "end": "2027-01-06",
+        "always": false
+      },
+      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128296",
+      "source": "bizinfo"
+    },
+    {
+      "id": "PBLN_000000000128295",
+      "title": "2026년 소상공인 온라인쇼핑몰 판매지원 참여기업 추가 모집 공고",
+      "summary": "소상공인의 온라인시장 진출 및 판로 지원을 위한「2026년 소상공인 온라인쇼핑몰 판매지원사업」 참여기업 추가 모집을 다음과 같이 공고하오니, 많은 참여를 바랍니다.☞「소상공인기본법」 제2조에 따른 소상공인☞ 온라인…",
+      "summaryLength": 190,
+      "agency": "중소벤처기업부",
+      "fields": [
+        "내수"
+      ],
+      "fieldMid": "온라인",
+      "sigungu": null,
+      "regionFixed": false,
+      "regionCount": 16,
+      "regionLabel": "전국",
+      "conditions": [
+        {
+          "type": "region",
+          "op": "in",
+          "value": [
+            "서울",
+            "부산",
+            "대구",
+            "인천",
+            "전남광주",
+            "대전",
+            "울산",
+            "세종",
+            "경기",
+            "강원",
+            "충북",
+            "충남",
+            "전북",
+            "경북",
+            "경남",
+            "제주"
+          ],
+          "required": true
+        },
+        {
+          "type": "businessType",
+          "op": "in",
+          "value": [
+            "소상공인"
+          ],
+          "required": true
+        }
+      ],
+      "period": {
+        "raw": "2026-12-04 ~ 2026-12-18",
+        "start": "2026-12-04",
+        "end": "2026-12-18",
+        "always": false
+      },
+      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128295",
+      "source": "bizinfo"
+    },
+    {
+      "id": "PBLN_000000000128294",
+      "title": "2026년 라이브커머스 제작ㆍ운영지원 사업 참여기업 추가 모집 공고",
+      "summary": "소상공인의 온라인시장 진출 및 판로 지원을 위한「2026년 라이브커머스 제작ㆍ운영지원 사업」을 다음과 같이 공고하오니, 많은 참여를 바랍니다.☞ 「소상공인기본법」 제2조에 따른 소상공인☞ 플랫폼과 협업하여 소상공인…",
+      "summaryLength": 269,
+      "agency": "중소벤처기업부",
+      "fields": [
+        "내수"
+      ],
+      "fieldMid": "온라인",
+      "sigungu": null,
+      "regionFixed": false,
+      "regionCount": 16,
+      "regionLabel": "전국",
+      "conditions": [
+        {
+          "type": "region",
+          "op": "in",
+          "value": [
+            "서울",
+            "부산",
+            "대구",
+            "인천",
+            "전남광주",
+            "대전",
+            "울산",
+            "세종",
+            "경기",
+            "강원",
+            "충북",
+            "충남",
+            "전북",
+            "경북",
+            "경남",
+            "제주"
+          ],
+          "required": true
+        },
+        {
+          "type": "businessType",
+          "op": "in",
+          "value": [
+            "소상공인"
+          ],
+          "required": true
+        }
+      ],
+      "period": {
+        "raw": "2026-12-04 ~ 2026-12-18",
+        "start": "2026-12-04",
+        "end": "2026-12-18",
+        "always": false
+      },
+      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128294",
+      "source": "bizinfo"
+    },
+    {
+      "id": "PBLN_000000000128293",
+      "title": "[서울] 강동구 2027년 명일전통시장 청년점포(2ㆍ3호점) 운영자 모집 공고",
+      "summary": "명일전통시장 내 조성된 청년점포를 활용하여 미래 전통시장을 이끌어갈 청년 상인을 붙임과 같이 모집 공고합니다.☞ 창업에 대한 열정과 아이디어를 갖추고 전통시장 내 창업을 희망하는 예비창업자로서 만19~39세 이하인…",
+      "summaryLength": 199,
+      "agency": "서울특별시",
+      "fields": [
+        "창업"
+      ],
+      "fieldMid": "예비창업자지원",
+      "sigungu": "강동구",
+      "regionFixed": false,
+      "regionCount": 1,
+      "regionLabel": "서울",
+      "conditions": [
+        {
+          "type": "region",
+          "op": "in",
+          "value": [
+            "서울"
+          ],
+          "required": true
+        },
+        {
+          "type": "businessType",
+          "op": "in",
+          "value": [
+            "창업벤처"
+          ],
+          "required": true
+        }
+      ],
+      "period": {
+        "raw": "2026-11-30 ~ 2026-12-11",
+        "start": "2026-11-30",
+        "end": "2026-12-11",
+        "always": false
+      },
+      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128293",
+      "source": "bizinfo"
+    },
+    {
+      "id": "PBLN_000000000128292",
+      "title": "2027년 1차 농업과학기술 연구개발사업 신규과제 공고",
+      "summary": "농촌진흥청은 국가전략 산업으로의 농업 육성, 국민이 체감할 수 있는 농업의 현안 해결과 지역발전 균형성장을 견인하기 위하여 농업과학기술을 연구ㆍ개발 보급하고 있습니다.이에 우리 청은 급변하는 농업환경에 선제적으로 …",
+      "summaryLength": 426,
+      "agency": "농촌진흥청",
+      "fields": [
+        "기술"
+      ],
+      "fieldMid": "공동기술개발",
+      "sigungu": "연구",
+      "regionFixed": false,
+      "regionCount": 16,
+      "regionLabel": "전국",
+      "conditions": [
+        {
+          "type": "region",
+          "op": "in",
+          "value": [
+            "서울",
+            "부산",
+            "대구",
+            "인천",
+            "전남광주",
+            "대전",
+            "울산",
+            "세종",
+            "경기",
+            "강원",
+            "충북",
+            "충남",
+            "전북",
+            "경북",
+            "경남",
+            "제주"
+          ],
+          "required": true
+        },
+        {
+          "type": "businessType",
+          "op": "in",
+          "value": [
+            "중소기업"
+          ],
+          "required": true
+        }
+      ],
+      "period": {
+        "raw": "2026-12-07 ~ 2027-01-05",
+        "start": "2026-12-07",
+        "end": "2027-01-05",
+        "always": false
+      },
+      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128292",
+      "source": "bizinfo"
+    },
+    {
+      "id": "PBLN_000000000128291",
+      "title": "[서울] 노원구 청년가게 2호점 및 16호점 카페 청년창업자 모집 공고",
+      "summary": "노원구는 청년들의 창업 도전을 장려하고 청년일자리 창출을 위하여 노원 청년가게 2호점 및 16호점에서 창업할 청년을 다음과 같이 모집하오니 역량있는 청년들의 많은참여 바랍니다.☞ 공고일 현재 19세 ~ 39세 청년…",
+      "summaryLength": 348,
+      "agency": "서울특별시",
+      "fields": [
+        "창업"
+      ],
+      "fieldMid": "사업화지원",
+      "sigungu": "노원구",
+      "regionFixed": false,
+      "regionCount": 1,
+      "regionLabel": "서울",
+      "conditions": [
+        {
+          "type": "region",
+          "op": "in",
+          "value": [
+            "서울"
+          ],
+          "required": true
+        },
+        {
+          "type": "businessType",
+          "op": "in",
+          "value": [
+            "창업벤처"
+          ],
+          "required": true
+        }
+      ],
+      "period": {
+        "raw": "2026-11-27 ~ 2026-12-11",
+        "start": "2026-11-27",
+        "end": "2026-12-11",
+        "always": false
+      },
+      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128291",
+      "source": "bizinfo"
+    },
+    {
+      "id": "PBLN_000000000128290",
+      "title": "[전남광주] 순천시 AI 맞춤형 비즈니스 솔루션 보급사업 참여 소상공인 모집 공고",
+      "summary": "순천시는 관내 소상공인이 점포 운영에 필요한 경영지원 소프트웨어를 선택해 고객응대, 온라인 홍보, 매출관리 등에 활용할 수 있도록 「AI 맞춤형 비즈니스 솔루션 보급사업」을 추진합니다. 참여를 희망하는 소상공인은 …",
+      "summaryLength": 253,
+      "agency": "전남광주통합특별시",
+      "fields": [
+        "경영"
+      ],
+      "fieldMid": "디자인/상품화/사업화",
+      "sigungu": "순천시",
+      "regionFixed": false,
+      "regionCount": 1,
+      "regionLabel": "전남광주",
+      "conditions": [
+        {
+          "type": "region",
+          "op": "in",
+          "value": [
+            "전남광주"
+          ],
+          "required": true
+        },
+        {
+          "type": "businessType",
+          "op": "in",
+          "value": [
+            "소상공인"
+          ],
+          "required": true
+        }
+      ],
+      "period": {
+        "raw": "예산 소진시까지",
+        "start": null,
+        "end": null,
+        "always": true
+      },
+      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128290",
+      "source": "bizinfo"
+    },
+    {
+      "id": "PBLN_000000000128289",
+      "title": "[서울] 광진구 식품진흥기금 융자계획 공고",
+      "summary": "2026년도 서울특별시 광진구 식품진흥기금 융자지원 계획을 다음과 같이 공고합니다.☞ 광진구에서 1년이상 식품관련 영업을 운영 중인 자 ☞ 위생수준 향상을 목적으로 하는 영업장의 수리, 개ㆍ보수 등 시설개선자금 지…",
+      "summaryLength": 184,
+      "agency": "서울특별시",
+      "fields": [
+        "금융"
+      ],
+      "fieldMid": "융자",
+      "sigungu": "광진구",
+      "regionFixed": false,
+      "regionCount": 1,
+      "regionLabel": "서울",
+      "conditions": [
+        {
+          "type": "region",
+          "op": "in",
+          "value": [
+            "서울"
+          ],
+          "required": true
+        },
+        {
+          "type": "businessType",
+          "op": "in",
+          "value": [
+            "중소기업"
+          ],
+          "required": true
+        }
+      ],
+      "period": {
+        "raw": "예산 소진시까지",
+        "start": null,
+        "end": null,
+        "always": true
+      },
+      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128289",
+      "source": "bizinfo"
+    },
+    {
+      "id": "PBLN_000000000128288",
+      "title": "2027년 신성장 분야 혁신기업 육성  참여기업 모집 공고",
+      "summary": "4대 신성장 분야(신안보, 제약바이오, 기후테크, K-소비재)를 선도할 혁신기업을 발굴하여, 전문 컨설팅과 사업화ㆍ금융ㆍ수출ㆍ인력ㆍR&Dㆍ투자 등을 지원하는 「신성장 분야 혁신기업 육성」사업의 참여기업을 다음과 같…",
+      "summaryLength": 556,
+      "agency": "중소벤처기업부",
+      "fields": [
+        "경영"
+      ],
+      "fieldMid": "디자인/상품화/사업화",
+      "sigungu": null,
+      "regionFixed": false,
+      "regionCount": 16,
+      "regionLabel": "전국",
+      "conditions": [
+        {
+          "type": "region",
+          "op": "in",
+          "value": [
+            "서울",
+            "부산",
+            "대구",
+            "인천",
+            "전남광주",
+            "대전",
+            "울산",
+            "세종",
+            "경기",
+            "강원",
+            "충북",
+            "충남",
+            "전북",
+            "경북",
+            "경남",
+            "제주"
+          ],
+          "required": true
+        },
+        {
+          "type": "businessType",
+          "op": "in",
+          "value": [
+            "중소기업"
+          ],
+          "required": true
+        }
+      ],
+      "period": {
+        "raw": "2026-12-07 ~ 2026-12-30",
+        "start": "2026-12-07",
+        "end": "2026-12-30",
+        "always": false
+      },
+      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128288",
+      "source": "bizinfo"
+    },
+    {
+      "id": "PBLN_000000000128287",
+      "title": "[경남] 김해시 2026년 6차 중소기업 해외지사화 지원사업 참가기업 모집 공고",
+      "summary": "김해의생명산업진흥원은 해외지사가 없는 중소 수출기업을 위해 「2026년 중소기업 해외지사화 지원사업」을 실시하오니 관심 있는 관내 기업들의 많은 참여 바랍니다.☞ 공고일 기준 김해시(사업자등록증상의 주소지)에 본사…",
+      "summaryLength": 288,
+      "agency": "경상남도",
+      "fields": [
+        "수출"
+      ],
+      "fieldMid": "시장개척",
+      "sigungu": "김해시",
+      "regionFixed": false,
+      "regionCount": 1,
+      "regionLabel": "경남",
+      "conditions": [
+        {
+          "type": "region",
+          "op": "in",
+          "value": [
+            "경남"
+          ],
+          "required": true
+        },
+        {
+          "type": "businessType",
+          "op": "in",
+          "value": [
+            "중소기업"
+          ],
+          "required": true
+        }
+      ],
+      "period": {
+        "raw": "2026-12-07 ~ 2026-12-15",
+        "start": "2026-12-07",
+        "end": "2026-12-15",
+        "always": false
+      },
+      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128287",
+      "source": "bizinfo"
+    },
+    {
+      "id": "PBLN_000000000128286",
+      "title": "2027년 농산업 단체참가 해외박람회ㆍ시장개척단 참가기업 모집 공고",
+      "summary": "한국농어촌공사는 농산업 수출활성화사업의 일환인 「농산업 단체참가 해외박람회 및 시장개척단 참가기업」을 다음과 같이 모집하오니 희망하시는 업체의 경우 신청하시기 바랍니다.☞ 농기자재 수출(예정) 업체- 품목 : 농기…",
+      "summaryLength": 268,
+      "agency": "농림축산식품부",
+      "fields": [
+        "수출"
+      ],
+      "fieldMid": "해외진출",
+      "sigungu": null,
+      "regionFixed": false,
+      "regionCount": 16,
+      "regionLabel": "전국",
+      "conditions": [
+        {
+          "type": "region",
+          "op": "in",
+          "value": [
+            "서울",
+            "부산",
+            "대구",
+            "인천",
+            "전남광주",
+            "대전",
+            "울산",
+            "세종",
+            "경기",
+            "강원",
+            "충북",
+            "충남",
+            "전북",
+            "경북",
+            "경남",
+            "제주"
+          ],
+          "required": true
+        },
+        {
+          "type": "businessType",
+          "op": "in",
+          "value": [
+            "중소기업"
+          ],
+          "required": true
+        }
+      ],
+      "period": {
+        "raw": "2026-12-01 ~ 2027-01-14",
+        "start": "2026-12-01",
+        "end": "2027-01-14",
+        "always": false
+      },
+      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128286",
+      "source": "bizinfo"
+    },
+    {
+      "id": "PBLN_000000000128285",
+      "title": "2027년 국산양자컴퓨터 그랜드 제조 챌린지 사업  신규과제 공고",
+      "summary": "과학기술정보통신부가 추진하는「국산 양자컴퓨터 그랜드 제조 챌린지」의 신규과제를 아래와 같이 공모하오니 관심 있는 연구자들의 많은 참여 바랍니다.☞ 주관연구개발기관 :「국가연구개발혁신법」제2조 제3호의3 사목의 기관…",
+      "summaryLength": 257,
+      "agency": "과학기술정보통신부",
+      "fields": [
+        "기술"
+      ],
+      "fieldMid": "공동기술개발",
+      "sigungu": "공동연구",
+      "regionFixed": false,
+      "regionCount": 16,
+      "regionLabel": "전국",
+      "conditions": [
+        {
+          "type": "region",
+          "op": "in",
+          "value": [
+            "서울",
+            "부산",
+            "대구",
+            "인천",
+            "전남광주",
+            "대전",
+            "울산",
+            "세종",
+            "경기",
+            "강원",
+            "충북",
+            "충남",
+            "전북",
+            "경북",
+            "경남",
+            "제주"
+          ],
+          "required": true
+        },
+        {
+          "type": "businessType",
+          "op": "in",
+          "value": [
+            "중소기업"
+          ],
+          "required": true
+        }
+      ],
+      "period": {
+        "raw": "2026-12-04 ~ 2026-12-28",
+        "start": "2026-12-04",
+        "end": "2026-12-28",
+        "always": false
+      },
+      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128285",
+      "source": "bizinfo"
+    },
+    {
+      "id": "PBLN_000000000128284",
+      "title": "[전북] 2027년 전북 지역특화형(농ㆍ식품기업) 스마트공장 구축지원 사업 공고",
+      "summary": "중소기업 제조 현장의 경쟁력 제고를 위하여 중소벤처기업부에서 추진하고 있는「2027년도 전북 지역특화형(농ㆍ식품기업) 스마트공장 구축사업」의 지원계획을 다음과 같이 공고합니다. ☞ 전북특별자치도내 중소ㆍ중견 농ㆍ식…",
+      "summaryLength": 342,
+      "agency": "중소벤처기업부",
+      "fields": [
+        "기술"
+      ],
+      "fieldMid": "기술사업화/이전/지도",
+      "sigungu": null,
+      "regionFixed": false,
+      "regionCount": 1,
+      "regionLabel": "전북",
+      "conditions": [
+        {
+          "type": "region",
+          "op": "in",
+          "value": [
+            "전북"
+          ],
+          "required": true
+        },
+        {
+          "type": "businessType",
+          "op": "in",
+          "value": [
+            "중소기업"
+          ],
+          "required": true
+        }
+      ],
+      "period": {
+        "raw": "2026-12-07 ~ 2027-01-06",
+        "start": "2026-12-07",
+        "end": "2027-01-06",
+        "always": false
+      },
+      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128284",
+      "source": "bizinfo"
+    },
+    {
+      "id": "PBLN_000000000128283",
+      "title": "2027년 광운대학교 일반대학원 AI미디어솔루션학과 봄학기 석사과정 신입생 추가 모집 공고",
+      "summary": "광운대학교에서는 이공계 중심 코딩 교육에서 벗어나, 인문사회계열 미디어 재직자가 생성형 AI를 곧바로 실무에 적용하도록 설계된 목적 지향형 석사과정입니다. ☞ 중소기업 또는 중견기업 및 재직자 등※ 자세한 지원대상…",
+      "summaryLength": 207,
+      "agency": "중소벤처기업부",
+      "fields": [
+        "인력"
+      ],
+      "fieldMid": "교육/훈련/연수",
+      "sigungu": null,
+      "regionFixed": false,
+      "regionCount": 16,
+      "regionLabel": "전국",
+      "conditions": [
+        {
+          "type": "region",
+          "op": "in",
+          "value": [
+            "서울",
+            "부산",
+            "대구",
+            "인천",
+            "전남광주",
+            "대전",
+            "울산",
+            "세종",
+            "경기",
+            "강원",
+            "충북",
+            "충남",
+            "전북",
+            "경북",
+            "경남",
+            "제주"
+          ],
+          "required": true
+        },
+        {
+          "type": "businessType",
+          "op": "in",
+          "value": [
+            "중소기업"
+          ],
+          "required": true
+        }
+      ],
+      "period": {
+        "raw": "2026-12-07 ~ 2026-12-11",
+        "start": "2026-12-07",
+        "end": "2026-12-11",
+        "always": false
+      },
+      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128283",
+      "source": "bizinfo"
+    },
+    {
+      "id": "PBLN_000000000128282",
+      "title": "[인천] 중국 선양시 온ㆍ오프라인 입점 지원사업 연계 지원 참가업체 모집 공고",
+      "summary": "인천광역시와 인천상공회의소는 관내 중소기업의 보다 효율적인 중국 시장 판로 개척 지원을 위해 「중국 선양시 온ㆍ오프라인 입점 지원사업」를 개최할 계획이오니, 관심 있는 기업의 많은 신청 바랍니다.☞ 인천에 본사 또…",
+      "summaryLength": 347,
+      "agency": "인천광역시",
+      "fields": [
+        "수출"
+      ],
+      "fieldMid": "해외진출",
+      "sigungu": "선양시",
+      "regionFixed": false,
+      "regionCount": 1,
+      "regionLabel": "인천",
+      "conditions": [
+        {
+          "type": "region",
+          "op": "in",
+          "value": [
+            "인천"
+          ],
+          "required": true
+        },
+        {
+          "type": "businessType",
+          "op": "in",
+          "value": [
+            "중소기업"
+          ],
+          "required": true
+        }
+      ],
+      "period": {
+        "raw": "2026-03-11 ~ 2026-12-31",
+        "start": "2026-03-11",
+        "end": "2026-12-31",
+        "always": false
+      },
+      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128282",
+      "source": "bizinfo"
+    },
+    {
+      "id": "PBLN_000000000128281",
+      "title": "2027년 두바이 전역 건강기능식품 및 영양ㆍ기능성 식품 시장 판로 개척 수출컨소시엄 (전시회) 한국관 참가사 모집 공고",
+      "summary": "글로벌무역진흥원은 중소기업중앙회 주관 ‘2027년도수출컨소시엄(전시회)’의 일환으로, 2027년3월30일(화)부터 4월1일(목)까지 아랍에미리트 두바이에서 개최되는 「2027 두바이 비타쇼 전시회」의 주관단체로서 …",
+      "summaryLength": 413,
+      "agency": "중소벤처기업부",
+      "fields": [
+        "수출"
+      ],
+      "fieldMid": "시장개척",
+      "sigungu": null,
+      "regionFixed": false,
+      "regionCount": 16,
+      "regionLabel": "전국",
+      "conditions": [
+        {
+          "type": "region",
+          "op": "in",
+          "value": [
+            "서울",
+            "부산",
+            "대구",
+            "인천",
+            "전남광주",
+            "대전",
+            "울산",
+            "세종",
+            "경기",
+            "강원",
+            "충북",
+            "충남",
+            "전북",
+            "경북",
+            "경남",
+            "제주"
+          ],
+          "required": true
+        },
+        {
+          "type": "businessType",
+          "op": "in",
+          "value": [
+            "중소기업"
+          ],
+          "required": true
+        }
+      ],
+      "period": {
+        "raw": "2026-12-04 ~ 2026-12-18",
+        "start": "2026-12-04",
+        "end": "2026-12-18",
+        "always": false
+      },
+      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128281",
+      "source": "bizinfo"
+    },
+    {
+      "id": "PBLN_000000000128280",
+      "title": "[경북] 2026년 소상공인 상생보험(대출안심보험) 지원사업 가입 희망자 모집 변경 공고",
+      "summary": "경상북도와 경상북도경제진흥원은 보험업권 상생기금을 활용하여 고물가ㆍ고금리 등으로 어려움을 겪고 있는 도내 소상공인의 경제적 부담을 완화하고자, 2025년 경상북도 및 시ㆍ군 특례보증 수혜자를 대상으로 보험료를 지원…",
+      "summaryLength": 429,
+      "agency": "경상북도",
+      "fields": [
+        "경영"
+      ],
+      "fieldMid": "디자인/상품화/사업화",
+      "sigungu": null,
+      "regionFixed": false,
+      "regionCount": 1,
+      "regionLabel": "경북",
+      "conditions": [
+        {
+          "type": "region",
+          "op": "in",
+          "value": [
+            "경북"
+          ],
+          "required": true
+        },
+        {
+          "type": "businessType",
+          "op": "in",
+          "value": [
+            "소상공인"
+          ],
+          "required": true
+        }
+      ],
+      "period": {
+        "raw": "예산 소진시까지",
+        "start": null,
+        "end": null,
+        "always": true
+      },
+      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128280",
+      "source": "bizinfo"
+    },
+    {
+      "id": "PBLN_000000000128278",
+      "title": "[제주] 2027년 유기질비료 지원사업 추가 신청 연장 공고",
+      "summary": "2027년 유기질비료 지원사업에 대하여 다음과 같이 공고하오니, 지원을 희망하는 농업인 및 농업법인에서는 기한 내 신청하시기 바랍니다.☞「농어업경영체 육성 및 지원에 관한 법률」 제2조제3호에 따른 농업경영체(농업…",
+      "summaryLength": 227,
+      "agency": "제주특별자치도",
+      "fields": [
+        "경영"
+      ],
+      "fieldMid": "시설/입지지원",
+      "sigungu": null,
+      "regionFixed": false,
+      "regionCount": 1,
+      "regionLabel": "제주",
+      "conditions": [
+        {
+          "type": "region",
+          "op": "in",
+          "value": [
+            "제주"
+          ],
+          "required": true
+        },
+        {
+          "type": "businessType",
+          "op": "in",
+          "value": [
+            "중소기업"
+          ],
+          "required": true
+        }
+      ],
+      "period": {
+        "raw": "2026-11-10 ~ 2026-12-11",
+        "start": "2026-11-10",
+        "end": "2026-12-11",
+        "always": false
+      },
+      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128278",
+      "source": "bizinfo"
+    },
+    {
+      "id": "PBLN_000000000128277",
+      "title": "[경북] 2026년 2차 지역특화형(방산ㆍ모빌리티) 스마트공장 보급확산 사업(기초단계) 참여기업 모집 공고",
+      "summary": "「2026년 경북 지역특화형(방산ㆍ모빌리티) 스마트공장 보급확산 사업(기초단계)」의 지원계획을 다음과 같이 공고합니다.☞ 경상북도(구미시, 영천시, 칠곡군) 소재 중소ㆍ중견 방산ㆍ모빌리티 기업 중 스마트공장 구축이…",
+      "summaryLength": 326,
+      "agency": "경상북도",
+      "fields": [
+        "경영"
+      ],
+      "fieldMid": "시설/입지지원",
+      "sigungu": "칠곡군",
+      "regionFixed": false,
+      "regionCount": 1,
+      "regionLabel": "경북",
+      "conditions": [
+        {
+          "type": "region",
+          "op": "in",
+          "value": [
+            "경북"
+          ],
+          "required": true
+        },
+        {
+          "type": "businessType",
+          "op": "in",
+          "value": [
+            "중소기업"
+          ],
+          "required": true
+        }
+      ],
+      "period": {
+        "raw": "모집 완료시까지",
+        "start": null,
+        "end": null,
+        "always": true
+      },
+      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128277",
+      "source": "bizinfo"
+    },
+    {
+      "id": "PBLN_000000000128276",
+      "title": "[경북] 예천군 2027년 농작업 안전보건관리 컨설팅 참여농가 모집 공고",
+      "summary": "「2027년 농작업 안전재해예방 지원체계 구축사업」을 기반으로 농작업으로 인한 안전재해를 예방하기 위하여 ‘농작업안전관리자’가 농장을 직접 방문하여 ‘농작업 안전보건관리 컨설팅’을 지원합니다.☞ 농업경영주※ 농작업…",
+      "summaryLength": 229,
+      "agency": "경상북도",
+      "fields": [
+        "경영"
+      ],
+      "fieldMid": "컨설팅",
+      "sigungu": "예천군",
+      "regionFixed": false,
+      "regionCount": 1,
+      "regionLabel": "경북",
+      "conditions": [
+        {
+          "type": "region",
+          "op": "in",
+          "value": [
+            "경북"
+          ],
+          "required": true
+        },
+        {
+          "type": "businessType",
+          "op": "in",
+          "value": [
+            "중소기업"
+          ],
+          "required": true
+        }
+      ],
+      "period": {
+        "raw": "상시 접수",
+        "start": null,
+        "end": null,
+        "always": true
+      },
+      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128276",
+      "source": "bizinfo"
+    },
+    {
+      "id": "PBLN_000000000128274",
+      "title": "2027년 아랍에미리트 두바이 가구 판로확대 수출컨소시엄(INDEX 전시회) 한국관 참여기업 모집 공고",
+      "summary": "대한가구산업협동조합연합회에서는 「2027 아랍에미리트 두바이 가구 판로확대 수출컨소시엄」 한국관 참가업체를 다음과 같이 모집합니다. 참가를 희망하는 업체께서는 기한 내에 신청해주시기 바랍니다.☞ 국내 가구ㆍ인테리어…",
+      "summaryLength": 175,
+      "agency": "중소벤처기업부",
+      "fields": [
+        "수출"
+      ],
+      "fieldMid": "해외진출",
+      "sigungu": "가구",
+      "regionFixed": false,
+      "regionCount": 16,
+      "regionLabel": "전국",
+      "conditions": [
+        {
+          "type": "region",
+          "op": "in",
+          "value": [
+            "서울",
+            "부산",
+            "대구",
+            "인천",
+            "전남광주",
+            "대전",
+            "울산",
+            "세종",
+            "경기",
+            "강원",
+            "충북",
+            "충남",
+            "전북",
+            "경북",
+            "경남",
+            "제주"
+          ],
+          "required": true
+        },
+        {
+          "type": "businessType",
+          "op": "in",
+          "value": [
+            "중소기업"
+          ],
+          "required": true
+        }
+      ],
+      "period": {
+        "raw": "2026-12-04 ~ 2026-12-18",
+        "start": "2026-12-04",
+        "end": "2026-12-18",
+        "always": false
+      },
+      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128274",
+      "source": "bizinfo"
+    },
+    {
+      "id": "PBLN_000000000128273",
+      "title": "[부산] 2026년 신발기업 해외물류 바우처 지원사업 참여기업 모집 공고(제한완화)",
+      "summary": "부산테크노파크 신발패션진흥단은 부산신발기업 수출입 경쟁력 회복을 위한「2026 신발기업 해외물류 바우처 지원사업」을 추진합니다. 본 사업에 참가를 희망하는 기업은 아래 내용을 참고하시어 신청하시기 바랍니다.☞ 아래…",
+      "summaryLength": 444,
+      "agency": "부산광역시",
+      "fields": [
+        "수출"
+      ],
+      "fieldMid": "해외진출",
+      "sigungu": null,
+      "regionFixed": false,
+      "regionCount": 1,
+      "regionLabel": "부산",
+      "conditions": [
+        {
+          "type": "region",
+          "op": "in",
+          "value": [
+            "부산"
+          ],
+          "required": true
+        },
+        {
+          "type": "businessType",
+          "op": "in",
+          "value": [
+            "중소기업"
+          ],
+          "required": true
+        }
+      ],
+      "period": {
+        "raw": "예산 소진시까지",
+        "start": null,
+        "end": null,
+        "always": true
+      },
+      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128273",
+      "source": "bizinfo"
+    },
     {
       "id": "PBLN_000000000128272",
       "title": "[전남광주] 광산구 2026년 임차 소상공인 카드수수료 지원사업 공고",
@@ -3083,47 +4452,6 @@
       "source": "bizinfo"
     },
     {
-      "id": "PBLN_000000000128198",
-      "title": "[전북] 남원시 2026년 하반기 착한가격업소 지정 모집 2차 재공고",
-      "summary": "남원시에서는 저렴한 가격과 질 좋은 서비스로 지역 물가안정에 기여하고 있는 착한가격업소 모집을 다음과 같이 재공고하오니, 관내 대상 업소들의 많은 신청 바랍니다.☞ 공고일 기준 남원시에서 실제 영업 중인 개인사업자…",
-      "summaryLength": 322,
-      "agency": "전북특별자치도",
-      "fields": [
-        "경영"
-      ],
-      "fieldMid": "디자인/상품화/사업화",
-      "sigungu": "남원시",
-      "regionFixed": false,
-      "regionCount": 1,
-      "regionLabel": "전북",
-      "conditions": [
-        {
-          "type": "region",
-          "op": "in",
-          "value": [
-            "전북"
-          ],
-          "required": true
-        },
-        {
-          "type": "businessType",
-          "op": "in",
-          "value": [
-            "중소기업"
-          ],
-          "required": true
-        }
-      ],
-      "period": {
-        "raw": "2026-11-30 ~ 2026-12-07",
-        "start": "2026-11-30",
-        "end": "2026-12-07",
-        "always": false
-      },
-      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128198",
-      "source": "bizinfo"
-    },
-    {
       "id": "PBLN_000000000128195",
       "title": "2027년 상반기 국제식품박람회(개별) 수산식품 참가업체 모집 공고",
       "summary": "해양수산부와 한국농수산식품유통공사는 2027년 상반기 국제식품박람회에 한국관으로 참가할 국내 수산식품 수출업체를 아래와 같이 모집하오니 관심 기업들의 많은 신청 바랍니다.☞ 수산가공식품 수출이 가능한 생산업체 또는…",
@@ -4049,62 +5377,6 @@
       "source": "bizinfo"
     },
     {
-      "id": "PBLN_000000000128171",
-      "title": "2027년 중국 광저우 국제치과전시회(DSC 2027) 수출컨소시엄 국고지원 참가기업 모집 공고",
-      "summary": "중소기업중앙회와 (사)한국치과의료기기산업협회는2027년 03월 03일 ~ 03월 06일 (4일간)중국 광저우에서 개최되는 '2027 중국 광저우 DSC 치과 전시회 (DSC 2027)’ 한국관 참가기업을 아래와 같…",
-      "summaryLength": 260,
-      "agency": "중소벤처기업부",
-      "fields": [
-        "수출"
-      ],
-      "fieldMid": "시장개척",
-      "sigungu": "기구",
-      "regionFixed": false,
-      "regionCount": 16,
-      "regionLabel": "전국",
-      "conditions": [
-        {
-          "type": "region",
-          "op": "in",
-          "value": [
-            "서울",
-            "부산",
-            "대구",
-            "인천",
-            "전남광주",
-            "대전",
-            "울산",
-            "세종",
-            "경기",
-            "강원",
-            "충북",
-            "충남",
-            "전북",
-            "경북",
-            "경남",
-            "제주"
-          ],
-          "required": true
-        },
-        {
-          "type": "businessType",
-          "op": "in",
-          "value": [
-            "중소기업"
-          ],
-          "required": true
-        }
-      ],
-      "period": {
-        "raw": "2026-11-26 ~ 2026-12-07",
-        "start": "2026-11-26",
-        "end": "2026-12-07",
-        "always": false
-      },
-      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128171",
-      "source": "bizinfo"
-    },
-    {
       "id": "PBLN_000000000128169",
       "title": "[경기] 화성시 2027년 유기농업자재 지원사업 신청 공고",
       "summary": "유기농업자재, 녹비작물 종자 등 구입비를 지원하여 경영비 부담을 줄이고, 지력증진, 농약ㆍ화학비료 사용감소를 유도함으로써 지속가능한 농업을 구현하는 유기농업자재 지원사업에 참여할 농가를 아래와 같이 모집하고자 합니…",
@@ -4143,47 +5415,6 @@
         "always": false
       },
       "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128169",
-      "source": "bizinfo"
-    },
-    {
-      "id": "PBLN_000000000128167",
-      "title": "[경북] 구미시 2026년 12월 중소기업 시설자금 융자지원 계획 공고",
-      "summary": "구미시에서 관내 중소기업을 대상으로 중소기업 시설자금 융자지원 사업으로 3년간 이자를 지원해드리는 사업입니다.☞ 구미시 내 본사, 주사무소 또는 사업장을 둔 중소제조업체 중 관내 시설에 투자하는 업체로 다음 각 호…",
-      "summaryLength": 295,
-      "agency": "경상북도",
-      "fields": [
-        "금융"
-      ],
-      "fieldMid": "융자",
-      "sigungu": "구미시",
-      "regionFixed": false,
-      "regionCount": 1,
-      "regionLabel": "경북",
-      "conditions": [
-        {
-          "type": "region",
-          "op": "in",
-          "value": [
-            "경북"
-          ],
-          "required": true
-        },
-        {
-          "type": "businessType",
-          "op": "in",
-          "value": [
-            "중소기업"
-          ],
-          "required": true
-        }
-      ],
-      "period": {
-        "raw": "2026-12-01 ~ 2026-12-07",
-        "start": "2026-12-01",
-        "end": "2026-12-07",
-        "always": false
-      },
-      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128167",
       "source": "bizinfo"
     },
     {
@@ -4527,62 +5758,6 @@
         "always": false
       },
       "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128157",
-      "source": "bizinfo"
-    },
-    {
-      "id": "PBLN_000000000128155",
-      "title": "여주(인천)휴게소 청년창업매장 입점자 모집 공고",
-      "summary": "한국도로공사는 공공직계약 휴게소 도입과 함께 참신한 아이디어와 차별화된 메뉴로고속도로 휴게소의 새로운 맛을 만들어 갈 청년창업자를 모집합니다.☞ 공모일 기준 창업 7년 이내이고 대표자가 만 39세 이하인 청년창업기…",
-      "summaryLength": 231,
-      "agency": "국토교통부",
-      "fields": [
-        "창업"
-      ],
-      "fieldMid": "창업공간지원",
-      "sigungu": null,
-      "regionFixed": false,
-      "regionCount": 16,
-      "regionLabel": "전국",
-      "conditions": [
-        {
-          "type": "region",
-          "op": "in",
-          "value": [
-            "서울",
-            "부산",
-            "대구",
-            "인천",
-            "전남광주",
-            "대전",
-            "울산",
-            "세종",
-            "경기",
-            "강원",
-            "충북",
-            "충남",
-            "전북",
-            "경북",
-            "경남",
-            "제주"
-          ],
-          "required": true
-        },
-        {
-          "type": "businessType",
-          "op": "in",
-          "value": [
-            "창업벤처"
-          ],
-          "required": true
-        }
-      ],
-      "period": {
-        "raw": "2026-11-25 ~ 2026-12-07",
-        "start": "2026-11-25",
-        "end": "2026-12-07",
-        "always": false
-      },
-      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128155",
       "source": "bizinfo"
     },
     {
@@ -5765,88 +6940,6 @@
       "source": "bizinfo"
     },
     {
-      "id": "PBLN_000000000128110",
-      "title": "[충남] 공주시 2027년 농산물 유통시설 현대화 지원사업 공고",
-      "summary": "「지방자치단체 보조금 관리에 관한 법률」 제7조에 따라 2027년 농산물 유통시설 현대화 지원사업을 공고하고 사업대상자를 다음과 같이 공모합니다.☞ 시ㆍ군 원예산업발전계획 사업시행주체 또는 참여조직 - 도내 시설을…",
-      "summaryLength": 223,
-      "agency": "충청남도",
-      "fields": [
-        "경영"
-      ],
-      "fieldMid": "시설/입지지원",
-      "sigungu": "공주시",
-      "regionFixed": false,
-      "regionCount": 1,
-      "regionLabel": "충남",
-      "conditions": [
-        {
-          "type": "region",
-          "op": "in",
-          "value": [
-            "충남"
-          ],
-          "required": true
-        },
-        {
-          "type": "businessType",
-          "op": "in",
-          "value": [
-            "중소기업"
-          ],
-          "required": true
-        }
-      ],
-      "period": {
-        "raw": "2026-11-23 ~ 2026-12-07",
-        "start": "2026-11-23",
-        "end": "2026-12-07",
-        "always": false
-      },
-      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128110",
-      "source": "bizinfo"
-    },
-    {
-      "id": "PBLN_000000000128105",
-      "title": "[전북] 군산시 2027년 청년 어촌정착지원 사업 지원대상자 모집 공고",
-      "summary": "창업초기 청년어업인의 안정적인 어촌정착 지원을 통한 어촌이탈 방지와 우수한 청년인력의 어촌 유치로 어촌 활성화 도모 등을 목적으로 2027년도 「청년어촌정착지원 사업」 지원 대상자를 다음과 같이 모집 공고합니다.☞…",
-      "summaryLength": 264,
-      "agency": "전북특별자치도",
-      "fields": [
-        "창업"
-      ],
-      "fieldMid": "사업화지원",
-      "sigungu": "군산시",
-      "regionFixed": false,
-      "regionCount": 1,
-      "regionLabel": "전북",
-      "conditions": [
-        {
-          "type": "region",
-          "op": "in",
-          "value": [
-            "전북"
-          ],
-          "required": true
-        },
-        {
-          "type": "businessType",
-          "op": "in",
-          "value": [
-            "창업벤처"
-          ],
-          "required": true
-        }
-      ],
-      "period": {
-        "raw": "2026-11-18 ~ 2026-12-07",
-        "start": "2026-11-18",
-        "end": "2026-12-07",
-        "always": false
-      },
-      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128105",
-      "source": "bizinfo"
-    },
-    {
       "id": "PBLN_000000000128102",
       "title": "[전북] 군산시 2026년 3차 어업인 경영안정 지원사업 모집 공고",
       "summary": "전북특별자치도 농어업인 육성 및 지원 조례 제5조제9호에 따라「2026년 어업인 경영안정 지원사업」을 시행코자 아래와 같이 공고하오니, 자격요건을 갖춘 어업인은 지정 기일까지 군산시(어업정책과)에 신청하여 주시기 …",
@@ -6664,62 +7757,6 @@
       "source": "bizinfo"
     },
     {
-      "id": "PBLN_000000000128064",
-      "title": "2026년 K-브랜드 정부인증제도 참여기업 모집 추가 공고",
-      "summary": "해외 K-브랜드 위조상품 유통에 따른 우리기업의 피해를 예방하고 피해 발생 시, 정부가 기업과 함께 대응하기 위한「2026년 K-브랜드 정부인증제도」의 참여기업 모집을 다음과 같이 공고합니다.☞ 「중소기업기본법」제…",
-      "summaryLength": 451,
-      "agency": "지식재산처",
-      "fields": [
-        "수출"
-      ],
-      "fieldMid": "해외진출",
-      "sigungu": null,
-      "regionFixed": false,
-      "regionCount": 16,
-      "regionLabel": "전국",
-      "conditions": [
-        {
-          "type": "region",
-          "op": "in",
-          "value": [
-            "서울",
-            "부산",
-            "대구",
-            "인천",
-            "전남광주",
-            "대전",
-            "울산",
-            "세종",
-            "경기",
-            "강원",
-            "충북",
-            "충남",
-            "전북",
-            "경북",
-            "경남",
-            "제주"
-          ],
-          "required": true
-        },
-        {
-          "type": "businessType",
-          "op": "in",
-          "value": [
-            "중소기업"
-          ],
-          "required": true
-        }
-      ],
-      "period": {
-        "raw": "2026-11-19 ~ 2026-12-07",
-        "start": "2026-11-19",
-        "end": "2026-12-07",
-        "always": false
-      },
-      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128064",
-      "source": "bizinfo"
-    },
-    {
       "id": "PBLN_000000000128060",
       "title": "[경남] 남해군 2027년 청년 어촌정착 지원사업 신청 공고",
       "summary": "창업 초기 청년 수산업 경영인의 안정적인 어촌 정착을 지원하여 어촌 이탈을 방지하고 우수한 청년인력의 어촌 유치로 어촌 활성화 도모하기 위한 2027년 청년 어촌정착 지원사업 신청자 모집을 아래와 같이 공고합니다.…",
@@ -6884,47 +7921,6 @@
       "source": "bizinfo"
     },
     {
-      "id": "PBLN_000000000128056",
-      "title": "[경남] 통영시 2027년 청년어촌정착지원사업 신청 공고",
-      "summary": "창업 초기 청년 수산업 경영인의 안정적인 어촌 정착을 지원하여 어촌 이탈을 방지하고 우수한 청년인력의 어촌 유치로 어촌 활성화 도모해드리는 사업입니다.☞ ‘26년도 1~2년차 사업대상 선정자(선정 제외대상 및 사업…",
-      "summaryLength": 371,
-      "agency": "경상남도",
-      "fields": [
-        "창업"
-      ],
-      "fieldMid": "사업화지원",
-      "sigungu": null,
-      "regionFixed": false,
-      "regionCount": 1,
-      "regionLabel": "경남",
-      "conditions": [
-        {
-          "type": "region",
-          "op": "in",
-          "value": [
-            "경남"
-          ],
-          "required": true
-        },
-        {
-          "type": "businessType",
-          "op": "in",
-          "value": [
-            "창업벤처"
-          ],
-          "required": true
-        }
-      ],
-      "period": {
-        "raw": "2026-11-17 ~ 2026-12-07",
-        "start": "2026-11-17",
-        "end": "2026-12-07",
-        "always": false
-      },
-      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128056",
-      "source": "bizinfo"
-    },
-    {
       "id": "PBLN_000000000128055",
       "title": "2026년 소방산업체 시제품 및 인증시료 운송비 지원사업 참가업체 모집 공고",
       "summary": "국내 우수 소방산업체의 해외시장진출 활성화를 위한 「2026년 소방산업체 시제품 및 인증시료 운송비 지원사업」을 다음과 같이 공고합니다.☞ 기술원 인증 및 제품검사 실적 보유 업체- 형식승인ㆍ성능인증ㆍKFI인증 :…",
@@ -6978,47 +7974,6 @@
         "always": false
       },
       "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128055",
-      "source": "bizinfo"
-    },
-    {
-      "id": "PBLN_000000000128053",
-      "title": "[전남광주] 여수시 2027년 수산물 소형저온저장시설사업 사업신청자 모집 공고",
-      "summary": "수산물 저온저장시설 확충으로 안정된 유통망 구축 및 가격안정성 확보를 위해 「2027년 수산물 소형저온저장시설사업」을 다음과 같이 사업신청자를 모집공고 합니다.☞ 어업인, 수산물가공업자, 어업경영체, 식품사업자 등…",
-      "summaryLength": 175,
-      "agency": "전남광주통합특별시",
-      "fields": [
-        "경영"
-      ],
-      "fieldMid": "시설/입지지원",
-      "sigungu": "여수시",
-      "regionFixed": false,
-      "regionCount": 1,
-      "regionLabel": "전남광주",
-      "conditions": [
-        {
-          "type": "region",
-          "op": "in",
-          "value": [
-            "전남광주"
-          ],
-          "required": true
-        },
-        {
-          "type": "businessType",
-          "op": "in",
-          "value": [
-            "중소기업"
-          ],
-          "required": true
-        }
-      ],
-      "period": {
-        "raw": "2026-11-19 ~ 2026-12-07",
-        "start": "2026-11-19",
-        "end": "2026-12-07",
-        "always": false
-      },
-      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128053",
       "source": "bizinfo"
     },
     {
@@ -7268,88 +8223,6 @@
       "source": "bizinfo"
     },
     {
-      "id": "PBLN_000000000128035",
-      "title": "[전남광주] 장흥군 2027년 청년어촌정착 지원사업 희망자 모집 공고",
-      "summary": "창업 초기 청년 수산업경영인의 안정적인 어촌 정착과 청년인력 유치를 위한 「2027년 청년어촌정착 지원사업」 희망자를 다음과 같이 모집 공고합니다.☞ 만 18세 이상 ~ 만 40세 미만의 수산업경영 경력 3년 이하…",
-      "summaryLength": 305,
-      "agency": "전남광주통합특별시",
-      "fields": [
-        "창업"
-      ],
-      "fieldMid": "사업화지원",
-      "sigungu": "장흥군",
-      "regionFixed": false,
-      "regionCount": 1,
-      "regionLabel": "전남광주",
-      "conditions": [
-        {
-          "type": "region",
-          "op": "in",
-          "value": [
-            "전남광주"
-          ],
-          "required": true
-        },
-        {
-          "type": "businessType",
-          "op": "in",
-          "value": [
-            "창업벤처"
-          ],
-          "required": true
-        }
-      ],
-      "period": {
-        "raw": "2026-11-17 ~ 2026-12-07",
-        "start": "2026-11-17",
-        "end": "2026-12-07",
-        "always": false
-      },
-      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128035",
-      "source": "bizinfo"
-    },
-    {
-      "id": "PBLN_000000000128034",
-      "title": "[전남광주] 고흥군 2027년 청년어촌정착지원사업 대상자 모집 공고",
-      "summary": "창업초기 청년 수산업 경영인의 안정적인 어촌 정착을 지원하여 어촌 이탈을 방지하고 우수한 청년인력의 어촌 유치로 어촌 활성화를 도모하기 위하여 「2027 청년어촌정착지원사업 대상자」를 모집하오니 많은 신청 바랍니다…",
-      "summaryLength": 278,
-      "agency": "전남광주통합특별시",
-      "fields": [
-        "창업"
-      ],
-      "fieldMid": "사업화지원",
-      "sigungu": "고흥군",
-      "regionFixed": false,
-      "regionCount": 1,
-      "regionLabel": "전남광주",
-      "conditions": [
-        {
-          "type": "region",
-          "op": "in",
-          "value": [
-            "전남광주"
-          ],
-          "required": true
-        },
-        {
-          "type": "businessType",
-          "op": "in",
-          "value": [
-            "창업벤처"
-          ],
-          "required": true
-        }
-      ],
-      "period": {
-        "raw": "2026-11-16 ~ 2026-12-07",
-        "start": "2026-11-16",
-        "end": "2026-12-07",
-        "always": false
-      },
-      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128034",
-      "source": "bizinfo"
-    },
-    {
       "id": "PBLN_000000000128033",
       "title": "2026년 중소기업 기술자료 임치계약 지원사업 모집 공고",
       "summary": "한국장애인고용공단은 중소기업의 기술보호 역량을 높이고 공정한 기술 거래 환경을 조성하기 위해 ‘중소기업 기술자료 임치계약 지원사업’ 참여기업을 아래와 같이 모집하고 있으니 참여를 원하는 중소기업은 신청하여 주시기 …",
@@ -7485,47 +8358,6 @@
         "always": false
       },
       "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128031",
-      "source": "bizinfo"
-    },
-    {
-      "id": "PBLN_000000000128029",
-      "title": "[제주] 2026년 4분기 노인고용촉진장려금 신청 공고",
-      "summary": "2026년 4분기(2026. 10월~11월) 노인고용촉진장려금 지원 신청을 받고 있으니 관심있는 관내 업체에서는필요서류를 확인하여 신청하여 주시기 바랍니다.☞ 대한민국 국적의 대표자가 운영하며 제주특별자치도 내에 …",
-      "summaryLength": 303,
-      "agency": "제주특별자치도",
-      "fields": [
-        "인력"
-      ],
-      "fieldMid": "고용유지",
-      "sigungu": null,
-      "regionFixed": false,
-      "regionCount": 1,
-      "regionLabel": "제주",
-      "conditions": [
-        {
-          "type": "region",
-          "op": "in",
-          "value": [
-            "제주"
-          ],
-          "required": true
-        },
-        {
-          "type": "businessType",
-          "op": "in",
-          "value": [
-            "중소기업"
-          ],
-          "required": true
-        }
-      ],
-      "period": {
-        "raw": "2026-11-18 ~ 2026-12-07",
-        "start": "2026-11-18",
-        "end": "2026-12-07",
-        "always": false
-      },
-      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128029",
       "source": "bizinfo"
     },
     {
@@ -8394,47 +9226,6 @@
       "source": "bizinfo"
     },
     {
-      "id": "PBLN_000000000127966",
-      "title": "[전남광주] 여수시 2027년 수산물 직거래 택배비 지원사업 신청자 모집 공고",
-      "summary": "2027년 수산물 직거래 택배비 지원사업 신청자를 아래와 같이 모집 공고하오니, 본 사업을 추진코자 하는 어업인 및 단체 또는 가공업체에서는 2026년 12월 7일까지 신청하시기 바랍니다.☞ 주민등록이 여수시로 등…",
-      "summaryLength": 255,
-      "agency": "전남광주통합특별시",
-      "fields": [
-        "경영"
-      ],
-      "fieldMid": "디자인/상품화/사업화",
-      "sigungu": "여수시",
-      "regionFixed": false,
-      "regionCount": 1,
-      "regionLabel": "전남광주",
-      "conditions": [
-        {
-          "type": "region",
-          "op": "in",
-          "value": [
-            "전남광주"
-          ],
-          "required": true
-        },
-        {
-          "type": "businessType",
-          "op": "in",
-          "value": [
-            "중소기업"
-          ],
-          "required": true
-        }
-      ],
-      "period": {
-        "raw": "2026-11-17 ~ 2026-12-07",
-        "start": "2026-11-17",
-        "end": "2026-12-07",
-        "always": false
-      },
-      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127966",
-      "source": "bizinfo"
-    },
-    {
       "id": "PBLN_000000000127965",
       "title": "2026년 청년창업가 정주여건 지원 창업기업 모집 공고(대구 AI 활용 청년 기술창업 지원사업)",
       "summary": "재단법인 대구창조경제혁신센터는 대구지역 청년창업자의 안정적인 지역 정착과 지역 기반 성장을 지원하고자「2026년 AI 활용 청년 기술창업 지원사업」청년창업가 정주여건 지원 참여대상을 다음과 같이 모집하오니 많은 관…",
@@ -8473,47 +9264,6 @@
         "always": false
       },
       "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127965",
-      "source": "bizinfo"
-    },
-    {
-      "id": "PBLN_000000000127963",
-      "title": "[전남광주] 여수시 2027년 수산식품 국제식품인증 취득 지원사업 신청자 모집 공고",
-      "summary": "2027년 수산식품 국제식품인증 취득 지원사업 신청자를 아래와 같이 모집 공고하오니, 본 사업을 추진코자 하는 수산물 및 수산가공식품의 생산ㆍ제조ㆍ유통업체에서는 2026년 12월 7일까지 신청하시기 바랍니다.☞ 본…",
-      "summaryLength": 305,
-      "agency": "전남광주통합특별시",
-      "fields": [
-        "기술"
-      ],
-      "fieldMid": "시험/인증",
-      "sigungu": "여수시",
-      "regionFixed": false,
-      "regionCount": 1,
-      "regionLabel": "전남광주",
-      "conditions": [
-        {
-          "type": "region",
-          "op": "in",
-          "value": [
-            "전남광주"
-          ],
-          "required": true
-        },
-        {
-          "type": "businessType",
-          "op": "in",
-          "value": [
-            "중소기업"
-          ],
-          "required": true
-        }
-      ],
-      "period": {
-        "raw": "2026-11-17 ~ 2026-12-07",
-        "start": "2026-11-17",
-        "end": "2026-12-07",
-        "always": false
-      },
-      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127963",
       "source": "bizinfo"
     },
     {
@@ -17773,47 +18523,6 @@
         "always": true
       },
       "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126048",
-      "source": "bizinfo"
-    },
-    {
-      "id": "PBLN_000000000126045",
-      "title": "[충남] 2026년 프랜차이즈 가맹 소상공인 법률 지원사업 모집 공고",
-      "summary": "충청남도 내 프랜차이즈 가맹 소상공인의 불공정 거래 피해 예방 및 분쟁 해결을 지원하기 위해「2026년 프랜차이즈 가맹 소상공인 법률 지원사업」대상자를 다음과 같이 모집하오니 많은 참여 바랍니다.☞ 충청남도 내 사…",
-      "summaryLength": 199,
-      "agency": "충청남도",
-      "fields": [
-        "경영"
-      ],
-      "fieldMid": "디자인/상품화/사업화",
-      "sigungu": null,
-      "regionFixed": false,
-      "regionCount": 1,
-      "regionLabel": "충남",
-      "conditions": [
-        {
-          "type": "region",
-          "op": "in",
-          "value": [
-            "충남"
-          ],
-          "required": true
-        },
-        {
-          "type": "businessType",
-          "op": "in",
-          "value": [
-            "소상공인"
-          ],
-          "required": true
-        }
-      ],
-      "period": {
-        "raw": "예산 소진시까지",
-        "start": null,
-        "end": null,
-        "always": true
-      },
-      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126045",
       "source": "bizinfo"
     },
     {
