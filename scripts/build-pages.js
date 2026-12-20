@@ -30,6 +30,7 @@
  * 정리글 목록의 유일한 기준: menu-assignment.json 의 articles(slug·menu) + 글 HTML 의 제목(<h1 class="article-h1">)·날짜.
  * 글의 보이는 날짜("업데이트 <strong>YYYY.MM.DD</strong>")와 JSON-LD dateModified 가 다르면 빌드 실패.
  * sitemap.xml 의 정리글 lastmod 는 그 글의 dateModified 로 맞추고, 빠진 글은 자동으로 추가한다.
+ * rss.xml 은 정리글 + updates.json(scope content)의 계산기·도구 페이지로 통째로 다시 만든다(syncRss).
  */
 
 'use strict';
@@ -549,6 +550,72 @@ function syncSitemapArticles(allArticles, report) {
   console.log('[build-pages] sitemap 정리글 검사: ' + allArticles.length + '개 — lastmod 맞춤 ' + fixed.length + '건, 추가 ' + added.length + '건');
   fixed.forEach((s) => console.log('  · lastmod ' + s));
   added.forEach((s) => console.log('  · 추가 ' + s));
+}
+
+/* rss.xml (네이버 서치어드바이저 RSS 제출용): 정리글 전부 + updates.json scope "content" 항목의 계산기·도구 페이지.
+   홈·정리글·C등급 정책 페이지는 updates 쪽에서 빼고, 같은 페이지는 가장 최근 날짜 1건만(updates 는 최신순 검증됨) 넣는다.
+   lastBuildDate 는 지금 시각이 아니라 가장 최근 pubDate — 내용이 그대로면 파일도 그대로여야 봇 커밋이 안 생긴다. */
+function syncRss(allArticles, updates, report) {
+  const notes = loadPolicyNotes();
+  // HTML 에서 읽은 글자는 엔티티를 풀고 나서 esc() 로 다시 이스케이프한다(이중 이스케이프 방지).
+  const plain = (s) => s.replace(/\s+/g, ' ').trim()
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+  const readPage = (file) => {
+    const name = path.relative(ROOT, file).split(path.sep).join('/');
+    if (!fs.existsSync(file)) fail('RSS: ' + name + ' 파일이 없습니다.');
+    const html = fs.readFileSync(file, 'utf8');
+    const title = html.match(/<title>([\s\S]*?)<\/title>/);
+    const desc = html.match(/<meta\s+name="description"\s+content="([^"]*)"/);
+    if (!title || !title[1].trim()) fail('RSS: ' + name + ' 에서 <title> 을 찾지 못했습니다.');
+    if (!desc || !desc[1].trim()) fail('RSS: ' + name + ' 에서 <meta name="description"> 을 찾지 못했습니다.');
+    return { title: plain(title[1]).replace(/ — 혜택on$/, ''), description: plain(desc[1]) };
+  };
+  const pubDate = (iso) => {
+    const [y, m, d] = iso.split('-');
+    const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date(iso + 'T00:00:00Z').getUTCDay()];
+    const month = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][Number(m) - 1];
+    return day + ', ' + d + ' ' + month + ' ' + y + ' 09:00:00 +0900';
+  };
+
+  const items = new Map(); // link → 항목
+  sortArticlesByDate(allArticles).forEach((a) => {
+    const link = SITE_URL + '/pages/' + a.slug;
+    items.set(link, { link, title: plain(a.title), iso: a.iso, description: readPage(path.join(PAGES_DIR, a.slug + '.html')).description });
+  });
+  const articleCount = items.size;
+  updates.filter((u) => u.scope === 'content').forEach((u) => u.pages.forEach((p) => {
+    const policy = p.match(/^\/pages\/policy-(.+)$/);
+    if (p === '/' || /^\/pages\/article-/.test(p) || (policy && !isGradeAId(policy[1], notes))) return;
+    const link = SITE_URL + p;
+    if (!items.has(link)) items.set(link, Object.assign({ link, iso: u.date }, readPage(updatePageFile(p))));
+  }));
+  const list = Array.from(items.values()).sort((a, b) => (a.iso === b.iso ? 0 : a.iso < b.iso ? 1 : -1));
+
+  const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n' +
+    '  <channel>\n' +
+    '    <title>혜택on</title>\n' +
+    '    <link>' + SITE_URL + '/</link>\n' +
+    '    <description>' + esc(readPage(path.join(ROOT, 'index.html')).description) + '</description>\n' +
+    '    <language>ko</language>\n' +
+    '    <lastBuildDate>' + pubDate(list[0].iso) + '</lastBuildDate>\n' +
+    '    <atom:link href="' + SITE_URL + '/rss.xml" rel="self" type="application/rss+xml"/>\n' +
+    list.map((i) =>
+      '    <item>\n' +
+      '      <title>' + esc(i.title) + '</title>\n' +
+      '      <link>' + esc(i.link) + '</link>\n' +
+      '      <guid>' + esc(i.link) + '</guid>\n' +
+      '      <pubDate>' + pubDate(i.iso) + '</pubDate>\n' +
+      '      <description>' + esc(i.description) + '</description>\n' +
+      '    </item>\n').join('') +
+    '  </channel>\n' +
+    '</rss>\n';
+
+  const file = path.join(ROOT, 'rss.xml');
+  if (!fs.existsSync(file)) fs.writeFileSync(file, ''); // writeIfChanged 는 기존 파일이 있어야 한다
+  const eol = detectEol(fs.readFileSync(file, 'utf8'));
+  writeIfChanged(file, xml.split('\n').join(eol), report);
+  console.log('[build-pages] RSS ' + list.length + '개 (정리글 ' + articleCount + ' + 계산기·도구 ' + (list.length - articleCount) + ') 생성 (rss.xml)');
 }
 
 /* ── 메뉴 배정 로드·검증 ─────────────────────────────────── */
@@ -1928,6 +1995,7 @@ function main() {
   // 정리글 모음 페이지 + sitemap 정리글 검사(lastmod = dateModified, 빠진 글 추가).
   renderArticlesHubPage(policyMenus, allArticles, report);
   syncSitemapArticles(allArticles, report);
+  syncRss(allArticles, updates, report);
 
   // 정리글 하단 "관련 지원 정책"(RELATED_POLICIES). 본문 내용 변경이 아니므로 dateModified·sitemap lastmod 는 그대로.
   renderRelatedPoliciesPages(allArticles, policies, articleLinks, policyOrder, report);

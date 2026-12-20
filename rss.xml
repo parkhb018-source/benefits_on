@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>혜택on</title>
+    <link>https://benefitson.org/</link>
+    <description>나이, 소득, 가구 형태만 입력하면 받을 수 있는 정부지원금을 바로 알려드려요.</description>
+    <language>ko</language>
+    <lastBuildDate>Tue, 08 Dec 2026 09:00:00 +0900</lastBuildDate>
+    <atom:link href="https://benefitson.org/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>사장님 부가세 계산기 — 예상 납부액·놓친 공제·매달 모을 돈</title>
+      <link>https://benefitson.org/pages/tools/vat-calc/</link>
+      <guid>https://benefitson.org/pages/tools/vat-calc/</guid>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0900</pubDate>
+      <description>일반·간이과세자 사장님이 이번 부가세 신고 때 낼 예상 납부액을 의제매입·카드 발행 공제·예정고지까지 넣어 계산하고, 놓친 공제와 납부기한까지 매달 모을 돈을 알려 드려요.</description>
+    </item>
+    <item>
+      <title>주휴수당 계산기 2026·2027 — 요일별 근무시간으로 주휴수당·주급 계산</title>
+      <link>https://benefitson.org/pages/calc-weekly-holiday-pay</link>
+      <guid>https://benefitson.org/pages/calc-weekly-holiday-pay</guid>
+      <pubDate>Fri, 04 Dec 2026 09:00:00 +0900</pubDate>
+      <description>요일별 근무시간과 시급을 넣으면 주휴수당·주급·월급을 계산해요. 2027년 최저시급 10,700원 기준, 주휴수당 포함 시급(12,840원) 확인과 못 받은 주휴수당 계산까지.</description>
+    </item>
+    <item>
+      <title>청소년 교육활동비 지원 2026 — 저소득 가정 초중고 학생 지원 총정리</title>
+      <link>https://benefitson.org/pages/article-teen-edu</link>
+      <guid>https://benefitson.org/pages/article-teen-edu</guid>
+      <pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+      <description>2026년 청소년 교육급여(교육활동지원비·고등학교 학비) 지원 대상, 금액, 신청 방법을 한 번에 정리했어요. 기준 중위소득 50% 이하 초중고 학생이라면 꼭 확인하세요.</description>
+    </item>
+    <item>
+      <title>방과후학교 자유수강권 2026 — 저소득 학생 방과후 수업료 전액 지원</title>
+      <link>https://benefitson.org/pages/article-after-school</link>
+      <guid>https://benefitson.org/pages/article-after-school</guid>
+      <pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+      <description>2026년 방과후학교 자유수강권 신청 자격, 지원 금액(연 최대 60만원), 신청 방법, 교육급여와의 차이점을 완벽하게 정리했어요. 저소득 가구 학생이라면 꼭 확인하세요.</description>
+    </item>
+    <item>
+      <title>2027 사장님 4대보험 부담금 계산기 — 직원 고용 시 국민연금·건강보험 사업주 부담</title>
+      <link>https://benefitson.org/pages/tools/employer-insurance-calc/</link>
+      <guid>https://benefitson.org/pages/tools/employer-insurance-calc/</guid>
+      <pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+      <description>2027년 국민연금 10%, 건강보험 7.19%, 장기요양 0.9994% 기준으로 직원을 고용할 때 사장님이 내는 사회보험료를 직원별로 계산하고 2026년과 비교하세요.</description>
+    </item>
+    <item>
+      <title>최저임금 월급 계산기 2026·2027 — 2027년 시급 10,700원 월급 환산</title>
+      <link>https://benefitson.org/pages/calc-minimum-wage</link>
+      <guid>https://benefitson.org/pages/calc-minimum-wage</guid>
+      <pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+      <description>2027년 최저시급 10,700원(1월 1일부터)과 2026년 10,320원 기준으로 주휴수당 포함 월급과 209시간 환산액을 바로 계산하세요.</description>
+    </item>
+    <item>
+      <title>기준중위소득 계산기 2026·2027 — 생계급여·의료급여·주거급여·교육급여 자격 확인</title>
+      <link>https://benefitson.org/pages/calc-median-income</link>
+      <guid>https://benefitson.org/pages/calc-median-income</guid>
+      <pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+      <description>2026년·2027년 기준으로, 가구원수와 월 소득을 입력하면 기준중위소득 대비 몇 %인지, 생계급여·의료급여·주거급여·교육급여 각각의 소득 기준을 충족하는지 바로 확인할 수 있습니다.</description>
+    </item>
+    <item>
+      <title>2026 근로장려금 신청 방법 — 자격요건·소득기준·지급일정 총정리</title>
+      <link>https://benefitson.org/pages/article-eitc</link>
+      <guid>https://benefitson.org/pages/article-eitc</guid>
+      <pubDate>Sun, 29 Nov 2026 09:00:00 +0900</pubDate>
+      <description>2026년 근로장려금 신청 방법, 자격 요건, 소득 기준, 지급 일정을 완벽 정리. 맞벌이 최대 330만원 지급.</description>
+    </item>
+    <item>
+      <title>2026 육아휴직 급여 계산법 — 개월별 지급액, 최대 얼마?</title>
+      <link>https://benefitson.org/pages/article-parental-leave</link>
+      <guid>https://benefitson.org/pages/article-parental-leave</guid>
+      <pubDate>Sun, 29 Nov 2026 09:00:00 +0900</pubDate>
+      <description>2026년 육아휴직 급여는 1~3개월 통상임금 100%(월 최대 250만원), 4~6개월 100%(월 최대 200만원), 7개월부터 80%(월 최대 160만원)예요. 6+6 부모육아휴직제, 사후지급금 폐지, 신청 방법까지 정리했어요.</description>
+    </item>
+    <item>
+      <title>난임치료휴가 2026 — 유급 4일 확대와 급여 신청 방법</title>
+      <link>https://benefitson.org/pages/article-infertility-treatment-leave</link>
+      <guid>https://benefitson.org/pages/article-infertility-treatment-leave</guid>
+      <pubDate>Sun, 29 Nov 2026 09:00:00 +0900</pubDate>
+      <description>2026년 11월 27일부터 난임치료휴가 연간 6일 중 유급 기간이 2일에서 4일로 늘었어요. 우선지원대상기업 급여 지원(4일 기준 최대 336,840원), 급여 신청 기한, 회사가 지켜야 할 의무를 정리했어요.</description>
+    </item>
+    <item>
+      <title>근로장려금 계산기 2026 — 지급액 자동 계산</title>
+      <link>https://benefitson.org/pages/calc-eitc</link>
+      <guid>https://benefitson.org/pages/calc-eitc</guid>
+      <pubDate>Sun, 29 Nov 2026 09:00:00 +0900</pubDate>
+      <description>2026년 가구유형과 총소득을 입력하면 근로장려금 예상 지급액을 바로 계산해드려요. 맞벌이 최대 330만원.</description>
+    </item>
+    <item>
+      <title>복지급여 신청 방식이 바뀝니다 — 아동수당·부모급여·기초연금 자동 지급 정리</title>
+      <link>https://benefitson.org/pages/article-welfare-auto-application</link>
+      <guid>https://benefitson.org/pages/article-welfare-auto-application</guid>
+      <pubDate>Wed, 07 Oct 2026 09:00:00 +0900</pubDate>
+      <description>복지급여 신청주의 개선 법안이 국회를 통과했어요. 아동수당·부모급여·첫만남이용권은 별도 신청 없이, 장애인연금 수급자의 기초연금은 신청한 것으로 보고 지급합니다. 시행 전까지는 지금처럼 신청해야 해요.</description>
+    </item>
+    <item>
+      <title>2026 청년월세 지원 완벽 정리 — 자격, 서류, 신청 방법까지</title>
+      <link>https://benefitson.org/pages/article-youth-rent</link>
+      <guid>https://benefitson.org/pages/article-youth-rent</guid>
+      <pubDate>Wed, 30 Sep 2026 09:00:00 +0900</pubDate>
+      <description>2026년 청년월세 지원(월 최대 20만원, 최대 24개월) 자격, 소득·재산 기준, 신청 일정을 정리했어요. 2026년 신청은 5월 29일에 마감됐어요.</description>
+    </item>
+    <item>
+      <title>에너지바우처 신청 방법 2026 — 대상·금액·사용처 총정리</title>
+      <link>https://benefitson.org/pages/article-energy-voucher</link>
+      <guid>https://benefitson.org/pages/article-energy-voucher</guid>
+      <pubDate>Wed, 30 Sep 2026 09:00:00 +0900</pubDate>
+      <description>2026년 에너지바우처 지원 대상, 가구원수별 지원 금액(4인 이상 최대 701,300원), 신청 기간, 사용 방법을 공식 기준으로 정리했어요.</description>
+    </item>
+    <item>
+      <title>노인일자리 2026 — 유형별 활동비와 신청 방법</title>
+      <link>https://benefitson.org/pages/article-senior-jobs</link>
+      <guid>https://benefitson.org/pages/article-senior-jobs</guid>
+      <pubDate>Wed, 30 Sep 2026 09:00:00 +0900</pubDate>
+      <description>2026년 노인일자리 115만 2천 개, 공익활동 월 29만원·역량활용 월 761,000원 등 유형별 활동비와 참여 대상, 신청 방법을 보건복지부 공식 자료 기준으로 정리했어요.</description>
+    </item>
+    <item>
+      <title>2026 신혼부부 지원금 총정리 — 결혼세액공제부터 전세자금 대출까지</title>
+      <link>https://benefitson.org/pages/article-newlywed-support</link>
+      <guid>https://benefitson.org/pages/article-newlywed-support</guid>
+      <pubDate>Mon, 28 Sep 2026 09:00:00 +0900</pubDate>
+      <description>2026년 신혼부부가 받을 수 있는 결혼세액공제, 신혼부부 전세자금 대출, 신생아 특례 대출, 생애최초 취득세 감면을 주택도시기금 공식 기준으로 정리했어요.</description>
+    </item>
+    <item>
+      <title>보금자리론 결혼페널티 해소 — 신혼부부 1인 소득 기준 정리</title>
+      <link>https://benefitson.org/pages/article-bogeumjari-loan</link>
+      <guid>https://benefitson.org/pages/article-bogeumjari-loan</guid>
+      <pubDate>Mon, 28 Sep 2026 09:00:00 +0900</pubDate>
+      <description>2026년 10월 19일부터 신혼부부는 부부합산 소득 기준을 넘어도 부부 중 1명의 연소득이 7천만원 이하이면 보금자리론을 이용할 수 있어요. 달라진 소득 기준, 신청 시 조건, 적용 사례를 정리했어요.</description>
+    </item>
+    <item>
+      <title>국민취업지원제도 2026 — 구직촉진수당·청년 자격·신청 방법</title>
+      <link>https://benefitson.org/pages/article-youth-job-support</link>
+      <guid>https://benefitson.org/pages/article-youth-job-support</guid>
+      <pubDate>Mon, 28 Sep 2026 09:00:00 +0900</pubDate>
+      <description>2026년 국민취업지원제도 구직촉진수당은 월 60만원으로 올랐어요. Ⅰ유형·Ⅱ유형 자격, 청년 특례, 취업성공수당, 신청 방법을 고용24 공식 기준으로 정리했어요.</description>
+    </item>
+    <item>
+      <title>청년도약계좌 가입자, 청년미래적금으로 갈아탈까?</title>
+      <link>https://benefitson.org/pages/article-youth-account</link>
+      <guid>https://benefitson.org/pages/article-youth-account</guid>
+      <pubDate>Sun, 27 Sep 2026 09:00:00 +0900</pubDate>
+      <description>청년도약계좌 신규 가입은 2025년 12월 종료됐어요. 청년미래적금 2차 모집(10월 7~16일 신청)에서 허용된 갈아타기 절차, 특별중도해지 시 유지되는 혜택, 판단 체크리스트를 정리했어요.</description>
+    </item>
+    <item>
+      <title>청년도약계좌 2026 — 신규가입 종료 후 가입자 안내</title>
+      <link>https://benefitson.org/pages/article-youth-dream-account</link>
+      <guid>https://benefitson.org/pages/article-youth-dream-account</guid>
+      <pubDate>Sun, 27 Sep 2026 09:00:00 +0900</pubDate>
+      <description>청년도약계좌는 2025년 12월 신규 가입이 종료됐어요. 가입자를 위한 유지·중도해지 안내와 청년미래적금 갈아타기(특별중도해지) 절차를 정리했어요.</description>
+    </item>
+    <item>
+      <title>청년미래적금 2026 완벽 정리 — 가입 자격, 금리, 정부 매칭까지</title>
+      <link>https://benefitson.org/pages/article-youth-savings</link>
+      <guid>https://benefitson.org/pages/article-youth-savings</guid>
+      <pubDate>Sun, 27 Sep 2026 09:00:00 +0900</pubDate>
+      <description>2026년 청년미래적금 3년 만기, 정부기여금 6%(우대형 12%), 가입 소득요건, 청년도약계좌 갈아타기, 2차 가입 일정(10월 7~16일 신청)까지 정리했어요.</description>
+    </item>
+    <item>
+      <title>청년내일저축계좌 2026 — 달라진 자격과 만기 조건</title>
+      <link>https://benefitson.org/pages/article-youth-tomorrow-savings</link>
+      <guid>https://benefitson.org/pages/article-youth-tomorrow-savings</guid>
+      <pubDate>Sun, 27 Sep 2026 09:00:00 +0900</pubDate>
+      <description>2026년 청년내일저축계좌는 기준중위소득 50% 이하 근로 청년으로 대상이 바뀌었어요. 달라진 자격, 월 30만원 정부지원금, 만기에 꼭 지켜야 할 조건, 청년미래적금과의 차이를 정리했어요.</description>
+    </item>
+    <item>
+      <title>배우자 유산·사산휴가 안내 — 2026년 9월 신설</title>
+      <link>https://benefitson.org/pages/article-spouse-bereavement-leave</link>
+      <guid>https://benefitson.org/pages/article-spouse-bereavement-leave</guid>
+      <pubDate>Sun, 20 Sep 2026 09:00:00 +0900</pubDate>
+      <description>2026년 9월 18일 신설된 배우자 유산·사산휴가, 최대 5일(3일 유급) 사용 기준과 급여 상한액, 신청기한(20일 이내), 배우자 출산휴가와의 차이를 정리했어요.</description>
+    </item>
+    <item>
+      <title>주거급여 2026 — 임차료·수선비 지원, 자격 조건부터 신청까지</title>
+      <link>https://benefitson.org/pages/article-housing-benefit</link>
+      <guid>https://benefitson.org/pages/article-housing-benefit</guid>
+      <pubDate>Mon, 14 Sep 2026 09:00:00 +0900</pubDate>
+      <description>2026년 주거급여 신청 자격(기준 중위소득 48% 이하), 임차급여 기준임대료, 수선유지급여, 신청 방법을 완벽하게 정리했어요.</description>
+    </item>
+    <item>
+      <title>아이돌봄 바우처·보육료 지원 신청 방법 완벽 정리 (2026년)</title>
+      <link>https://benefitson.org/pages/article-childcare</link>
+      <guid>https://benefitson.org/pages/article-childcare</guid>
+      <pubDate>Sat, 20 Jun 2026 09:00:00 +0900</pubDate>
+      <description>2026년 아이돌봄 서비스 바우처, 어린이집 보육료 지원(0~5세), 유아학비 지원, 신청 방법과 지원 금액을 한눈에 정리했어요.</description>
+    </item>
+    <item>
+      <title>국민내일배움카드 2026 — 최대 500만원 직업훈련비 지원 완벽 가이드</title>
+      <link>https://benefitson.org/pages/article-tomorrow-learning</link>
+      <guid>https://benefitson.org/pages/article-tomorrow-learning</guid>
+      <pubDate>Fri, 19 Jun 2026 09:00:00 +0900</pubDate>
+      <description>2026년 국민내일배움카드 발급 방법, 훈련비 최대 500만원 지원, 사용 가능 훈련과정, 자부담 비율까지 완벽 정리. 실업자·재직자 모두 신청 가능.</description>
+    </item>
+    <item>
+      <title>퇴직금 계산 방법 2026 — 1년 이상 근속 시 받을 수 있는 퇴직금 완벽 정리</title>
+      <link>https://benefitson.org/pages/article-severance</link>
+      <guid>https://benefitson.org/pages/article-severance</guid>
+      <pubDate>Fri, 19 Jun 2026 09:00:00 +0900</pubDate>
+      <description>2026년 퇴직금 계산 방법, 지급 조건, 계산 공식, 중간정산 사유, IRP 의무 이전까지 한 번에 정리했어요. 1년 이상 근속 근로자라면 꼭 확인하세요.</description>
+    </item>
+    <item>
+      <title>중소기업 취업 청년 소득세 감면 2026 — 최대 5년, 90% 감면</title>
+      <link>https://benefitson.org/pages/article-youth-sme-tax</link>
+      <guid>https://benefitson.org/pages/article-youth-sme-tax</guid>
+      <pubDate>Fri, 19 Jun 2026 09:00:00 +0900</pubDate>
+      <description>2026년 중소기업 취업 청년 소득세 감면 제도 총정리. 만 15~34세 청년이 중소기업에 취업하면 소득세 90% 감면, 최대 5년, 연 150만원 한도.</description>
+    </item>
+    <item>
+      <title>자녀 교육비 세액공제 2026 — 1인당 연 300만원, 15% 공제</title>
+      <link>https://benefitson.org/pages/article-child-edu</link>
+      <guid>https://benefitson.org/pages/article-child-edu</guid>
+      <pubDate>Fri, 19 Jun 2026 09:00:00 +0900</pubDate>
+      <description>2026년 자녀 교육비 세액공제 완벽 정리. 1인당 연 300만원(대학생 900만원), 교육비의 15% 세액공제. 공제 대상·불가 항목·연말정산 신청 방법까지.</description>
+    </item>
+    <item>
+      <title>국민연금 예상 수령액 조회 2026 — 내 연금 얼마나 받을 수 있을까?</title>
+      <link>https://benefitson.org/pages/article-national-pension</link>
+      <guid>https://benefitson.org/pages/article-national-pension</guid>
+      <pubDate>Fri, 19 Jun 2026 09:00:00 +0900</pubDate>
+      <description>2026년 국민연금 예상 수령액 조회 방법, 출생연도별 수령 개시 나이(63~65세), 조기·연기 노령연금 비교, 감액 기준을 완벽하게 정리했어요.</description>
+    </item>
+    <item>
+      <title>실업급여 신청 절차 완벽 가이드 2026 — 퇴직 후 언제, 어떻게 신청하나?</title>
+      <link>https://benefitson.org/pages/article-unemployment-guide</link>
+      <guid>https://benefitson.org/pages/article-unemployment-guide</guid>
+      <pubDate>Thu, 18 Jun 2026 09:00:00 +0900</pubDate>
+      <description>2026년 실업급여 신청 자격, 수급 조건, 퇴직 후 신청 절차, 고용센터 방문 방법까지 완벽 정리. 일 상한액 68,100원.</description>
+    </item>
+    <item>
+      <title>2026 기초연금 신청 자격과 금액 완벽 정리 — 소득 하위 70%, 월 최대 349,700원</title>
+      <link>https://benefitson.org/pages/article-basic-pension</link>
+      <guid>https://benefitson.org/pages/article-basic-pension</guid>
+      <pubDate>Thu, 18 Jun 2026 09:00:00 +0900</pubDate>
+      <description>2026년 기초연금 신청 자격, 선정기준액(단독 247만원), 지급 금액(최대 349,700원), 신청 방법을 완벽하게 정리했어요. 소득 하위 70% 어르신 대상.</description>
+    </item>
+  </channel>
+</rss>

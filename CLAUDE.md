@@ -92,6 +92,7 @@ gov24 원문(CSV·JSON)이 실제로 갱신됐을 때만 쓰는 것이고, 그 �
   `scope: "site"` 항목은 업데이트 기록 페이지에만 "사이트 관리" 표시와 함께 나온다. (`home-cards.json`의 `seasonal`은 더 이상 쓰지 않는다.)
 - sitemap lastmod: `scripts/update-sitemap.js`는 전체에 돌리지 않는다. 정리글 lastmod는 빌드가 `dateModified`로 맞춘다.
   그 밖의 페이지는 내용을 실제로 바꾼 페이지만 배포일로 고친다(`?v=`·머리말·꼬리말만 바뀐 페이지는 제외).
+- `rss.xml`은 `build-pages.js`가 정리글 + `updates.json`(`scope: "content"`)의 계산기·도구 페이지로 자동 생성하므로 손으로 고치지 않는다.
 - 공통 머리말(상단 메뉴 9개·모바일 메뉴)·꼬리말(사이트 소개·문의하기·개인정보처리방침·업데이트 기록·정리글 모음)은
   모든 페이지에 복사돼 있다. 바꿀 때는 스크립트로 일괄 교체하고 `scripts/generate-policy-pages.js` 템플릿도 같이 고친다.
 
