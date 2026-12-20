@@ -5,8 +5,15 @@
     <link>https://benefitson.org/</link>
     <description>나이, 소득, 가구 형태만 입력하면 받을 수 있는 정부지원금을 바로 알려드려요.</description>
     <language>ko</language>
-    <lastBuildDate>Tue, 08 Dec 2026 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 09:00:00 +0900</lastBuildDate>
     <atom:link href="https://benefitson.org/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>2026 근로장려금 신청 방법 — 자격요건·소득기준·지급일정 총정리</title>
+      <link>https://benefitson.org/pages/article-eitc</link>
+      <guid>https://benefitson.org/pages/article-eitc</guid>
+      <pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+      <description>2026년 근로장려금 신청 방법, 자격 요건, 소득 기준, 지급 일정을 완벽 정리. 맞벌이 최대 330만원 지급.</description>
+    </item>
     <item>
       <title>사장님 부가세 계산기 — 예상 납부액·놓친 공제·매달 모을 돈</title>
       <link>https://benefitson.org/pages/tools/vat-calc/</link>
@@ -55,13 +62,6 @@
       <guid>https://benefitson.org/pages/calc-median-income</guid>
       <pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
       <description>2026년·2027년 기준으로, 가구원수와 월 소득을 입력하면 기준중위소득 대비 몇 %인지, 생계급여·의료급여·주거급여·교육급여 각각의 소득 기준을 충족하는지 바로 확인할 수 있습니다.</description>
-    </item>
-    <item>
-      <title>2026 근로장려금 신청 방법 — 자격요건·소득기준·지급일정 총정리</title>
-      <link>https://benefitson.org/pages/article-eitc</link>
-      <guid>https://benefitson.org/pages/article-eitc</guid>
-      <pubDate>Sun, 29 Nov 2026 09:00:00 +0900</pubDate>
-      <description>2026년 근로장려금 신청 방법, 자격 요건, 소득 기준, 지급 일정을 완벽 정리. 맞벌이 최대 330만원 지급.</description>
     </item>
     <item>
       <title>2026 육아휴직 급여 계산법 — 개월별 지급액, 최대 얼마?</title>

@@ -313,6 +313,15 @@ function loadPolicyViews(policies) {
 
 /* ── 카테고리 카드 렌더 ──────────────────────────────────── */
 
+/* 신청기한 문구. "~" 뒤 끝 날짜(fetch-conditions.js parsePeriodEnd — 자가진단과 같은 규칙, 연도를 모르면 판단 안 함)가
+   오늘(KST)보다 이전이면 "(마감)" 안내를 붙인다. 정책 카드와 정리글 "관련 지원 정책"이 같이 쓴다. */
+function formatDeadline(deadline) {
+  const { buildPeriod } = require('./fetch-conditions.js'); // 실행 가드 있음 — require 만으로는 API 호출·쓰기 없음
+  const end = buildPeriod(deadline).end;
+  const ended = !!end && end < todayKst();
+  return { ended, text: '신청기한 ' + deadline + (ended ? ' (마감) · 다음 일정은 공식 사이트에서 확인' : '') };
+}
+
 /* 카드 링크 2개: 주 링크(.pl-link)와 보조 링크(.pl-link-sub). 카드 전체를 링크로 만들지 않는다.
    - detailUrl 있음(A등급 상세 pages/policy-XXX 또는 정리글 pages/article-XXX): 주 = 내부 링크, 보조 = 공식 사이트 ↗
    - detailUrl 없음: 주 = 공식 사이트(sourceUrl) ↗, 보조 = articleLink(policy-article-links.json)가 있으면 "정리글 보기 →"
@@ -325,8 +334,9 @@ function renderPolicyCard(p, menu, addedAt, targets, articleLink) {
   const summary = esc(p.summary);
   const tags = Array.isArray(p.tags) ? p.tags : [];
   const tagHtml = tags.map((t) => '<span class="pl-tag">' + esc(t) + '</span>').join('');
-  const deadlineHtml = p.deadline
-    ? '<div class="pl-deadline">신청기한 ' + esc(p.deadline) + '</div>'
+  const deadline = p.deadline ? formatDeadline(p.deadline) : null;
+  const deadlineHtml = deadline
+    ? '<div class="pl-deadline' + (deadline.ended ? ' is-ended' : '') + '">' + esc(deadline.text) + '</div>'
     : '';
 
   const official = ' href="' + esc(p.sourceUrl) + '" target="_blank" rel="noopener nofollow"';
@@ -1204,7 +1214,7 @@ function renderRelatedPoliciesInner(list, notes) {
     const link = m && isGradeAId(m[2], notes)
       ? '<a href="' + esc(m[1]) + '">' + esc(p.title) + '</a>'
       : '<a href="' + esc(p.sourceUrl) + '" target="_blank" rel="noopener nofollow">' + esc(p.title) + ' ↗</a>';
-    const deadline = p.deadline ? '<span class="related-policy-deadline">신청기한 ' + esc(p.deadline) + '</span>' : '';
+    const deadline = p.deadline ? '<span class="related-policy-deadline">' + esc(formatDeadline(p.deadline).text) + '</span>' : '';
     return '                <li>' + link + deadline + '</li>';
   });
   return (
@@ -1904,6 +1914,9 @@ function main() {
     console.warn('\n[build-pages] 경고: status="expired" 정책 ' + expired.length + '건 (현재는 그대로 렌더됨):');
     expired.forEach((p) => console.warn('  - [' + p.category + '] ' + (p.benefit || p.title)));
   }
+
+  const ended = policies.filter((p) => p.deadline && formatDeadline(p.deadline).ended);
+  console.log('[build-pages] (마감) 표시 ' + ended.length + '건' + (ended.length ? ': ' + ended.map((p) => p.title).join(', ') : ''));
 
   warnPeriodDrift(policies); // 자가진단 신청기간 ↔ 카드 신청기한 (경고 전용)
   const policyViews = loadPolicyViews(policies); // 메뉴 카드 정렬용 정부24 조회수 (없으면 null → lastUpdated 순, 경고만)

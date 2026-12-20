@@ -146,6 +146,7 @@
 .pl-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .pl-tag { font-size: 0.72rem; color: var(--text-muted); background: var(--bg-soft); border-radius: 4px; padding: 2px 7px; }
 .pl-deadline { font-size: 0.76rem; font-weight: 600; color: #C2410C; margin-bottom: 10px; }
+.pl-deadline.is-ended { color: var(--text-muted); }
 .pl-link { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: var(--primary); color: #fff; text-decoration: none; font-weight: 700; font-size: 0.86rem; padding: 9px 14px; border-radius: var(--radius-sm); transition: background .15s; margin-top: auto; }
 .pl-link:hover { background: var(--primary-dark); }
 .pl-count { font-size: 0.82rem; color: var(--text-muted); margin: 28px 0 14px; }
