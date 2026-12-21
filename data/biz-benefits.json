@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-20",
-  "count": 1043,
+  "updatedAt": "2026-12-21",
+  "count": 1041,
   "items": [
     {
       "id": "PBLN_000000000128463",
@@ -4804,62 +4804,6 @@
         "always": true
       },
       "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128353",
-      "source": "bizinfo"
-    },
-    {
-      "id": "PBLN_000000000128352",
-      "title": "2027년 해외공동물류센터 사업 공고",
-      "summary": "해외 현지에 독자적으로 물류센터를 구축하기 어려운 중소ㆍ중견기업이 현지 KOTRA 협력물류회사의 창고를 공동으로 이용하는 사업입니다.☞ 신청 지역에 물류센터가 필요한, 국내에서 수출 중(예정 포함)인 국내 중소ㆍ중…",
-      "summaryLength": 273,
-      "agency": "산업통상부",
-      "fields": [
-        "수출"
-      ],
-      "fieldMid": "해외진출",
-      "sigungu": null,
-      "regionFixed": false,
-      "regionCount": 16,
-      "regionLabel": "전국",
-      "conditions": [
-        {
-          "type": "region",
-          "op": "in",
-          "value": [
-            "서울",
-            "부산",
-            "대구",
-            "인천",
-            "전남광주",
-            "대전",
-            "울산",
-            "세종",
-            "경기",
-            "강원",
-            "충북",
-            "충남",
-            "전북",
-            "경북",
-            "경남",
-            "제주"
-          ],
-          "required": true
-        },
-        {
-          "type": "businessType",
-          "op": "in",
-          "value": [
-            "중소기업"
-          ],
-          "required": true
-        }
-      ],
-      "period": {
-        "raw": "2026-12-08 ~ 2026-12-20",
-        "start": "2026-12-08",
-        "end": "2026-12-20",
-        "always": false
-      },
-      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128352",
       "source": "bizinfo"
     },
     {
@@ -15470,47 +15414,6 @@
         "always": true
       },
       "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126339",
-      "source": "bizinfo"
-    },
-    {
-      "id": "PBLN_000000000126296",
-      "title": "[제주] 서귀포시 2026년 소상공인 출산급여 지원사업 공고",
-      "summary": "서귀포시에서는 출산으로 인한 1인 여성 소상공인의 경제적 부담을 완화하고 안정적인 사업 환경을 조성하고자「2026년 소상공인 출산급여 지원사업」을 추진하고 있습니다. 대상자 분들의 많은 신청바랍니다.☞ 당해 연도 …",
-      "summaryLength": 315,
-      "agency": "제주특별자치도",
-      "fields": [
-        "인력"
-      ],
-      "fieldMid": "고용유지",
-      "sigungu": "서귀포시",
-      "regionFixed": false,
-      "regionCount": 1,
-      "regionLabel": "제주",
-      "conditions": [
-        {
-          "type": "region",
-          "op": "in",
-          "value": [
-            "제주"
-          ],
-          "required": true
-        },
-        {
-          "type": "businessType",
-          "op": "in",
-          "value": [
-            "여성기업"
-          ],
-          "required": true
-        }
-      ],
-      "period": {
-        "raw": "2026-01-01 ~ 2026-12-20",
-        "start": "2026-01-01",
-        "end": "2026-12-20",
-        "always": false
-      },
-      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126296",
       "source": "bizinfo"
     },
     {
