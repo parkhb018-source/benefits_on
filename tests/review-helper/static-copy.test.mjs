@@ -34,3 +34,19 @@ test('유형별 대응 요령 — 반복 신고 안내 문구가 없고, 서로 
   const intro = pick(/<section aria-labelledby="typesH">[\s\S]*?<p>([\s\S]*?)<\/p>/);
   assert.ok(intro.endsWith('신고 안내가 따로 적히지 않은 유형은 욕설·비방이 없는 한 신고대상이 아니에요.'));
 });
+
+test('FAQ — 본문과 JSON-LD 가 글자까지 같고, 저장 안내는 가게 설정 문구', () => {
+  const ldQs = [...html.matchAll(/\{ "@type": "Question", "name": "([^"]*)", "acceptedAnswer": \{ "@type": "Answer", "text": "([^"]*)" \} \}/g)].map((m) => [m[1], m[2]]);
+  const bodyQs = [...html.matchAll(/<div class="rh-faq"><h3 class="rh-faq-q">([^<]*)<\/h3><p>([^<]*)<\/p><\/div>/g)].map((m) => [m[1], m[2]]);
+  assert.ok(ldQs.length > 0);
+  assert.deepEqual(bodyQs, ldQs);
+  const saved = '가게 설정(가게 이름·맺음말·대표 메뉴·쓰지 않을 말·이모티콘·자주 쓰는 앱·말투)만 이 휴대폰 브라우저에 저장돼요. 리뷰 글·빈칸에 적은 내용·캡쳐 사진은 저장하지도 보내지도 않아요.';
+  assert.ok(ldQs.find(([q]) => q === '입력한 리뷰 글은 저장되나요?')[1].startsWith(saved));
+  assert.ok(html.includes(`<p>${saved}</p>`), '화면 아래 안내');
+  assert.ok(meta.includes('리뷰 글은 저장하지 않아요'));
+});
+
+test('사용 방법 — 이물질 리뷰 말투 두 가지', () => {
+  const how = pick(/<h2 id="howH">사용 방법<\/h2>([\s\S]*?)<\/details>/);
+  assert.ok(how && how.includes('말투를 고르고(이물질 리뷰는 정중하게·진정성 있게 두 가지)'));
+});

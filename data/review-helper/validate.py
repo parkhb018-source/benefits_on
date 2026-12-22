@@ -29,6 +29,27 @@ for p in plat["platforms"]:
         s = p["request"]["notAccepted"][k]
         if s not in plat["strengthLegend"]:
             errors.append(f'{p["id"]}: notAccepted.strength 값이 목록에 없음')
+    # 답글 글자 수 한도(replyLimit)·답글 규칙 한 줄(replyRules) — 답변 화면 글자 수 막대와 첫 화면 앱 규칙 줄
+    lim = p.get("replyLimit")
+    if not isinstance(lim, dict):
+        errors.append(f'{p["id"]}: replyLimit 없음')
+    else:
+        if not (isinstance(lim.get("chars"), int) and lim["chars"] > 0): errors.append(f'{p["id"]}: replyLimit.chars 는 1 이상의 정수')
+        if not lim.get("basis"): errors.append(f'{p["id"]}: replyLimit.basis(근거) 없음')
+        if lim.get("confidence") not in plat["confidenceLegend"]: errors.append(f'{p["id"]}: replyLimit.confidence 값이 목록에 없음')
+        if lim.get("sourceUrl") is not None and not str(lim["sourceUrl"]).startswith("https://"): errors.append(f'{p["id"]}: replyLimit.sourceUrl 은 https:// 로 시작')
+        if lim.get("verifiedDate") is None:
+            warnings.append(f'{p["id"]}: replyLimit 확인일이 없음 (confidence={lim.get("confidence")})')
+        else:
+            try: datetime.date.fromisoformat(lim["verifiedDate"])
+            except ValueError: errors.append(f'{p["id"]}: replyLimit.verifiedDate 날짜 형식 오류')
+    rules = p.get("replyRules")
+    if not isinstance(rules, list):
+        errors.append(f'{p["id"]}: replyRules 는 배열(없으면 [])')
+    else:
+        for r in rules:
+            if not (isinstance(r, dict) and r.get("text")): errors.append(f'{p["id"]}: replyRules 항목에 text 없음')
+            elif not str(r.get("sourceUrl", "")).startswith("https://"): errors.append(f'{p["id"]}: replyRules "{r["text"]}" 출처(sourceUrl) 없음')
 
 ids = [i["id"] for i in chk["items"]]
 if len(ids) != len(set(ids)): errors.append("checklist: id 중복")

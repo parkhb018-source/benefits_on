@@ -1,7 +1,7 @@
 // 답변 템플릿의 [빈칸] 처리 — 찾기, 채우기, 남은 빈칸 세기. DOM 의존 없음.
 // values 는 { '[가게 이름]': '○○분식', ... } 처럼 빈칸 토큰을 키로 쓴다. 빈 문자열은 '안 채움'.
 
-import { resolveJosa } from './josa.js?v=20261223';
+import { resolveJosa } from './josa.js?v=20261223b';
 
 const TOKEN_RE = /\[[^\]]+\]/g;
 
@@ -28,14 +28,21 @@ export function effectiveTone(tplData, typeId, tone) {
   return tones.some((t) => t.id === tone) ? tone : tones[0].id;
 }
 
-// 유형·말투의 문안. 말투마다 문안 배열(1·2·3번)이며 지금은 첫 번째 문안만 쓴다.
-export function templateText(tplData, typeId, tone) {
+// 유형·말투의 문안 배열(1·2·3번). 없으면 빈 배열.
+export function templateTexts(tplData, typeId, tone) {
   const t = tplData.templates.find((x) => x.typeId === typeId);
-  return t && t[tone] && t[tone].length ? t[tone][0] : '';
+  return t && Array.isArray(t[tone]) ? t[tone] : [];
 }
 
-// 미리보기용 조각: [{ text, blank: true|false }] — blank 는 '아직 안 채운 빈칸'만 true
+// 유형·말투의 index 번째 문안(0부터, 개수를 넘으면 처음으로 돌아감). 없으면 ''.
+export function templateText(tplData, typeId, tone, index = 0) {
+  const list = templateTexts(tplData, typeId, tone);
+  return list.length ? list[((index % list.length) + list.length) % list.length] : '';
+}
+
+// 미리보기용 조각: [{ text, blank: true|false, token? }] — blank 는 '아직 안 채운 빈칸'만 true, token 은 빈칸 자리 조각에만
 // 채운 빈칸 뒤 조사는 값에 맞게 보정한다(js/josa.js). 복사(fillTemplate)도 이 함수를 거쳐 화면과 항상 같다.
+// [이모티콘] 값은 앞 공백(" 😊")을 살려야 하므로 다듬지 않는다.
 export function splitTemplate(rawTemplate, values = {}) {
   const template = resolveJosa(rawTemplate, values);
   const out = [];
@@ -43,7 +50,8 @@ export function splitTemplate(rawTemplate, values = {}) {
   for (const m of template.matchAll(TOKEN_RE)) {
     if (m.index > last) out.push({ text: template.slice(last, m.index), blank: false });
     const tok = m[0];
-    out.push(filled(values, tok) ? { text: values[tok].trim(), blank: false } : { text: tok, blank: true });
+    if (!filled(values, tok)) out.push({ text: tok, blank: true, token: tok });
+    else out.push({ text: tok === EMOJI_TOKEN ? values[tok] : values[tok].trim(), blank: false, token: tok });
     last = m.index + tok.length;
   }
   if (last < template.length) out.push({ text: template.slice(last), blank: false });

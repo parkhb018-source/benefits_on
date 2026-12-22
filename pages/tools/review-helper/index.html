@@ -31,7 +31,7 @@
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="style.css?v=20261223">
+<link rel="stylesheet" href="style.css?v=20261223b">
 
 <script type="application/ld+json">
 {
@@ -59,7 +59,7 @@
         { "@type": "Question", "name": "신고하면 리뷰가 바로 삭제되나요?", "acceptedAnswer": { "@type": "Answer", "text": "바로 삭제되지는 않아요. 배달의민족·쿠팡이츠·요기요 정책은 정보통신망법 제44조의2에 따른 게시중단(임시조치) 요청을 받으면 최대 30일 동안 리뷰를 가리는 방식을 기본으로 두고 있어요. 작성자에게 알리고 이의를 받으며, 이의가 있으면 다시 게시될 수 있어요. 정확한 내용은 각 플랫폼 공식 안내에서 확인하세요." } },
         { "@type": "Question", "name": "별점만 있는 리뷰도 신고할 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "세 배달앱 정책 모두 별점만 있는 리뷰는 게시중단 요청 대상에서 제외한다고 적고 있어요. 배달의민족은 원칙적으로 제외하되 권리 침해를 충분히 소명하면 조치할 수 있다고 하고, 쿠팡이츠는 조치하지 않는다고, 요기요는 조치하지 않을 수 있다고 적고 있어요." } },
         { "@type": "Question", "name": "이 도구가 신고 대상인지 확정해 주나요?", "acceptedAnswer": { "@type": "Answer", "text": "아니요. 이 도구는 실제 주문 내역을 알 수 없어서 리뷰 내용이 사실인지 판단하지 않아요. 리뷰 글에 담긴 표현으로 유형을 나누고, 확인해 볼 점과 공식 신고 경로를 참고용으로 안내해요. 최종 판단은 각 플랫폼 정책에 따라요." } },
-        { "@type": "Question", "name": "입력한 리뷰 글은 저장되나요?", "acceptedAnswer": { "@type": "Answer", "text": "저장하지 않아요. 리뷰 글·가게 이름·빈칸에 적은 내용은 이 화면 안에서만 쓰이고 서버로 보내지 않으며, 브라우저 저장소에도 남기지 않아요. 새로고침하면 모두 지워져요. 캡쳐 이미지에서 글자를 읽을 때는 글자 읽기 프로그램이 브라우저에 저장될 수 있지만, 사진과 읽은 글자는 저장하지도 밖으로 보내지도 않아요." } },
+        { "@type": "Question", "name": "입력한 리뷰 글은 저장되나요?", "acceptedAnswer": { "@type": "Answer", "text": "가게 설정(가게 이름·맺음말·대표 메뉴·쓰지 않을 말·이모티콘·자주 쓰는 앱·말투)만 이 휴대폰 브라우저에 저장돼요. 리뷰 글·빈칸에 적은 내용·캡쳐 사진은 저장하지도 보내지도 않아요. 캡쳐 사진에서 글자를 읽을 때는 글자 읽기 프로그램이 브라우저에 저장될 수 있어요." } },
         { "@type": "Question", "name": "어느 플랫폼을 지원하나요?", "acceptedAnswer": { "@type": "Answer", "text": "배달의민족·쿠팡이츠·요기요 세 배달앱의 리뷰운영정책을 기준으로 안내해요. 네이버 플레이스 리뷰는 공식 원문을 아직 확인하지 못해 확인 중인 정보로만 안내해요." } },
         { "@type": "Question", "name": "답변 초안은 그대로 붙여넣어도 되나요?", "acceptedAnswer": { "@type": "Answer", "text": "노란 빈칸을 가게 상황에 맞게 채운 뒤 쓰시는 게 좋아요. 사실과 다른 사과나 고객을 탓하는 표현은 피하고, 고객 이름·주소·전화번호는 답글에 쓰지 마세요. 보상·환불은 실제로 가능한 범위만 적어 주세요." } }
       ]
@@ -86,12 +86,9 @@ data-ad-width = "320"
 data-ad-height = "100"></ins>
 <script type="text/javascript" src="//t1.kakaocdn.net/kas/static/ba.min.js" async></script>
 
-<a class="tool-back-bar" href="../../small-business">← 혜택on 무료도구로 돌아가기</a>
-
 <header class="rh-topbar">
   <div class="rh-topbar-inner">
-    <span class="rh-logo" aria-hidden="true">혜택<span>on</span></span>
-    <span class="rh-topbar-divider" aria-hidden="true"></span>
+    <a class="rh-topback" id="topBack" href="/pages/small-business"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span id="topBackText">무료도구</span></a>
     <h1 class="rh-title">리뷰 대응도우미</h1>
     <p class="rh-topbar-note rh-only-desktop" data-disclaimer>참고용 안내이며, 최종 판단은 각 플랫폼 정책에 따라요.</p>
   </div>
@@ -101,87 +98,7 @@ data-ad-height = "100"></ins>
 
 <main class="rh-app" id="rhApp">
 
-  <!-- 0. 처음 화면 -->
-  <section class="rh-screen rh-screen--white" id="scrHome" data-screen="home" aria-labelledby="homeH">
-    <div class="rh-hero">
-      <h2 class="rh-hero-title" id="homeH" tabindex="-1">사장님의<br>리뷰 대응을<br>도와드립니다.</h2>
-      <svg class="rh-hero-art" width="116" height="124" viewBox="0 0 116 124" fill="none" aria-hidden="true">
-        <rect x="10" y="8" width="82" height="100" rx="12" style="fill:var(--color-accent-tint);stroke:var(--color-accent)" stroke-width="2.5"/>
-        <rect x="24" y="26" width="34" height="6" rx="3" style="fill:var(--color-accent)"/>
-        <rect x="24" y="42" width="54" height="5" rx="2.5" style="fill:var(--rh-accent-soft)"/>
-        <rect x="24" y="55" width="48" height="5" rx="2.5" style="fill:var(--rh-accent-soft)"/>
-        <rect x="24" y="68" width="40" height="5" rx="2.5" style="fill:var(--rh-accent-soft)"/>
-        <path d="M82 70l22 8v18c0 14-10 22-22 27-12-5-22-13-22-27V78z" style="fill:var(--color-accent)"/>
-        <path d="M72 98l8 8 14-16" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </div>
-    <p class="rh-hero-desc">리뷰를 캡쳐하거나 붙여넣기만 하면 답변과<br>확인할 점(신고대상)을 바로 알려드려요</p>
-
-    <div class="rh-entry">
-      <a class="rh-entry-card rh-entry-card--primary" href="#paste" id="goPaste">
-        <span class="rh-entry-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 11h6M9 15h6"/></svg></span>
-        <span class="rh-entry-text"><strong>리뷰 붙여넣기</strong><span>복사한 글을 붙여넣어 바로 분석해요.</span></span>
-      </a>
-      <a class="rh-entry-card" href="#capture" id="goCapture">
-        <span class="rh-entry-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.4"/></svg></span>
-        <span class="rh-entry-text"><strong>리뷰 캡쳐하기</strong><span>이미지를 분석해서 리뷰 내용을 자동으로 읽어 드려요.</span></span>
-      </a>
-      <p class="rh-note">캡쳐한 글자는 틀리게 읽힐 수 있어요. 다음 화면에서 직접 확인하고 고칠 수 있어요.</p>
-    </div>
-
-    <p class="rh-disclaimer" data-disclaimer>참고용 안내이며, 최종 판단은 각 플랫폼 정책에 따라요.</p>
-
-    <div class="rh-toast" id="rhToast" role="status" hidden>
-      <span id="rhToastText"></span>
-      <button type="button" class="rh-toast-close" id="rhToastClose" aria-label="안내 닫기">×</button>
-    </div>
-    <nav class="rh-tabbar" aria-label="리뷰 대응도우미 하단 메뉴">
-      <a class="rh-tab rh-tab--hub" id="tabHub" href="/pages/small-business">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
-        <span>무료도구<br>돌아가기</span>
-      </a>
-      <button type="button" class="rh-tab" id="tabRecord">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
-        <span>기록</span><span class="rh-badge">준비중</span>
-      </button>
-      <button type="button" class="rh-tab" id="tabStats">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-7"/></svg>
-        <span>통계</span><span class="rh-badge">준비중</span>
-      </button>
-    </nav>
-  </section>
-
-  <!-- 1b. 리뷰 붙여넣기 -->
-  <section class="rh-screen rh-screen--white" id="scrPaste" data-screen="paste" aria-labelledby="pasteH" hidden>
-    <div class="rh-screen-head">
-      <button type="button" class="rh-back" data-back="home" aria-label="이전 화면"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
-      <h2 class="rh-h2" id="pasteH" tabindex="-1">받은 리뷰를 붙여넣어 주세요</h2>
-    </div>
-    <div class="rh-body">
-      <p class="rh-lead">복사한 글을 붙여넣으면 답변 초안과 확인할 점을 정리해 드려요.</p>
-      <div class="rh-field">
-        <div class="rh-field-head">
-          <label for="pasteText">리뷰 내용</label>
-          <button type="button" class="rh-text-btn" id="pasteClear">지우기</button>
-        </div>
-        <textarea id="pasteText" class="rh-textarea rh-textarea--tall" placeholder="여기에 리뷰를 붙여넣어 주세요"></textarea>
-        <button type="button" class="rh-text-btn rh-sample-btn" id="pasteSample">예시 리뷰 넣어 보기</button>
-      </div>
-      <div class="rh-info">
-        <span class="rh-info-icon" aria-hidden="true">i</span>
-        <div>
-          <p class="rh-info-title">스크린샷에서 글자 복사하기</p>
-          <p>아이폰 — 스크린샷 속 글자를 길게 눌러 복사</p>
-          <p>갤럭시 — 스크린샷에서 '텍스트 추출'을 눌러 복사</p>
-        </div>
-      </div>
-      <a class="rh-link" href="#capture" id="pasteToCapture">복사가 어렵다면 리뷰 캡쳐하기</a>
-      <p class="rh-warn" id="pasteHint" role="status" hidden>리뷰 내용을 먼저 붙여넣어 주세요.</p>
-      <button type="button" class="rh-btn-primary" id="pasteNext">분석하기</button>
-    </div>
-  </section>
-
-  <!-- 1a. 리뷰 캡쳐하기 -->
+  <!-- 캡쳐 사진으로 읽기 (첫 화면에서 여는 단계) -->
   <section class="rh-screen rh-screen--dark" id="scrCapture" data-screen="capture" aria-labelledby="captureH" hidden>
     <div class="rh-cap-head">
       <button type="button" class="rh-cap-close" data-back="home" aria-label="닫기">×</button>
@@ -213,33 +130,51 @@ data-ad-height = "100"></ins>
       <p class="rh-sheet-sub" id="capSheetSub"></p>
       <p class="rh-sheet-warn">글자가 틀리게 읽힐 수 있어요. 다음 화면에서 꼭 확인하고 고쳐 주세요.</p>
       <button type="button" class="rh-btn-primary" id="capConfirm" hidden>글자 확인하기</button>
-      <a class="rh-link" href="#paste" id="capToPaste" hidden>붙여넣기로 입력하기</a>
+      <a class="rh-link" href="#home" id="capToPaste" hidden>붙여넣기로 입력하기</a>
     </div>
   </section>
 
   <div class="rh-grid">
-    <!-- 2. 리뷰 정보 확인 (PC: 왼쪽 열) -->
-    <section class="rh-screen rh-screen--surface rh-col-left" id="scrConfirm" data-screen="confirm" aria-labelledby="confirmH" hidden>
-      <div class="rh-screen-head">
-        <button type="button" class="rh-back" data-back="paste" aria-label="이전 화면"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
-        <h2 class="rh-h2" id="confirmH" tabindex="-1">리뷰 정보 확인</h2>
-      </div>
+    <!-- 첫 화면: 리뷰 넣기 (PC: 왼쪽 열) -->
+    <section class="rh-screen rh-screen--white rh-col-left rh-home" id="scrHome" data-screen="home" aria-labelledby="homeH">
       <div class="rh-body">
-        <fieldset class="rh-card">
-          <legend class="rh-card-title">어느 플랫폼 리뷰인가요?</legend>
-          <div class="rh-chip-grid rh-chip-grid--2" id="platformChips"></div>
-          <p class="rh-help">직접 골라 주시면 플랫폼별 안내가 정확해져요.</p>
-        </fieldset>
-        <fieldset class="rh-card">
-          <legend class="rh-card-title">별점 <span class="rh-optional">(선택)</span></legend>
-          <div class="rh-chip-grid rh-chip-grid--5" id="ratingChips"></div>
-        </fieldset>
-        <div class="rh-card">
-          <label class="rh-card-title" for="confirmText">리뷰 내용</label>
-          <p class="rh-ocr-note" id="ocrCleanNote" role="status" hidden></p>
-          <textarea id="confirmText" class="rh-textarea" placeholder="여기에 리뷰를 붙여넣어 주세요"></textarea>
-          <p class="rh-help">글자가 잘못 읽혔다면 여기서 고쳐 주세요.</p>
+        <div class="rh-herow">
+          <h2 class="rh-hero-title" id="homeH" tabindex="-1">받은 리뷰를 넣으면<br>답글 초안을<span class="rh-hero-br"><br></span><span class="rh-hero-sp"> </span>만들어 드려요</h2>
+          <img class="rh-hero-art" src="img/hero-review.png" width="92" height="98" alt="">
         </div>
+
+        <p class="rh-ocrtag" id="ocrTag" role="status" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>사진에서 읽은 글이에요. 틀린 글자가 있으면 고쳐 주세요.<span class="rh-ocrtag-sub" id="ocrCleanNote" hidden></span></span></p>
+
+        <div class="rh-paste is-empty" id="pasteBox">
+          <label for="reviewText" class="rh-visually-hidden">받은 리뷰 글</label>
+          <textarea id="reviewText" class="rh-paste-input" placeholder="배달앱에서 리뷰 글을 길게 눌러 복사한 뒤 아래 버튼을 누르세요."></textarea>
+          <button type="button" class="rh-pbtn" id="pasteBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9z"/></svg>붙여넣기</button>
+          <button type="button" class="rh-clear" id="textClear" hidden>지우기</button>
+        </div>
+        <p class="rh-paste-hint" id="pasteHint" role="status" hidden>칸을 길게 눌러 붙여넣어 주세요</p>
+
+        <div class="rh-infobox" id="starOnlyBox" hidden>
+          <b>글 없이 별점만 남긴 리뷰로 답글을 만들어요</b>
+          <button type="button" class="rh-linkbtn" id="starOnlyExit">글 넣기로 돌아가기</button>
+        </div>
+
+        <div class="rh-issue" id="phoneWarn" role="status" hidden>
+          <p class="rh-issue-h"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6"/><path d="M12 16.5h.01"/></svg>전화번호처럼 보이는 글이 있어요</p>
+          <p class="rh-issue-p">손님 개인정보는 지운 뒤 분석해 주세요.</p>
+          <button type="button" class="rh-fix" id="phoneRemove">번호 지우기</button>
+        </div>
+
+        <a class="rh-alt-btn rh-only-mobile" href="#capture" id="goCapture"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>캡쳐 사진으로 읽기</a>
+        <button type="button" class="rh-staronly" id="starOnlyBtn">글 없이 별점만 남긴 리뷰예요</button>
+
+        <ol class="rh-steps3 rh-only-mobile" id="homeSteps" aria-label="사용 순서">
+          <li><span class="rh-sic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 11h6M9 15h4"/></svg></span><b>1</b> 리뷰 넣기</li>
+          <li class="rh-sarr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></li>
+          <li><span class="rh-sic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-3 3v-3H4z"/><path d="M18 9h1a1 1 0 0 1 1 1v6l-2-2h-3"/><path d="M7.5 10.5l1.5 1.5 3-3"/></svg></span><b>2</b> 답글 고르기</li>
+          <li class="rh-sarr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></li>
+          <li><span class="rh-sic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/></svg></span><b>3</b> <span class="rh-step-long">복사해서 붙이기</span><span class="rh-step-short">복사해 붙이기</span></li>
+        </ol>
+
         <div class="rh-drop rh-only-desktop" id="deskDrop">
           <p class="rh-drop-title">스크린샷을 끌어다 놓거나 Ctrl+V로 붙여넣기</p>
           <p class="rh-help">글자가 틀리게 읽힐 수 있으니 위 칸에서 확인해 주세요.</p>
@@ -248,26 +183,44 @@ data-ad-height = "100"></ins>
           <p class="rh-drop-status" id="deskDropStatus" role="status"></p>
           <a class="rh-link" href="#" id="deskDropToPaste" hidden>붙여넣기로 입력하기</a>
         </div>
-        <div class="rh-card">
-          <label class="rh-card-title" for="shopName">가게 이름 (답변에 들어가요)</label>
-          <input type="text" id="shopName" class="rh-input" placeholder="가게 이름" autocomplete="off">
+
+        <div class="rh-meta" id="reviewMeta" hidden>
+          <fieldset class="rh-group">
+            <legend class="rh-lbl"><span>어느 앱 리뷰인가요?</span><small id="appHint" hidden>자주 쓰는 앱을 골라 뒀어요</small></legend>
+            <div class="rh-apps" id="platformChips"></div>
+            <p class="rh-rule" id="appRule" hidden></p>
+          </fieldset>
+          <fieldset class="rh-group">
+            <legend class="rh-lbl"><span>별점</span><small id="ratingHint">선택</small></legend>
+            <div class="rh-stars" id="ratingChips"></div>
+          </fieldset>
         </div>
-        <p class="rh-privacy"><span aria-hidden="true">✓</span> 고객 닉네임·전화번호가 보이면 지운 뒤 진행해 주세요.</p>
-        <p class="rh-warn" id="confirmHint" role="status" hidden>리뷰 내용을 입력해 주세요.</p>
-        <div class="rh-actions rh-actions--split">
-          <button type="button" class="rh-btn-primary" id="confirmNext">분석하기</button>
-          <button type="button" class="rh-btn-secondary rh-only-desktop" id="deskReset">처음부터 다시하기</button>
+
+        <button type="button" class="rh-setup" id="setupCard" data-open-settings>
+          <span class="rh-setup-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l1.5-5h13L20 10"/><path d="M5 10v9h14v-9"/><path d="M4 10h16"/><path d="M10 19v-5h4v5"/></svg></span>
+          <span class="rh-setup-p"><b>가게 이름부터 정해 두세요</b>답글 첫머리와 맺음말에 자동으로 들어가요.</span>
+          <span class="rh-setup-go">설정</span>
+        </button>
+        <div class="rh-shop" id="shopRow" hidden>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l1.5-5h13L20 10"/><path d="M5 10v9h14v-9"/><path d="M4 10h16"/><path d="M10 19v-5h4v5"/></svg>
+          <p><span id="shopRowName"></span><span class="rh-shop-sub" id="shopRowSub"></span></p>
+          <button type="button" class="rh-shop-btn" data-open-settings aria-label="가게 설정 바꾸기">바꾸기</button>
         </div>
+        <p class="rh-safe" id="privacyNote" hidden>고객 닉네임·전화번호가 보이면 지운 뒤 분석해 주세요.</p>
+      </div>
+      <div class="rh-dock">
+        <button type="button" class="rh-cta" id="analyzeBtn" disabled aria-describedby="analyzeHint">분석하기</button>
+        <small class="rh-dock-hint" id="analyzeHint">리뷰를 넣으면 누를 수 있어요</small>
+        <button type="button" class="rh-btn-secondary rh-only-desktop" id="deskReset">처음부터 다시하기</button>
       </div>
     </section>
 
     <div class="rh-col rh-col-mid">
       <div class="rh-empty rh-only-desktop" id="midEmpty">리뷰를 넣고 <b>분석하기</b>를 누르면 여기에 분석 결과가 나와요.</div>
 
-      <!-- 3. 분석 결과 -->
-      <section class="rh-screen rh-screen--surface" id="scrResult" data-screen="result" aria-labelledby="resultH" hidden>
+      <!-- 분석 결과 (PC 가운데 열 전용 — 모바일은 답변 화면 맨 위 요약 줄) -->
+      <section class="rh-screen rh-screen--surface rh-only-desktop" id="scrResult" aria-labelledby="resultH" hidden>
         <div class="rh-screen-head">
-          <button type="button" class="rh-back" data-back="confirm" aria-label="이전 화면"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
           <h2 class="rh-h2" id="resultH" tabindex="-1">분석 결과</h2>
         </div>
         <div class="rh-body">
@@ -299,35 +252,14 @@ data-ad-height = "100"></ins>
                 <span class="rh-muted" id="resPolicyLine"></span>
                 <span class="rh-policy-flag" id="resPolicyFlag" hidden></span>
               </div>
-              <a class="rh-more rh-only-mobile" href="#report" id="resPolicyMore">자세히 보기</a>
             </div>
-          </div>
-
-          <div class="rh-card rh-only-mobile" id="resNextCard">
-            <h3 class="rh-card-title">다음 단계</h3>
-            <ol class="rh-steps">
-              <li><a href="#reply" class="rh-step"><span class="rh-step-no" aria-hidden="true">1</span><span><strong>답변 초안 만들기</strong><span class="rh-muted">말투를 고르고 빈칸을 채워 복사해요.</span></span></a></li>
-              <li id="resStep2"><a href="#report" class="rh-step"><span class="rh-step-no" aria-hidden="true">2</span><span><strong id="resStep2Title"></strong><span class="rh-muted" id="resStep2Desc"></span></span></a></li>
-            </ol>
-            <!-- 초안 문구(사장님 검수 대상). 해시를 바꾸지 않는 버튼이어야 한다(app.js openRouteGuide) -->
-            <div class="rh-route-guide" id="resRouteGuide" hidden>
-              <p class="rh-help">신고를 검토 중이라면 아래 '공식 신고 경로 안내'에서 플랫폼별 접수 경로를 확인해 보세요.</p>
-              <button type="button" class="rh-text-btn" data-route-guide>공식 신고 경로 안내 보기</button>
-            </div>
-          </div>
-
-          <div class="rh-actions rh-only-mobile">
-            <a class="rh-btn-primary" href="#reply" id="resToReply">답변 초안 만들기</a>
-            <button type="button" class="rh-btn-secondary" id="resReset"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>처음부터 다시하기</button>
-            <p class="rh-disclaimer" data-disclaimer>참고용 안내이며, 최종 판단은 각 플랫폼 정책에 따라요.</p>
           </div>
         </div>
       </section>
 
-      <!-- 5. 신고 전 체크리스트 -->
+      <!-- 신고 전 체크리스트 -->
       <section class="rh-screen rh-screen--surface" id="scrReport" data-screen="report" aria-labelledby="reportH" hidden>
         <div class="rh-screen-head">
-          <button type="button" class="rh-back" data-back="result" aria-label="이전 화면"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
           <h2 class="rh-h2" id="reportH" tabindex="-1">신고 전 체크리스트</h2>
         </div>
         <div class="rh-body">
@@ -350,34 +282,44 @@ data-ad-height = "100"></ins>
     <div class="rh-col rh-col-right">
       <div class="rh-empty rh-only-desktop" id="rightEmpty">분석이 끝나면 여기에 답변 초안이 나와요.</div>
 
-      <!-- 4. 답변 초안 -->
-      <section class="rh-screen rh-screen--surface" id="scrReply" data-screen="reply" aria-labelledby="replyH" hidden>
-        <div class="rh-screen-head">
-          <button type="button" class="rh-back" data-back="result" aria-label="이전 화면"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
-          <h2 class="rh-h2" id="replyH" tabindex="-1">답변 초안</h2>
-        </div>
+      <!-- 답변 화면 -->
+      <section class="rh-screen rh-screen--white rh-reply" id="scrReply" data-screen="reply" aria-labelledby="replyH" hidden>
         <div class="rh-body">
-          <div class="rh-card rh-only-mobile">
-            <div class="rh-row-between"><h3 class="rh-card-title" id="replyTypeLabel">리뷰 유형</h3><span class="rh-muted rh-small">옆으로 넘겨 보세요</span></div>
-            <div class="rh-hscroll" id="replyTypeChips" role="group" aria-labelledby="replyTypeLabel"></div>
+          <h2 class="rh-h2 rh-reply-h" id="replyH" tabindex="-1">답변 초안</h2>
+          <div class="rh-only-mobile" id="verdictArea"></div>
+          <p class="rh-banner rh-only-desktop" id="replyBanner"></p>
+
+          <div id="replyMain">
+            <div class="rh-tones" id="replyToneChips" role="group" aria-label="답글 말투"></div>
+            <p class="rh-tnote" id="toneNote" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg><span>이물질 리뷰는 연락 안내가 빠지지 않게 짧은 말투를 쓰지 않고, 이모티콘도 넣지 않아요.</span></p>
+            <div class="rh-replybox">
+              <div class="rh-who"><b>사장님 답글</b><span class="rh-left" id="replyBlankCount"></span><button type="button" class="rh-linkbtn" id="previewRevert" hidden>처음 문안으로 되돌리기</button></div>
+              <div class="rh-txt" id="replyPreview" aria-live="polite"></div>
+            </div>
+            <p class="rh-hint" id="autoHint" hidden><span class="rh-auto rh-auto--sm">초록색</span> 가게 설정에서 자동으로 채운 곳이에요.</p>
           </div>
-          <p class="rh-banner" id="replyBanner"></p>
-          <div class="rh-card">
-            <h3 class="rh-card-title" id="toneLabel">답변 스타일</h3>
-            <div class="rh-chip-grid rh-chip-grid--3" id="replyToneChips" role="group" aria-labelledby="toneLabel"></div>
+
+          <div class="rh-editwrap" id="editArea" hidden>
+            <div class="rh-edh">
+              <h3 class="rh-edh-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><label for="editText">답글 직접 고치기</label></h3>
+              <button type="button" class="rh-linkbtn" id="editRevert">처음 문안으로 되돌리기</button>
+            </div>
+            <textarea id="editText" class="rh-edit"></textarea>
           </div>
-          <div class="rh-card">
-            <div class="rh-row-between"><h3 class="rh-card-title">답변 미리보기</h3><span class="rh-muted rh-small" id="replyBlankCount"></span></div>
-            <div class="rh-preview" id="replyPreview"></div>
-            <div class="rh-blank-inputs" id="replyBlanks"></div>
+
+          <div id="checkArea"></div>
+
+          <div class="rh-alt" id="altRow">
+            <button type="button" class="rh-altbtn" id="variantNext"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>다른 문안 보기 <em id="variantNo"></em></button>
+            <button type="button" class="rh-altbtn" id="editOpen"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>직접 고치기</button>
           </div>
-          <p class="rh-muted rh-small">노란 칸은 가게 상황에 맞게 직접 채워 주세요. 사실과 다른 사과나 고객을 탓하는 표현은 피하는 게 좋아요.</p>
-          <p class="rh-warn" id="replyBlankWarn" role="status" hidden></p>
-          <div class="rh-actions">
-            <button type="button" class="rh-btn-primary" id="replyCopy">답변문 복사하기</button>
-            <button type="button" class="rh-btn-secondary rh-only-mobile" id="replyReset"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>처음부터 다시하기</button>
-            <p class="rh-muted rh-small rh-center">복사한 뒤 각 플랫폼 사장님 앱의 답글 칸에 붙여넣으세요.</p>
-          </div>
+        </div>
+        <div class="rh-dock" id="replyDock">
+          <p class="rh-done" id="copyToast" role="status" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span id="copyToastText"></span></p>
+          <button type="button" class="rh-cta" id="replyCopy">답변 복사하기</button>
+          <div class="rh-two" id="afterCopy" hidden><button type="button" class="rh-ghost" id="copyAgain">다시 복사</button><button type="button" class="rh-cta" id="nextReview">다음 리뷰 넣기</button></div>
+          <button type="button" class="rh-cta" id="editDone" hidden>다 고쳤어요</button>
+          <small class="rh-dock-hint" id="copyHint" hidden>유형을 고르면 누를 수 있어요</small>
         </div>
       </section>
 
@@ -388,6 +330,71 @@ data-ad-height = "100"></ins>
     </div>
   </div>
 </main>
+
+<!-- 가게 설정 (아래에서 올라오는 창) -->
+<div class="rh-layer" id="settingsLayer" hidden>
+  <div class="rh-dim" data-layer-dismiss></div>
+  <div class="rh-panel" role="dialog" aria-modal="true" aria-labelledby="settingsH">
+    <div class="rh-grabzone" data-drag-close><span class="rh-grab" aria-hidden="true"></span></div>
+    <div class="rh-panel-in">
+      <h2 class="rh-panel-h" id="settingsH" tabindex="-1"><span class="rh-gi" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>가게 설정</h2>
+      <p class="rh-panel-note"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>이 휴대폰에만 저장돼요. 리뷰 글은 저장하지 않아요.</p>
+      <div class="rh-f">
+        <label class="rh-lbl" for="setName"><span>가게 이름</span></label>
+        <input type="text" id="setName" class="rh-field" maxlength="40" autocomplete="off" placeholder="예: 행복분식 본점" aria-describedby="setNameErr">
+        <p class="rh-ferr" id="setNameErr" role="alert" hidden>가게 이름을 적어 주세요.</p>
+      </div>
+      <div class="rh-f">
+        <label class="rh-lbl" for="setClosing"><span>맺음말</span><small>선택, 답글 맨 끝에 붙어요</small></label>
+        <input type="text" id="setClosing" class="rh-field" maxlength="100" autocomplete="off" placeholder="예: 늘 감사합니다. 사장 드림">
+      </div>
+      <div class="rh-f">
+        <label class="rh-lbl" for="setMenuInput"><span>대표 메뉴</span><small>리뷰에 나오면 답글에 자동으로</small></label>
+        <div class="rh-chips" id="setMenus" data-list="menus"><input type="text" id="setMenuInput" class="rh-chip-input" maxlength="30" autocomplete="off" placeholder="+ 메뉴 추가" enterkeyhint="done"></div>
+      </div>
+      <div class="rh-f">
+        <label class="rh-lbl" for="setBannedInput"><span>쓰지 않을 말</span><small>답글에 들어가면 알려 드려요</small></label>
+        <div class="rh-chips" id="setBanned" data-list="banned"><input type="text" id="setBannedInput" class="rh-chip-input" maxlength="30" autocomplete="off" placeholder="+ 추가" enterkeyhint="done"></div>
+      </div>
+      <div class="rh-f">
+        <div class="rh-lbl"><span id="setEmojiLabel">이모티콘 넣기</span><button type="button" class="rh-tg" id="setEmojiOn" role="switch" aria-checked="false" aria-labelledby="setEmojiLabel"><i></i></button></div>
+        <div class="rh-emo" id="setEmojis" role="group" aria-label="넣을 이모티콘(2개까지)"></div>
+        <p class="rh-hint" id="setEmojiHint">칭찬 리뷰에만 넣어요. 2개까지 고르면 두 번째는 맺음말 끝에 붙어요.</p>
+      </div>
+      <fieldset class="rh-f rh-group">
+        <legend class="rh-lbl"><span>자주 쓰는 앱</span><small>다음부터 미리 골라 둬요</small></legend>
+        <div class="rh-apps" id="setApps"></div>
+      </fieldset>
+    </div>
+    <div class="rh-dock rh-two"><button type="button" class="rh-ghost" id="setLater">나중에</button><button type="button" class="rh-cta" id="setSave">저장하기</button></div>
+  </div>
+</div>
+
+<!-- 빈칸 입력 (아래에서 올라오는 창) -->
+<div class="rh-layer" id="blankLayer" hidden>
+  <div class="rh-dim" data-layer-dismiss></div>
+  <div class="rh-panel rh-panel--short" role="dialog" aria-modal="true" aria-labelledby="blankH">
+    <div class="rh-grabzone" data-drag-close><span class="rh-grab" aria-hidden="true"></span></div>
+    <div class="rh-panel-in">
+      <h2 class="rh-panel-h" id="blankH" tabindex="-1"></h2>
+      <p class="rh-help" id="blankMeaning"></p>
+      <label class="rh-visually-hidden" for="blankInput" id="blankLabel"></label>
+      <input type="text" id="blankInput" class="rh-field" autocomplete="off" enterkeyhint="next" aria-describedby="blankMeaning blankExample">
+      <p class="rh-hint" id="blankExample"></p>
+    </div>
+    <div class="rh-dock rh-two"><button type="button" class="rh-ghost" id="blankClear">비워 두기</button><button type="button" class="rh-cta" id="blankNext">다음 빈칸</button></div>
+  </div>
+</div>
+
+<!-- 확인창 -->
+<div class="rh-layer rh-layer--dialog" id="confirmLayer" hidden>
+  <div class="rh-dim rh-dim--strong"></div>
+  <div class="rh-dlg" role="alertdialog" aria-modal="true" aria-labelledby="confirmH" aria-describedby="confirmP">
+    <h2 class="rh-dlg-h" id="confirmH" tabindex="-1"></h2>
+    <p id="confirmP"></p>
+    <div class="rh-two"><button type="button" class="rh-ghost" id="confirmOk"></button><button type="button" class="rh-cta" id="confirmCancel"></button></div>
+  </div>
+</div>
 
 <p class="tool-disclaimer">
   본 도구는 리뷰 글의 표현을 바탕으로 유형과 확인할 점을 안내하는 참고용 도구이며 법률 자문이 아닙니다.
@@ -401,10 +408,10 @@ data-ad-height = "100"></ins>
       <summary class="rh-acc-summary"><h2 id="howH">사용 방법</h2></summary>
       <div class="rh-acc-body">
     <ol class="rh-static-steps">
-      <li><strong>리뷰를 붙여넣어요.</strong> 배달앱 사장님 화면에서 받은 리뷰를 복사해 붙여넣어 주세요. 스크린샷만 있다면 아이폰은 글자를 길게 눌러, 갤럭시는 '텍스트 추출'로 글자를 복사할 수 있어요.</li>
-      <li><strong>리뷰 정보를 확인해요.</strong> 어느 플랫폼 리뷰인지, 별점이 몇 점인지 고르고 가게 이름을 적어 주세요. 고객 닉네임이나 전화번호가 보이면 지운 뒤 진행하는 게 좋아요.</li>
-      <li><strong>분석 결과를 봐요.</strong> 리뷰 유형과 신고 대상 여부(참고), 확인해 볼 점, 관련 플랫폼 정책의 시행일을 함께 보여 드려요. 유형이 맞지 않으면 직접 바꿀 수 있고, 바꾸면 안내와 답변 초안도 함께 바뀌어요.</li>
-      <li><strong>답변 초안을 복사해요.</strong> 정중하게·간결하게·진정성 있게 세 가지 말투 중 하나를 고르고, 노란 빈칸을 가게 상황에 맞게 채운 뒤 복사해서 사장님 앱의 답글 칸에 붙여넣으세요.</li>
+      <li><strong>리뷰를 넣어요.</strong> 배달앱 사장님 화면에서 받은 리뷰를 길게 눌러 복사한 뒤 '붙여넣기'를 누르세요. 스크린샷만 있다면 '캡쳐 사진으로 읽기'로 글자를 읽을 수 있고, 글 없이 별점만 남긴 리뷰는 '글 없이 별점만 남긴 리뷰예요'를 누르세요. 어느 앱 리뷰인지와 별점을 고른 뒤 '분석하기'를 누르세요. 고객 닉네임이나 전화번호가 보이면 지운 뒤 분석하는 게 좋아요.</li>
+      <li><strong>답글을 골라요.</strong> 맨 위에 리뷰 유형과 신고 대상 여부(참고)가 나오고, '자세히'를 누르면 확인해 볼 점과 관련 플랫폼 정책을 볼 수 있어요. 유형이 맞지 않으면 유형 표시를 눌러 바꾸세요. 말투를 고르고(이물질 리뷰는 정중하게·진정성 있게 두 가지), '다른 문안 보기'로 다른 문장을 볼 수 있어요. 노란 빈칸을 눌러 가게 상황에 맞게 채우고, 필요하면 '직접 고치기'로 답글 전체를 고쳐 쓰세요.</li>
+      <li><strong>복사해서 붙여요.</strong> '답변 복사하기'를 누른 뒤 사장님 앱의 답글 칸에 붙여넣으세요. 답글 아래 점검 줄이 전화번호, 리뷰 삭제를 조건으로 한 보상 약속, 단정하는 표현, 앱별 글자 수 초과를 미리 알려 드려요.</li>
+      <li><strong>가게 설정을 해 두면 편해요.</strong> 가게 이름·맺음말·대표 메뉴·이모티콘을 정해 두면 답글에 자동으로 들어가요. 가게 설정은 이 휴대폰 브라우저에만 저장돼요.</li>
       <li><strong>필요하면 신고 전 체크리스트를 봐요.</strong> 게시중단 요청을 생각하고 있다면 체크리스트로 요건을 먼저 확인하고, 공식 안내에서 접수 방법을 확인하세요.</li>
     </ol>
       </div>
@@ -441,7 +448,7 @@ data-ad-height = "100"></ins>
     <details class="rh-acc">
       <summary class="rh-acc-summary"><h2 id="routeH">공식 신고 경로 안내</h2></summary>
       <div class="rh-acc-body">
-    <p>배달앱 리뷰의 게시중단 요청은 정보통신망법 제44조의2에 근거해요. 사생활 침해·명예훼손 등 권리를 침해받은 사람이 소명하며 삭제를 요청하면, 플랫폼은 삭제하거나 최대 30일 동안 임시조치(게시중단)를 할 수 있고, 작성자에게 알리고 이의를 받아요. 아래는 각 플랫폼 정책의 요점이에요. 정책별 확인일은 결과 화면의 '관련 플랫폼 정책 → 자세히 보기'(PC는 오른쪽 '공식 안내 바로가기')에서 볼 수 있어요.</p>
+    <p>배달앱 리뷰의 게시중단 요청은 정보통신망법 제44조의2에 근거해요. 사생활 침해·명예훼손 등 권리를 침해받은 사람이 소명하며 삭제를 요청하면, 플랫폼은 삭제하거나 최대 30일 동안 임시조치(게시중단)를 할 수 있고, 작성자에게 알리고 이의를 받아요. 아래는 각 플랫폼 정책의 요점이에요. 정책별 확인일은 답변 화면 '자세히'의 '관련 플랫폼 정책 → 자세히 보기'(PC는 오른쪽 '공식 안내 바로가기')에서 볼 수 있어요.</p>
     <h3>배달의민족</h3>
     <p>리뷰운영정책(2024-10-08 시행안) 기준이에요. 게시중단 요청을 하려면 권리침해 당사자임을 밝히고, 어떤 권리가 침해되었는지 구체적으로 소명하고, 권리침해에 해당하는 표현을 요청서 양식에 적어야 해요(제8조). 글·사진이 없는 리뷰, 기호만 있는 리뷰, 별점만 있는 리뷰, 게시중단 뒤 재게시된 리뷰는 원칙적으로 대상이 아니지만, 권리 침해를 충분히 소명하면 조치할 수 있다고 적고 있어요(제9조). 정책 원문은 배민 앱 안의 '리뷰운영정책'에서 볼 수 있고, 접수 경로는 정책 원문에 적혀 있지 않아요. 정확한 내용은 공식 안내에서 확인하세요.</p>
     <h3>쿠팡이츠</h3>
@@ -462,7 +469,7 @@ data-ad-height = "100"></ins>
     <div class="rh-faq"><h3 class="rh-faq-q">신고하면 리뷰가 바로 삭제되나요?</h3><p>바로 삭제되지는 않아요. 배달의민족·쿠팡이츠·요기요 정책은 정보통신망법 제44조의2에 따른 게시중단(임시조치) 요청을 받으면 최대 30일 동안 리뷰를 가리는 방식을 기본으로 두고 있어요. 작성자에게 알리고 이의를 받으며, 이의가 있으면 다시 게시될 수 있어요. 정확한 내용은 각 플랫폼 공식 안내에서 확인하세요.</p></div>
     <div class="rh-faq"><h3 class="rh-faq-q">별점만 있는 리뷰도 신고할 수 있나요?</h3><p>세 배달앱 정책 모두 별점만 있는 리뷰는 게시중단 요청 대상에서 제외한다고 적고 있어요. 배달의민족은 원칙적으로 제외하되 권리 침해를 충분히 소명하면 조치할 수 있다고 하고, 쿠팡이츠는 조치하지 않는다고, 요기요는 조치하지 않을 수 있다고 적고 있어요.</p></div>
     <div class="rh-faq"><h3 class="rh-faq-q">이 도구가 신고 대상인지 확정해 주나요?</h3><p>아니요. 이 도구는 실제 주문 내역을 알 수 없어서 리뷰 내용이 사실인지 판단하지 않아요. 리뷰 글에 담긴 표현으로 유형을 나누고, 확인해 볼 점과 공식 신고 경로를 참고용으로 안내해요. 최종 판단은 각 플랫폼 정책에 따라요.</p></div>
-    <div class="rh-faq"><h3 class="rh-faq-q">입력한 리뷰 글은 저장되나요?</h3><p>저장하지 않아요. 리뷰 글·가게 이름·빈칸에 적은 내용은 이 화면 안에서만 쓰이고 서버로 보내지 않으며, 브라우저 저장소에도 남기지 않아요. 새로고침하면 모두 지워져요. 캡쳐 이미지에서 글자를 읽을 때는 글자 읽기 프로그램이 브라우저에 저장될 수 있지만, 사진과 읽은 글자는 저장하지도 밖으로 보내지도 않아요.</p></div>
+    <div class="rh-faq"><h3 class="rh-faq-q">입력한 리뷰 글은 저장되나요?</h3><p>가게 설정(가게 이름·맺음말·대표 메뉴·쓰지 않을 말·이모티콘·자주 쓰는 앱·말투)만 이 휴대폰 브라우저에 저장돼요. 리뷰 글·빈칸에 적은 내용·캡쳐 사진은 저장하지도 보내지도 않아요. 캡쳐 사진에서 글자를 읽을 때는 글자 읽기 프로그램이 브라우저에 저장될 수 있어요.</p></div>
     <div class="rh-faq"><h3 class="rh-faq-q">어느 플랫폼을 지원하나요?</h3><p>배달의민족·쿠팡이츠·요기요 세 배달앱의 리뷰운영정책을 기준으로 안내해요. 네이버 플레이스 리뷰는 공식 원문을 아직 확인하지 못해 확인 중인 정보로만 안내해요.</p></div>
     <div class="rh-faq"><h3 class="rh-faq-q">답변 초안은 그대로 붙여넣어도 되나요?</h3><p>노란 빈칸을 가게 상황에 맞게 채운 뒤 쓰시는 게 좋아요. 사실과 다른 사과나 고객을 탓하는 표현은 피하고, 고객 이름·주소·전화번호는 답글에 쓰지 마세요. 보상·환불은 실제로 가능한 범위만 적어 주세요.</p></div>
       </div>
@@ -471,7 +478,7 @@ data-ad-height = "100"></ins>
 </div>
 
 <footer class="app-footer">
-  <p>리뷰 글·가게 이름·빈칸에 적은 내용은 서버로 전송되지 않고 저장되지도 않아요. 새로고침하면 지워져요.</p>
+  <p>가게 설정(가게 이름·맺음말·대표 메뉴·쓰지 않을 말·이모티콘·자주 쓰는 앱·말투)만 이 휴대폰 브라우저에 저장돼요. 리뷰 글·빈칸에 적은 내용·캡쳐 사진은 저장하지도 보내지도 않아요.</p>
   <p>본 결과는 참고용 안내이며 법률 자문이 아닙니다. 최종 판단은 각 플랫폼 정책에 따라요.</p>
 </footer>
 
@@ -490,6 +497,6 @@ data-ad-height = "100"></ins>
   </div>
 </footer>
 
-<script type="module" src="app.js?v=20261223"></script>
+<script type="module" src="app.js?v=20261223b"></script>
 </body>
 </html>

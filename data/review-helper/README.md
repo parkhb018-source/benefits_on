@@ -39,6 +39,8 @@
 | `policy.verification` | 확인 방법: `official_pdf` · `official_web` · `app_capture` · `secondary`(기사·블로그) |
 | `policy.confidence` | `high`(공식 원문 확인) · `medium` · `low`(2차 자료만) |
 | `policy.officialUrl / officialUrlNote` | 공식 링크가 있으면 링크, 없으면(배민) 안내 문구를 표시 |
+| `replyLimit` | 사장님 답글 글자 수 한도 `{chars, basis, sourceUrl, verifiedDate, confidence}`. 답변 화면의 글자 수 막대·초과 점검에 쓴다(공백·줄바꿈 1자, 이모티콘 2자). 네이버·기타도 `naver_place` 값 |
+| `replyRules` | 답글 규칙 한 줄 `[{text, sourceUrl}]`. 첫 화면에서 앱을 고르면 첫 번째 줄을 보여 준다. 없으면 빈 배열 |
 | `request.channels` | 신청 경로(전화·이메일 등). `verifiedOfficial`이 `false`이면 2차 자료 기준 |
 | `request.requirements` | 신청 요건. 항목마다 근거 조항(`article`) 포함 |
 | `request.notAccepted.strength` | 조치 제외 사유의 세기: `mandatory`(조치하지 않습니다) · `principle`(원칙적으로, 예외 있음) · `may`(않을 수 있습니다) |
@@ -126,7 +128,7 @@
 
 | 화면 | 읽는 데이터 |
 |---|---|
-| 확인 화면 | `platforms.json`의 플랫폼 이름 목록 |
+| 첫 화면(리뷰를 넣은 뒤) | `platforms.json`의 플랫폼 이름 목록, `replyRules` 한 줄 |
 | 분석 결과 | `types.json`에서 유형을 찾아 제목·신고 문구·이유·확인할 점 표시 |
 | 관련 플랫폼 정책 | 선택한 플랫폼의 `policy.versionLabel`, `verifiedDate`, 공식 링크 |
 | 답변 초안 | `templates.json`에서 유형·말투에 맞는 템플릿, `types.json`의 `replyBanner` |

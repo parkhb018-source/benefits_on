@@ -15,12 +15,13 @@ export const DATA_FILES = {
   abuse: { file: 'abuse-words.json', schema: 1 },
 };
 
-// 확인 화면 플랫폼 칩 순서와 칩 이름(PRD 3절 2번). 네이버는 칩에서만 '네이버·기타'로 줄여 쓴다.
+// 첫 화면·가게 설정의 앱 그림 칸 순서. label 은 그림 칸 이름(네이버는 '네이버·기타'), short 는 글자 수 막대·복사 안내에 쓰는 짧은 이름.
+// 그림은 배달수수료 계산기 아이콘을 경로로 그대로 쓴다(복사하지 않음). 네이버·기타 칸은 그림 없이 초록 네모 + 위치 아이콘.
 export const PLATFORM_CHIPS = [
-  { id: 'baemin', label: '배달의민족' },
-  { id: 'coupangeats', label: '쿠팡이츠' },
-  { id: 'yogiyo', label: '요기요' },
-  { id: 'naver_place', label: '네이버·기타' },
+  { id: 'baemin', label: '배달의민족', short: '배민', icon: '/pages/tools/delivery-fee-calc/icons/baemin.png' },
+  { id: 'coupangeats', label: '쿠팡이츠', short: '쿠팡이츠', icon: '/pages/tools/delivery-fee-calc/icons/coupangeats.png' },
+  { id: 'yogiyo', label: '요기요', short: '요기요', icon: '/pages/tools/delivery-fee-calc/icons/yogiyo.png' },
+  { id: 'naver_place', label: '네이버·기타', short: '네이버', icon: null },
 ];
 export const DEFAULT_PLATFORM = 'baemin';
 export const DEFAULT_TONE = 'polite';
