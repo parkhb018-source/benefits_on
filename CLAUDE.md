@@ -69,6 +69,9 @@ gov24 원문(CSV·JSON)이 실제로 갱신됐을 때만 쓰는 것이고, 그 �
 - 홈, 메뉴 페이지, 모음 페이지(정리글·계산기), 소개·문의·개인정보처리방침 페이지에는 넣지 않는다.
 - 소개·문의·개인정보 페이지에는 애드핏도 넣지 않는다.
 - 광고를 `display:none`으로 숨겨 두지 않는다. 안 쓸 광고는 코드를 지운다.
+- 공통 `style.css`를 쓰지 않는 도구 페이지에 광고를 넣을 때는 빈 광고를 접는 규칙
+  (`ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }`,
+  `div:has(> ins.adsbygoogle[data-ad-status="unfilled"]) { display: none; }`)을 그 페이지 CSS에도 넣는다.
 
 ## 정책 카드 링크 · 복사형(C등급) 페이지 링크 금지
 
