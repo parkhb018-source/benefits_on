@@ -818,31 +818,30 @@ function renderPolicyNoteBlock(paragraphs) {
     '</div>';
 }
 
-/* A등급 정책 상세 페이지의 광고 블록: 기존 애드센스(in-article) + 신규 애드핏(동적 삽입).
-   애드핏은 홈(index.html)·카테고리 페이지(pages/youth.html 등)와 동일하게
-   .adfit-slot 빈 div + adfit.js 스크립트 태그 방식(하드코딩 <ins> 아님). */
+/* A등급 정책 상세 페이지의 광고 블록 두 개.
+   - POLICY_ADSENSE(본문 "어떻게 신청하나요" h2 바로 앞): 애드센스 in-article. 위아래 글과 40px 띄운다.
+   - POLICY_AD(본문 끝): 애드핏만. 홈(index.html)·카테고리 페이지와 동일하게
+     .adfit-slot 빈 div + adfit.js 스크립트 태그 방식(하드코딩 <ins> 아님). */
 const ADSENSE_IN_ARTICLE_BLOCK =
-  '<ins class="adsbygoogle"\n' +
-  '                 style="display:block; text-align:center;"\n' +
-  '                 data-ad-layout="in-article"\n' +
-  '                 data-ad-format="fluid"\n' +
-  '                 data-ad-client="ca-pub-4871058922328451"\n' +
-  '                 data-ad-slot="2985171819"></ins>\n' +
-  '            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>';
+  '<div style="margin:40px 0;text-align:center;">\n' +
+  '              <ins class="adsbygoogle"\n' +
+  '                   style="display:block; text-align:center;"\n' +
+  '                   data-ad-layout="in-article"\n' +
+  '                   data-ad-format="fluid"\n' +
+  '                   data-ad-client="ca-pub-4871058922328451"\n' +
+  '                   data-ad-slot="2985171819"></ins>\n' +
+  '              <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>\n' +
+  '            </div>';
 const ADFIT_SLOT_BLOCK =
   '<div class="adfit-slot"></div>\n' +
   '            <script src="/assets/js/adfit.js?v=20260914"></script>';
 
-function renderPolicyAdBlock() {
-  return ADSENSE_IN_ARTICLE_BLOCK + '\n            ' + ADFIT_SLOT_BLOCK;
-}
-
-/* <head> 의 애드센스 라이브러리 스크립트. POLICY_AD(본문 <ins>)와 짝을 이룬다 — 이게 없으면
+/* <head> 의 애드센스 라이브러리 스크립트. POLICY_ADSENSE(본문 <ins>)와 짝을 이룬다 — 이게 없으면
    본문의 <ins class="adsbygoogle"> 가 렌더되지 않는다. */
 const ADSENSE_HEAD_SCRIPT =
   '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4871058922328451" crossorigin="anonymous"></script>';
 
-/* pages/policy-*.html 164개를 순회하며 POLICY_NOTE/POLICY_AD 마커 사이를 채우고
+/* pages/policy-*.html 164개를 순회하며 POLICY_NOTE/POLICY_ADSENSE/POLICY_AD 마커 사이를 채우고
    robots 메타를 등급에 맞게 써넣는다. "쓰기"가 끝난 뒤 validatePolicyDetailPages() /
    validateSitemapGrades() 가 그대로 결과를 검증한다.
    ★ CSV/gov24 등 저장소 밖 소스에 의존하지 않는다 — 오직 policy-notes.json 과
@@ -852,6 +851,7 @@ function renderPolicyPages(report) {
   if (!fs.existsSync(PAGES_DIR)) return [];
   const files = fs.readdirSync(PAGES_DIR).filter((f) => /^policy-.+\.html$/.test(f)).sort();
   const missingNote = [];
+  const missingAdsense = [];
   const missingAd = [];
   const missingAdsenseHead = [];
   const pageIds = [];
@@ -870,13 +870,18 @@ function renderPolicyPages(report) {
     if (afterNote === null) { missingNote.push(f); return; }
     work = afterNote;
 
-    const adInner = isA ? renderPolicyAdBlock() : '';
+    const adsenseInner = isA ? ADSENSE_IN_ARTICLE_BLOCK : '';
+    const afterAdsense = replaceBetweenMarkers(work, 'POLICY_ADSENSE', adsenseInner ? '            ' + adsenseInner : '');
+    if (afterAdsense === null) { missingAdsense.push(f); return; }
+    work = afterAdsense;
+
+    const adInner = isA ? ADFIT_SLOT_BLOCK : '';
     const afterAd = replaceBetweenMarkers(work, 'POLICY_AD', adInner ? '            ' + adInner : '');
     if (afterAd === null) { missingAd.push(f); return; }
     work = afterAd;
 
     // <head> 의 애드센스 라이브러리 스크립트(adsbygoogle.js)도 등급에 따라 있어야/없어야 한다.
-    // POLICY_AD 마커(본문 광고 단위)만 채우고 이 태그를 빼먹으면, 본문의 <ins class="adsbygoogle">
+    // POLICY_ADSENSE 마커(본문 광고 단위)만 채우고 이 태그를 빼먹으면, 본문의 <ins class="adsbygoogle">
     // 가 라이브러리 없이 렌더돼 광고가 실제로는 뜨지 않는다.
     const adsenseHeadInner = isA ? ADSENSE_HEAD_SCRIPT : '';
     const afterAdsenseHead = replaceBetweenMarkers(work, 'POLICY_ADSENSE_HEAD', adsenseHeadInner ? '  ' + adsenseHeadInner : '');
@@ -890,9 +895,10 @@ function renderPolicyPages(report) {
     writeIfChanged(file, nextText, report);
   });
 
-  if (missingNote.length || missingAd.length || missingAdsenseHead.length) {
+  if (missingNote.length || missingAdsense.length || missingAd.length || missingAdsenseHead.length) {
     const parts = [];
     if (missingNote.length) parts.push('POLICY_NOTE 마커 없음 (' + missingNote.length + '건):\n  - ' + missingNote.join('\n  - '));
+    if (missingAdsense.length) parts.push('POLICY_ADSENSE 마커 없음 (' + missingAdsense.length + '건):\n  - ' + missingAdsense.join('\n  - '));
     if (missingAd.length) parts.push('POLICY_AD 마커 없음 (' + missingAd.length + '건):\n  - ' + missingAd.join('\n  - '));
     if (missingAdsenseHead.length) parts.push('POLICY_ADSENSE_HEAD 마커 없음 (' + missingAdsenseHead.length + '건):\n  - ' + missingAdsenseHead.join('\n  - '));
     fail(parts.join('\n'));
@@ -1880,8 +1886,8 @@ function main() {
   }
 
   // 정책 상세 페이지(pages/policy-*.html) 등급 반영 — "쓰기"가 먼저다.
-  // A등급(=data/policy-notes.json 에 해설이 있는 서비스ID)이면 POLICY_NOTE/POLICY_AD 마커를
-  // 채우고 robots 를 index,follow 로, 아니면 두 마커를 비우고 noindex,follow 로 쓴다.
+  // A등급(=data/policy-notes.json 에 해설이 있는 서비스ID)이면 POLICY_NOTE/POLICY_ADSENSE/POLICY_AD 마커를
+  // 채우고 robots 를 index,follow 로, 아니면 마커를 비우고 noindex,follow 로 쓴다.
   // CSV/gov24 등 저장소 밖 소스에 의존하지 않는다(generate-policy-pages.js 를 실행할 필요 없음).
   const policyPageIds = renderPolicyPages(report);
 

@@ -13,8 +13,8 @@
  *
  * 정책 해설(.policy-note) 렌더링 · robots(A/C 등급) 판정 · 광고(애드센스/애드핏) 삽입 ·
  * sitemap.xml 정책 URL 동기화는 이제 이 스크립트가 하지 않는다 — 전부 scripts/build-pages.js
- * 가 담당한다(POLICY_NOTE/POLICY_AD/POLICY_ADSENSE_HEAD 마커 기반). 이 스크립트는 항상
- * C등급 기본값(noindex, 마커 3종 전부 빈 채로)으로만 페이지를 만든다.
+ * 가 담당한다(POLICY_NOTE/POLICY_ADSENSE/POLICY_AD/POLICY_ADSENSE_HEAD 마커 기반). 이 스크립트는 항상
+ * C등급 기본값(noindex, 마커 4종 전부 빈 채로)으로만 페이지를 만든다.
  *
  * 소스 데이터(로컬 절대경로, 저장소 밖):
  *   E:\사업\Pixel Vibe\수익화 웹사이트01\Claude outputs\상세페이지_생성목록_244.csv
@@ -462,6 +462,10 @@ function renderPage(row, detail, cond) {
             <p>${textToHtml(content)}</p>
             ${supportType ? '<p><strong>지원유형:</strong> ' + esc(supportType) + '</p>' : ''}
 
+            <!-- AUTOGEN:POLICY_ADSENSE:START -->
+
+            <!-- AUTOGEN:POLICY_ADSENSE:END -->
+
             <h2>어떻게 신청하나요</h2>
             <p>${textToHtml(method)}</p>
             ${deadline ? '<p><strong>신청기한:</strong> ' + textToHtml(deadline) + '</p>' : ''}
@@ -563,7 +567,7 @@ function main() {
   console.log('policies.json detailUrl 갱신:', updated, '건');
 
   console.log('\n다음: node scripts/build-pages.js 를 실행해 data/policy-notes.json 기준으로');
-  console.log('A등급 마커(POLICY_NOTE/POLICY_AD/POLICY_ADSENSE_HEAD)·robots·sitemap 을 채운다.');
+  console.log('A등급 마커(POLICY_NOTE/POLICY_ADSENSE/POLICY_AD/POLICY_ADSENSE_HEAD)·robots·sitemap 을 채운다.');
 }
 
 main();

@@ -52,7 +52,8 @@
 3. `node scripts/build-pages.js`를 실행한다.
 4. 끝. 해설 렌더링·`robots` 메타·애드센스/애드핏 광고·sitemap 등록을 모두
    `build-pages.js`가 `pages/policy-*.html`에 이미 심어둔 `AUTOGEN:POLICY_NOTE` /
-   `AUTOGEN:POLICY_AD` / `AUTOGEN:POLICY_ADSENSE_HEAD` 마커 사이에 채워 넣습니다.
+   `AUTOGEN:POLICY_ADSENSE`(애드센스, "어떻게 신청하나요" h2 바로 앞) / `AUTOGEN:POLICY_AD`(애드핏만, 본문 끝) /
+   `AUTOGEN:POLICY_ADSENSE_HEAD` 마커 사이에 채워 넣습니다.
 
 A등급 승격은 policy-notes.json에 새 키를 추가하는 방식으로만 한다. 기존 키의 이름을 바꾸지 않는다.
 
@@ -60,6 +61,14 @@ A등급 승격은 policy-notes.json에 새 키를 추가하는 방식으로만 �
 gov24 원문(CSV·JSON)이 실제로 갱신됐을 때만 쓰는 것이고, 그 소스가 낡은 상태로 돌리면
 164개 페이지 전체가 그 시점 내용으로 되감깁니다. 자세한 내용은 두 스크립트 상단 주석을
 참고하세요.
+
+## 애드센스 광고 자리 규칙
+
+- 한 페이지에 애드센스 광고는 1개. 링크·버튼과는 150px 이상 띄운다(광고는 `<div style="margin:40px 0;text-align:center;">`로 감싼다).
+- 새 정리글은 `.article-body`의 두 번째 `<h2>` 바로 앞에 넣는다. 그 가까이에 링크가 있으면 다음 `<h2>` 앞.
+- 홈, 메뉴 페이지, 모음 페이지(정리글·계산기), 소개·문의·개인정보처리방침 페이지에는 넣지 않는다.
+- 소개·문의·개인정보 페이지에는 애드핏도 넣지 않는다.
+- 광고를 `display:none`으로 숨겨 두지 않는다. 안 쓸 광고는 코드를 지운다.
 
 ## 정책 카드 링크 · 복사형(C등급) 페이지 링크 금지
 
