@@ -11,7 +11,7 @@ export const DATA_FILES = {
   platforms: { file: 'platforms.json', schema: 1 },
   checklist: { file: 'checklist.json', schema: 1 },
   types: { file: 'types.json', schema: 1 },
-  templates: { file: 'templates.json', schema: 1 },
+  templates: { file: 'templates.json', schema: 2 },
   abuse: { file: 'abuse-words.json', schema: 1 },
 };
 

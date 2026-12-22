@@ -72,30 +72,29 @@ test('서술격 "였" — 받침 있으면 이었, 없으면 였, 한글 아니�
   assert.equal(fix('[확인 결과]이고, ', { '[확인 결과]': '포장 누락' }), '[확인 결과]이고, ', '이고 는 변경 없음');
 });
 
-test('템플릿의 "였" 4곳 — 값에 맞게 바뀜', () => {
+test('템플릿의 "였" 12곳 — 값에 맞게 바뀜', () => {
   const tpl = JSON.parse(readFileSync(new URL('../../data/review-helper/templates.json', import.meta.url), 'utf8'));
   const spots = [];
-  for (const t of tpl.templates) for (const tone of ['polite', 'short', 'sincere']) if (/\[확인 결과\]였/.test(t[tone])) spots.push(t[tone]);
-  assert.equal(spots.length, 4);
+  for (const t of tpl.templates) for (const tone of ['polite', 'short', 'sincere']) for (const s of t[tone]) if (/\[확인 결과\]였/.test(s)) spots.push(s);
+  assert.equal(spots.length, 12);
   for (const s of spots) {
     assert.match(fillTemplate(s, { '[확인 결과]': '포장 단계 누락' }), /포장 단계 누락이었/);
     assert.match(fillTemplate(s, { '[확인 결과]': '정상 출고 처리' }), /정상 출고 처리였/);
   }
 });
 
-test('45개 템플릿 × 대표 값 2종 — 예외 없음, 빈칸 수 그대로', () => {
+test('133개 문안 × 대표 값 2종 — 예외 없음, 빈칸 수 그대로', () => {
   const tpl = JSON.parse(readFileSync(new URL('../../data/review-helper/templates.json', import.meta.url), 'utf8'));
   const sets = {
     받침있음: { '[가게 이름]': '행복식당', '[메뉴명]': '김치찌개 정식', '[지연 사유]': '주문이 몰린 시간', '[개선 내용]': '출고 전 확인', '[확인 결과]': '주문서 확인 결과 누락', '[조치 내용]': '재조리 후 재전송', '[연락 방법]': '가게 전화', '[아쉬운 점]': '국물 양' },
     받침없음: { '[가게 이름]': '엄마손분식', '[메뉴명]': '떡볶이', '[지연 사유]': '배차 지연', '[개선 내용]': '포장 확인 절차 추가', '[확인 결과]': '포장 단계 누락', '[조치 내용]': '부분 환불', '[연락 방법]': '플랫폼 고객센터', '[아쉬운 점]': '양이 적은 부분' },
   };
   let n = 0;
-  for (const t of tpl.templates) for (const tone of ['polite', 'short', 'sincere']) for (const v of Object.values(sets)) {
-    const raw = t[tone];
+  for (const t of tpl.templates) for (const tone of ['polite', 'short', 'sincere']) for (const raw of t[tone]) for (const v of Object.values(sets)) {
     const out = resolveJosa(raw, v);
     assert.equal((out.match(/\[[^\]]+\]/g) || []).length, (raw.match(/\[[^\]]+\]/g) || []).length);
     assert.ok(!/\[[^\]]+\]\((으\)로|를\)|는\)|가\))/.test(out), '한글 값에는 중립 표기가 나오지 않음');
     n++;
   }
-  assert.equal(n, 90);
+  assert.equal(n, 266);
 });

@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { createAbuseChecker } from '../../pages/tools/review-helper/js/abuse.js';
 import { createClassifier } from '../../pages/tools/review-helper/js/classify.js';
 import { normalizeForMatch } from '../../pages/tools/review-helper/js/normalize.js';
-import { listBlanks, splitTemplate, fillTemplate, countBlanksLeft } from '../../pages/tools/review-helper/js/fill.js';
+import { listBlanks, splitTemplate, fillTemplate, countBlanksLeft, EMOJI_TOKEN, visibleTones, effectiveTone, templateText } from '../../pages/tools/review-helper/js/fill.js';
 import { policyFlags } from '../../pages/tools/review-helper/js/policy.js';
 
 const load = (n) => JSON.parse(readFileSync(new URL(`../../data/review-helper/${n}`, import.meta.url), 'utf8'));
@@ -139,9 +139,34 @@ test('빈칸 — 찾기·채우기·남은 수', () => {
 test('모든 템플릿의 빈칸이 templates.json blanks 목록 안에 있다', () => {
   const tpl = load('templates.json');
   const known = new Set(tpl.blanks.map((b) => b.token));
-  for (const t of tpl.templates) for (const tone of ['polite', 'short', 'sincere']) {
-    for (const tok of listBlanks(t[tone])) assert.ok(known.has(tok), `${t.typeId}/${tone} ${tok}`);
+  for (const t of tpl.templates) for (const tone of ['polite', 'short', 'sincere']) for (const s of t[tone]) {
+    for (const tok of listBlanks(s)) assert.ok(known.has(tok), `${t.typeId}/${tone} ${tok}`);
   }
+});
+
+test('[이모티콘] — 꺼짐이면 마침표, 빈칸으로 세지 않음', () => {
+  const tpl = load('templates.json');
+  assert.equal(EMOJI_TOKEN, tpl.emoji.token);
+  const s = templateText(tpl, 'T14', 'polite');
+  assert.ok(s.includes(EMOJI_TOKEN));
+  assert.ok(!listBlanks(s).includes(EMOJI_TOKEN), '입력칸을 만들지 않음');
+  const v = { '[가게 이름]': '행복분식', '[메뉴명]': '떡볶이', [tpl.emoji.token]: tpl.emoji.whenOff };
+  assert.equal(countBlanksLeft(s, v), 0);
+  assert.equal(countBlanksLeft(s, {}), 2, '[가게 이름]·[메뉴명]만 셈(이모티콘 제외)');
+  const out = fillTemplate(s, v);
+  assert.equal(out, splitTemplate(s, v).map((x) => x.text).join(''), '미리보기 = 복사');
+  assert.ok(out.includes('정말 기쁩니다. 좋은 후기'), out);
+  assert.ok(!out.includes(EMOJI_TOKEN));
+});
+
+test('hiddenTones — T06 에서 간결하게 숨김, 골라 뒀으면 정중하게', () => {
+  const tpl = load('templates.json');
+  assert.deepEqual(visibleTones(tpl, 'T06').map((t) => t.id), ['polite', 'sincere']);
+  assert.deepEqual(visibleTones(tpl, 'T01').map((t) => t.id), ['polite', 'short', 'sincere']);
+  assert.equal(effectiveTone(tpl, 'T06', 'short'), 'polite');
+  assert.equal(effectiveTone(tpl, 'T06', 'sincere'), 'sincere');
+  assert.equal(effectiveTone(tpl, 'T01', 'short'), 'short');
+  assert.equal(templateText(tpl, 'T06', effectiveTone(tpl, 'T06', 'short')), tpl.templates.find((t) => t.typeId === 'T06').polite[0]);
 });
 
 test('정책 표시 — 확인 중·확인일 경과', () => {

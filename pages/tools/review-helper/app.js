@@ -5,14 +5,14 @@
 
 import {
   TOOL_ID, HUB_URL, PLATFORM_CHIPS, DEFAULT_PLATFORM, DEFAULT_TONE, DESKTOP_MIN_WIDTH, OCR_ENABLED,
-} from './js/config.js?v=20261007';
-import { loadData } from './js/data.js?v=20261007';
-import { createAbuseChecker } from './js/abuse.js?v=20261007';
-import { createClassifier } from './js/classify.js?v=20261007';
-import { listBlanks, splitTemplate, fillTemplate, countBlanksLeft } from './js/fill.js?v=20261007';
-import { policyFlags } from './js/policy.js?v=20261007';
-import { shouldShowChecklist } from './js/report-gate.js?v=20261007';
-import { prepareOcr, recognizeImage, terminateOcr, isOcrBusy } from './js/ocr.js?v=20261007';
+} from './js/config.js?v=20261223';
+import { loadData } from './js/data.js?v=20261223';
+import { createAbuseChecker } from './js/abuse.js?v=20261223';
+import { createClassifier } from './js/classify.js?v=20261223';
+import { listBlanks, splitTemplate, fillTemplate, countBlanksLeft, visibleTones, effectiveTone, templateText } from './js/fill.js?v=20261223';
+import { policyFlags } from './js/policy.js?v=20261223';
+import { shouldShowChecklist } from './js/report-gate.js?v=20261223';
+import { prepareOcr, recognizeImage, terminateOcr, isOcrBusy } from './js/ocr.js?v=20261223';
 
 const SAMPLE_REVIEW = '배달이 너무 늦게 와서 음식이 다 식었어요. 다시는 안 시킬 것 같아요.';
 const MSG_CHECKING = '아직 확인 중인 정보예요. 공식 안내를 꼭 확인하세요.';
@@ -83,10 +83,9 @@ const show = (id, on) => { $(id).hidden = !on; };
 // ===== 데이터 조회 =====
 const typeById = (id) => DATA.types.types.find((t) => t.id === id);
 const platformById = (id) => DATA.platforms.platforms.find((p) => p.id === id);
-const templateFor = (typeId, tone) => {
-  const t = DATA.templates.templates.find((x) => x.typeId === typeId);
-  return t ? t[tone] : '';
-};
+// 지금 보여 줄 말투 — 유형에서 숨긴 말투(hiddenTones)를 골라 뒀으면 '정중하게'로. state.tone 은 그대로 둔다.
+const currentTone = () => effectiveTone(DATA.templates, state.type, state.tone);
+const currentTemplate = () => (state.type ? templateText(DATA.templates, state.type, currentTone()) : '');
 
 // 욕설·모욕이 감지되면 '신고대상은 아닙니다' 계열 문구를 쓰지 않는다(types.json displayRules 1, PRD §10-3).
 function statusFor(type) {
@@ -342,6 +341,8 @@ function openRouteGuide() {
 function blankValues() {
   const values = { ...state.blanks };
   for (const b of DATA.templates.blanks) if (b.autoFill === 'shopNameInput') values[b.token] = state.shopName;
+  // 이모티콘 설정이 아직 없어 '꺼짐' — [이모티콘] 자리는 마침표(emoji.whenOff)
+  values[DATA.templates.emoji.token] = DATA.templates.emoji.whenOff;
   return values;
 }
 
@@ -352,8 +353,9 @@ function renderReply(rebuildInputs) {
     type: 'button', class: 'rh-chip rh-chip--pill', 'data-type': t.id,
     'aria-pressed': String(state.type === t.id), text: t.shortLabel,
   })));
-  $('replyToneChips').replaceChildren(...DATA.templates.tones.map((t) => h('button', {
-    type: 'button', class: 'rh-chip', 'data-tone': t.id, 'aria-pressed': String(state.tone === t.id), text: t.label,
+  const tone = currentTone();
+  $('replyToneChips').replaceChildren(...visibleTones(DATA.templates, state.type).map((t) => h('button', {
+    type: 'button', class: 'rh-chip', 'data-tone': t.id, 'aria-pressed': String(tone === t.id), text: t.label,
   })));
   $('replyBanner').textContent = type ? type.replyBanner : '가운데에서 리뷰 유형을 고르면 답변 초안이 나와요.';
   $('replyBanner').classList.toggle('is-caution', !!(type && type.caution));
@@ -363,7 +365,7 @@ function renderReply(rebuildInputs) {
 }
 
 function buildBlankInputs() {
-  const tpl = state.type ? templateFor(state.type, state.tone) : '';
+  const tpl = currentTemplate();
   const values = blankValues();
   $('replyBlanks').replaceChildren(...listBlanks(tpl).map((token, i) => {
     const meta = DATA.templates.blanks.find((b) => b.token === token) || { name: token, meaning: '', example: '' };
@@ -383,7 +385,7 @@ function buildBlankInputs() {
 }
 
 function updatePreview() {
-  const tpl = state.type ? templateFor(state.type, state.tone) : '';
+  const tpl = currentTemplate();
   const values = blankValues();
   $('replyPreview').replaceChildren(...splitTemplate(tpl, values).map((s) => (s.blank ? h('mark', { text: s.text }) : document.createTextNode(s.text))));
   const left = countBlanksLeft(tpl, values);
@@ -394,7 +396,7 @@ function updatePreview() {
 
 async function copyReply() {
   if (!state.type) return;
-  const tpl = templateFor(state.type, state.tone);
+  const tpl = currentTemplate();
   const values = blankValues();
   const text = fillTemplate(tpl, values);
   let ok = false;
@@ -414,7 +416,7 @@ async function copyReply() {
   const btn = $('replyCopy');
   btn.textContent = ok ? '복사했어요' : '복사하지 못했어요. 미리보기 글을 직접 선택해 복사해 주세요.';
   setTimeout(() => { btn.textContent = '답변문 복사하기'; }, 2000);
-  if (ok) ev('review_helper_reply_copy', { type_id: state.type, tone: state.tone, blanks_left: countBlanksLeft(tpl, values) });
+  if (ok) ev('review_helper_reply_copy', { type_id: state.type, tone: currentTone(), blanks_left: countBlanksLeft(tpl, values) });
 }
 
 // ===== 초기화 =====
