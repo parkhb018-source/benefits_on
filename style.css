@@ -1776,7 +1776,7 @@ ul.article-list a:hover { color: var(--primary); text-decoration: underline; }
 .article-body ul.related-policy-list { list-style: none; margin: 0 0 8px; padding: 0; border-top: 1px solid var(--border); }
 .article-body ul.related-policy-list li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; margin: 0; padding: 12px 2px; border-bottom: 1px solid var(--border); }
 .article-body ul.related-policy-list a { flex: 1 1 260px; min-width: 0; color: var(--primary); font-weight: 600; word-break: keep-all; overflow-wrap: break-word; }
-.related-policy-deadline { flex-shrink: 0; font-size: 13px; color: var(--text-muted); }
+.related-policy-deadline { flex-shrink: 1; min-width: 0; overflow-wrap: break-word; font-size: 13px; color: var(--text-muted); }
 
 /* 업데이트 기록 — 사이트 관리(scope: site) 항목 표시 */
 .update-scope-site { display: inline-block; font-size: 12px; font-weight: 600; color: var(--text-muted); border: 1px solid var(--border); border-radius: 10px; padding: 0 8px; line-height: 1.6; vertical-align: 1px; }
