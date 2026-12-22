@@ -29,6 +29,13 @@ export function findPhones(text) {
   return out;
 }
 
+// 글에 있는 전화번호를 숫자만으로(031-123-4567 → 0311234567). 하이픈·점·공백 표기가 달라도 같은 번호로 본다.
+const digitsOf = (s) => s.replace(/\D/g, '');
+export function phoneDigits(text) {
+  const t = String(text || '');
+  return findPhones(t).map((r) => digitsOf(t.slice(r.start, r.end)));
+}
+
 // 전화번호 모양만 지운다. 지운 자리에 공백이 겹치면 하나로 줄인다.
 export function removePhones(text) {
   let t = String(text || '');
@@ -140,13 +147,23 @@ function findWords(t, words) {
   return out;
 }
 
-// text: 복사될 답글 그대로. opts: { banned: [쓰지 않을 말], limit: 글자 수 한도(없으면 null) }
+// 가게 번호 예외: [연락 방법]에 사장님이 넣은 번호(shopPhones, phoneDigits 결과)는 phone 으로 세지 않는다.
+//  · shopRanges 가 배열이면 그 빈칸 자리 안의 번호만 뺀다(다른 빈칸·문장에 있는 번호는 그대로 경고).
+//  · shopRanges 가 없으면(직접 고친 글) 글 어디에 있든 같은 번호면 뺀다.
+function shopPhoneFilter(t, opts) {
+  const shop = new Set(opts.shopPhones || []);
+  const ranges = Array.isArray(opts.shopRanges) ? opts.shopRanges : null;
+  return (r) => !(shop.has(digitsOf(t.slice(r.start, r.end)))
+    && (!ranges || ranges.some((s) => r.start >= s.start && r.end <= s.end)));
+}
+
+// text: 복사될 답글 그대로. opts: { banned: [쓰지 않을 말], limit: 글자 수 한도(없으면 null), shopPhones, shopRanges }
 // 돌려주는 값: { issues: [{ kind, start, end, word? }], count, limit, over }
 //  · length 이슈에는 위치가 없다(start = end = text.length).
 export function checkReply(text, opts = {}) {
   const t = String(text || '');
   const issues = [
-    ...findPhones(t).map((r) => ({ kind: 'phone', ...r })),
+    ...findPhones(t).filter(shopPhoneFilter(t, opts)).map((r) => ({ kind: 'phone', ...r })),
     ...findConditions(t).map((r) => ({ kind: 'condition', ...r })),
     ...[...t.matchAll(ASSERT_RE)].map((m) => ({ kind: 'assert', start: m.index, end: m.index + m[0].length })),
     ...findWords(t, opts.banned).map((r) => ({ kind: 'banned', ...r })),

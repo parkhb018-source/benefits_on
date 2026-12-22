@@ -6,20 +6,20 @@
 
 import {
   TOOL_ID, HUB_URL, PLATFORM_CHIPS, DEFAULT_PLATFORM, DEFAULT_TONE, DESKTOP_MIN_WIDTH, OCR_ENABLED,
-} from './js/config.js?v=20261223b';
-import { loadData } from './js/data.js?v=20261223b';
-import { createAbuseChecker } from './js/abuse.js?v=20261223b';
-import { createClassifier } from './js/classify.js?v=20261223b';
+} from './js/config.js?v=20261223c';
+import { loadData } from './js/data.js?v=20261223c';
+import { createAbuseChecker } from './js/abuse.js?v=20261223c';
+import { createClassifier } from './js/classify.js?v=20261223c';
 import {
   listBlanks, splitTemplate, countBlanksLeft, visibleTones, effectiveTone, templateTexts, EMOJI_TOKEN,
-} from './js/fill.js?v=20261223b';
-import { policyFlags } from './js/policy.js?v=20261223b';
-import { shouldShowChecklist } from './js/report-gate.js?v=20261223b';
-import { prepareOcr, recognizeImage, terminateOcr, isOcrBusy } from './js/ocr.js?v=20261223b';
+} from './js/fill.js?v=20261223c';
+import { policyFlags } from './js/policy.js?v=20261223c';
+import { shouldShowChecklist } from './js/report-gate.js?v=20261223c';
+import { prepareOcr, recognizeImage, terminateOcr, isOcrBusy } from './js/ocr.js?v=20261223c';
 import {
-  checkReply, countChars, findPhones, removePhones, pickMenu, emojiValue, closingLine, composeReply, removeClosing,
-} from './js/reply.js?v=20261223b';
-import { loadSettings, saveSettings, emptySettings, normalizeSettings } from './js/settings.js?v=20261223b';
+  checkReply, countChars, findPhones, phoneDigits, removePhones, pickMenu, emojiValue, closingLine, composeReply, removeClosing,
+} from './js/reply.js?v=20261223c';
+import { loadSettings, saveSettings, emptySettings, normalizeSettings } from './js/settings.js?v=20261223c';
 
 const MSG_CHECKING = '아직 확인 중인 정보예요. 공식 안내를 꼭 확인하세요.';
 const MSG_STALE = '정책이 바뀌었을 수 있어요. 공식 안내를 확인하세요.';
@@ -120,6 +120,8 @@ function h(tag, attrs = {}, children = []) {
   return node;
 }
 const show = (id, on) => { $(id).hidden = !on; };
+// 한글 조합 중인 키 입력(Enter 로 글자를 확정하는 중)
+const composing = (e) => e.isComposing || e.keyCode === 229;
 
 // ===== 저장소(가게 설정만) =====
 function storage() {
@@ -227,6 +229,7 @@ const layers = []; // 열린 순서: 'settings' | 'blank' | 'confirm'
 const LAYER_EL = { settings: 'settingsLayer', blank: 'blankLayer', confirm: 'confirmLayer' };
 const openers = {};
 let discardSettings = false;
+let afterPop = null;
 
 function openLayer(name, focusEl) {
   openers[name] = document.activeElement;
@@ -255,6 +258,10 @@ function onPopState() {
     hideLayer(top);
   }
   discardSettings = false;
+  // 창이 다 닫힌 뒤에 할 일(확인창 오른쪽 버튼 → 빈칸 입력창 열기 등). 닫히기 전에 새 창을 열면 history 가 꼬인다.
+  const after = afterPop;
+  afterPop = null;
+  if (after) after();
 }
 
 function hideLayer(name) {
@@ -266,6 +273,7 @@ function hideLayer(name) {
 }
 
 // 확인창: ok = 왼쪽(사라지는 쪽), cancel = 오른쪽 기본 버튼(안전한 쪽)
+// onCancel 은 오른쪽 버튼을 눌렀을 때만, 확인창이 닫힌 뒤에 부른다(뒤로가기·Esc 로 닫으면 부르지 않음).
 let confirmCfg = null;
 function openConfirm(cfg) {
   confirmCfg = cfg;
@@ -475,6 +483,7 @@ function setType(id) {
     state.typesOpen = false;
     state.variant = 0;
     state.copied = false;
+    state.typeChecks = {}; // 확인해 볼 점은 유형마다 다르다(신고 전 체크리스트 state.checks 는 그대로)
     ev('review_helper_type_change', { from: from || 'none', to: id });
     renderAll();
     if (isDesktop()) applyRoute(false);
@@ -683,7 +692,7 @@ function renderReply() {
   })));
   show('toneNote', tones.length < DATA.templates.tones.length);
 
-  const res = checkReply(m.text, { banned: settings ? settings.banned : [], limit: limitOf() });
+  const res = checkNow(m);
   warnOnce(res.issues);
 
   if (editing) {
@@ -734,6 +743,20 @@ const limitOf = () => {
   const p = platformById(state.platform);
   return p && p.replyLimit ? p.replyLimit.chars : null;
 };
+
+// 답글 점검. [연락 방법]에 사장님이 넣은 가게 번호는 phone 경고에서 뺀다(번호는 state.blanks 에만 있고 저장하지 않음).
+// 직접 고치기 전에는 그 빈칸 자리만, 직접 고친 글이면 글 어디든 같은 번호를 뺀다.
+const CONTACT_TOKEN = '[연락 방법]';
+function checkNow(m) {
+  const own = state.blanks[CONTACT_TOKEN];
+  const shopRanges = state.edited !== null ? null : previewPieces(m)
+    .filter((p) => p.kind === 'filled' && p.token === CONTACT_TOKEN)
+    .map((p) => ({ start: p.start, end: p.start + p.text.length }));
+  return checkReply(m.text, {
+    banned: settings ? settings.banned : [], limit: limitOf(),
+    shopPhones: typeof own === 'string' ? phoneDigits(own) : [], shopRanges,
+  });
+}
 
 function renderCheck(m, res) {
   const short = chipById(state.platform).short;
@@ -891,8 +914,35 @@ function openEditAt(m, start, end) {
 }
 
 // ===== 복사 =====
-async function copyReply() {
+// 남은 빈칸(복사될 글 기준): 처음 문안이면 노란 칸, 직접 고친 글이면 글 안에 남은 [빈칸 이름](templates.json blanks 에 있는 것만)
+function blanksLeftNow(m) {
+  if (state.edited === null) return m.segs.filter((s) => s.blank).map((s) => ({ token: s.token }));
+  const known = new Set(DATA.templates.blanks.map((b) => b.token));
+  return [...m.text.matchAll(/\[[^\]]+\]/g)]
+    .filter((x) => known.has(x[0]))
+    .map((x) => ({ token: x[0], start: x.index, end: x.index + x[0].length }));
+}
+
+// [답변 복사하기]·[다시 복사]: 빈칸이 남았으면 먼저 묻는다(복사를 막지는 않음)
+function copyReply() {
   if (!state.type) return;
+  const left = blanksLeftNow(replyModel());
+  if (!left.length) { doCopy(); return; }
+  const first = left[0];
+  openConfirm({
+    title: `빈칸이 ${left.length}곳 남았어요`,
+    desc: `이대로 복사하면 ${first.token} 같은 글자가 답글에 그대로 들어가요.`,
+    ok: '그대로 복사', cancel: '빈칸 채우기',
+    // 휴대폰에서 클립보드가 막히지 않게 누른 즉시 복사하고 창을 닫는다
+    onOk: () => { doCopy(); closeLayer(); },
+    onCancel: () => {
+      if (state.edited === null) openBlank(first.token);
+      else openEditAt(replyModel(), first.start, first.end);
+    },
+  });
+}
+
+async function doCopy() {
   const m = replyModel();
   const text = m.text;
   let ok = false;
@@ -1237,7 +1287,7 @@ function bindEvents() {
     state.edited = $('editText').value;
     state.copied = false;
     const m = replyModel();
-    const res = checkReply(m.text, { banned: settings ? settings.banned : [], limit: limitOf() });
+    const res = checkNow(m);
     warnOnce(res.issues);
     renderCheck(m, res);
   });
@@ -1255,7 +1305,10 @@ function bindEvents() {
     state.copied = false;
     renderReply();
   });
-  $('blankInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); nextBlank(); } });
+  $('blankInput').addEventListener('keydown', (e) => {
+    if (composing(e)) return;
+    if (e.key === 'Enter') { e.preventDefault(); nextBlank(); }
+  });
   $('blankClear').addEventListener('click', () => {
     state.blanks[blankToken] = '';
     closeLayer();
@@ -1273,13 +1326,17 @@ function bindEvents() {
   });
   for (const [inputId, key] of [['setMenuInput', 'menus'], ['setBannedInput', 'banned']]) {
     $(inputId).addEventListener('keydown', (e) => {
+      if (composing(e)) return;
       if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); readSettingsInputs(); addChip(key, inputId); }
     });
     $(inputId).addEventListener('blur', () => { if ($(inputId).value.trim()) { readSettingsInputs(); addChip(key, inputId); } });
   }
 
   // 확인창
-  $('confirmCancel').addEventListener('click', closeLayer);
+  $('confirmCancel').addEventListener('click', () => {
+    afterPop = (confirmCfg && confirmCfg.onCancel) || null;
+    closeLayer();
+  });
   $('confirmOk').addEventListener('click', () => { if (confirmCfg && confirmCfg.onOk) confirmCfg.onOk(); });
 
   for (const id of ['settingsLayer', 'blankLayer']) bindDragClose($(id).querySelector('.rh-panel'));

@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  countChars, findPhones, removePhones, pickMenu, emojiValue, closingLine, composeReply, removeClosing, checkReply,
+  countChars, findPhones, phoneDigits, removePhones, pickMenu, emojiValue, closingLine, composeReply, removeClosing, checkReply,
 } from '../../pages/tools/review-helper/js/reply.js';
 import { templateText, templateTexts, fillTemplate, EMOJI_TOKEN } from '../../pages/tools/review-helper/js/fill.js';
 
@@ -91,6 +91,26 @@ test('답글 점검 — 다섯 가지', () => {
   const ok = checkReply('맛있게 드셔 주셔서 감사합니다.', { banned: [], limit: 300 });
   assert.deepEqual(ok.issues, []);
   assert.equal(ok.over, 0);
+});
+
+test('가게 번호 예외 — [연락 방법]에 넣은 번호는 phone 에서 뺌', () => {
+  const phones = (t, o) => checkReply(t, o).issues.filter((i) => i.kind === 'phone').map((i) => t.slice(i.start, i.end));
+  const shopPhones = phoneDigits('031-123-4567');
+  assert.deepEqual(shopPhones, ['0311234567']);
+  assert.deepEqual(phoneDigits('가게 전화'), [], '번호가 없으면 빈 목록');
+
+  // 처음 문안: 빈칸 자리 안의 번호만 뺀다
+  const t = '불편하시면 031-123-4567로 연락 주세요. 손님 번호 010-1234-5678 확인했어요.';
+  const at = t.indexOf('031');
+  const shopRanges = [{ start: at, end: at + '031-123-4567'.length }];
+  assert.deepEqual(phones(t, { shopPhones, shopRanges }), ['010-1234-5678'], '다른 번호는 그대로 경고');
+  assert.deepEqual(phones(t, {}), ['031-123-4567', '010-1234-5678'], '예외 없으면 둘 다');
+  const twice = '031-123-4567로 연락 주세요. 031-123-4567';
+  assert.deepEqual(phones(twice, { shopPhones, shopRanges: [{ start: 0, end: 12 }] }), ['031-123-4567'], '빈칸 밖에 있는 같은 번호는 경고');
+
+  // 직접 고친 글(shopRanges 없음): 같은 번호면 어디 있든, 표기가 달라도 뺀다
+  assert.deepEqual(phones('연락은 031 123 4567 로 주세요.', { shopPhones, shopRanges: null }), []);
+  assert.deepEqual(phones('연락은 031-123-4568 로 주세요.', { shopPhones, shopRanges: null }), ['031-123-4568'], '다른 번호는 경고');
 });
 
 test('점검 위치는 글 안의 범위', () => {

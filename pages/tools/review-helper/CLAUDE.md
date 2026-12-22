@@ -33,7 +33,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
   칭찬 키워드 보호(`classification.positiveGuards`)·일반 불만 표현(`generalNegative`)은 `types.json` 에 있다 —
   보호 규칙을 늘리기 전에 사용자 확인을 받는다.
 - **`js/fill.js`** — 템플릿 `[빈칸]` 찾기·채우기·남은 수. 미리보기·복사 모두 `js/josa.js` 의 `resolveJosa` 를 거친다(화면 = 복사 결과).
-- **`js/josa.js`** — 채운 빈칸 뒤 조사 보정(으로/로·을/를·은/는·이/가, 서술격 "였"→"이었", 다음 글자가 한글이면 미적용, 한글 아닌 값은 "(으)로" 같은 중립 표기). `templates.json` 원문은 고치지 않는다. **`js/policy.js`** — 확인 중/확인일 경과 판단.
+- **`js/josa.js`** — 채운 빈칸 뒤 조사 보정(으로/로·을/를·은/는·이/가, 서술격 "였"→"이었", 다음 글자가 한글이면 미적용, 숫자로 끝나면 읽는 소리 기준(2·4·5·9 받침 없음, 1·7·8 ㄹ, 0·3·6 받침), 한글·숫자 아닌 값은 "(으)로" 같은 중립 표기). `templates.json` 원문은 고치지 않는다. **`js/policy.js`** — 확인 중/확인일 경과 판단.
 - **`js/report-gate.js`** — 신고 전 체크리스트 노출 판단 `shouldShowChecklist(typeId, abusive, typesData)`(순수 함수).
   현재 선택된 유형의 `reportStatus` 가 `types.json` `reportCandidateStatuses` 에 있거나 욕설이 감지되면 보임. 유형 ID 를 코드에 적지 않는다.
   보일 때만 "공식 신고 경로 안내 보기" 버튼이 나오며, 이 버튼은 해시를 바꾸지 않고 정적 `details` 를 열어 스크롤한다(앵커 이동 금지).
