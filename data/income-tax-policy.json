@@ -30,9 +30,9 @@
     {
       "id": "insurance-rates-2026",
       "title": "국민연금공단·국민건강보험공단 - 2026년 4대보험 요율 고시",
-      "url": "https://www.nps.or.kr",
-      "checkedDate": "2026-09-21",
-      "note": "국민연금 4.75%(기준소득월액 상한 637만원), 건강보험 3.595%, 장기요양보험(건강보험료×13.14%), 고용보험 0.9%"
+      "url": "https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0038M0.do",
+      "checkedDate": "2026-12-22",
+      "note": "국민연금 4.75%(기준소득월액 상한 659만원, 2026년 7월~2027년 6월 적용 — 2026-12-22 국민연금공단 연금보험료 안내로 확인), 건강보험 3.595%, 장기요양보험(건강보험료×13.14%), 고용보험 0.9%"
     },
     {
       "id": "law-local-income-tax",
@@ -44,7 +44,7 @@
   ],
   "insurance": {
     "pensionRate": 0.0475,
-    "pensionCap": 6370000,
+    "pensionCap": 6590000,
     "healthRate": 0.03595,
     "ltCareRate": 0.1314,
     "employmentRate": 0.009,

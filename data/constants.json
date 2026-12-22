@@ -294,6 +294,24 @@
     "callCenter": "1350",
     "source": "고용24 국민취업지원제도 취업지원신청 소개(2026.9.28 조회), 고용노동부 국정성과 노동부-25-011(2026.2.26)"
   },
+  "youthSmeTax": {
+    "rateYouth": 90,
+    "annualCap": 2000000,
+    "employedBy": "2026년 12월 31일",
+    "source": "국세청 중소기업 취업자 소득세 감면 안내(2026.12.22 확인), 조세특례제한법 제30조·시행령 제27조"
+  },
+  "tomorrowLearning": {
+    "basicLimit": 3000000,
+    "extraLimit": 2000000,
+    "maxLimit": 5000000,
+    "selfPayMaxPercent": 55,
+    "largeFirmWageLimit": 3000000,
+    "largeFirmAgeUnder": 45,
+    "ageLimit": 75,
+    "specialWorkerIncomeLimit": 5000000,
+    "selfEmployedSalesLimit": 400000000,
+    "source": "고용24 국민내일배움카드 발급 안내(2026.12.22 확인)"
+  },
   "seniorJobs": {
     "year": 2026,
     "total2026": 1152000,
@@ -316,6 +334,21 @@
     "recruitEnd": "2026년 12월 24일",
     "callCenter": "1544-3388",
     "source": "보건복지부 보도자료(2025.11.27) 붙임1 2026년 노인 일자리 및 사회활동 지원사업 개요, 정책브리핑(2026.2.2). 모집 일정(recruitStart·recruitEnd)은 2027년 참여자 모집: 보건복지부 보도자료(2026.11.26)"
+  },
+  "childcare": {
+    "year": 2026,
+    "fee0": 584000,
+    "fee1": 515000,
+    "fee2": 426000,
+    "fee3to5": 280000,
+    "parentBenefit0": 1000000,
+    "parentBenefit1": 500000,
+    "parentBenefitCash0": 416000,
+    "idolbomBasicHourly": 12790,
+    "idolbomComprehensiveHourly": 16620,
+    "idolbomHoursYear": 960,
+    "idolbomHoursYearPriority": 1080,
+    "source": "교육부 2026년도 보육사업안내(보육료 기본보육 단가), 정책브리핑(2026.1.14) 2026년 부모급여, 성평등가족부 아이돌봄서비스 안내(2026년 이용요금·지원시간)"
   },
   "spouseBereavementLeave": {
     "dailyCap": 84210,

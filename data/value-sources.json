@@ -116,10 +116,31 @@
       "baseYear": 2026,
       "verifiedAt": null
     },
+    "constants.youthSmeTax": {
+      "label": "중소기업 취업자 소득세 감면",
+      "sourceName": "국세청 중소기업 취업자 소득세 감면 안내",
+      "sourceUrl": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239023",
+      "baseYear": 2026,
+      "verifiedAt": "2026-12-22"
+    },
+    "constants.tomorrowLearning": {
+      "label": "국민내일배움카드 지원 한도·제외 기준",
+      "sourceName": "고용24 국민내일배움카드 발급 안내",
+      "sourceUrl": "https://m.work24.go.kr/hr/h/a/1100/selectIssuGudn.do",
+      "baseYear": 2026,
+      "verifiedAt": "2026-12-22"
+    },
     "constants.seniorJobs": {
       "label": "노인일자리 활동비",
       "sourceName": "보건복지부 보도자료(2025.11.27) 붙임1 2026년 노인 일자리 및 사회활동 지원사업 개요, 정책브리핑(2026.2.2), 2027년 참여자 모집 일정: 보건복지부 보도자료(2026.11.26)",
       "sourceUrl": "https://www.mohw.go.kr/board.es?mid=a10503010100&bid=0027&act=view&list_no=1492669",
+      "baseYear": 2026,
+      "verifiedAt": "2026-12-22"
+    },
+    "constants.childcare": {
+      "label": "보육료·부모급여·아이돌봄 요금",
+      "sourceName": "교육부 2026년도 보육사업안내, 정책브리핑 2026년 부모급여(2026.1.14), 성평등가족부 아이돌봄서비스 안내",
+      "sourceUrl": "https://www.mogef.go.kr/sp/fam/sp_fam_f005.do",
       "baseYear": 2026,
       "verifiedAt": "2026-12-22"
     },
@@ -139,10 +160,10 @@
     },
     "income-tax.insurance": {
       "label": "4대보험 근로자 부담 요율",
-      "sourceName": "국민연금공단·국민건강보험공단 - 2026년 4대보험 요율 고시",
-      "sourceUrl": null,
+      "sourceName": "국민연금공단·국민건강보험공단 - 2026년 4대보험 요율 고시. 국민연금 기준소득월액 상한 659만원(2026.7~2027.6)은 국민연금공단 연금보험료 안내로 확인",
+      "sourceUrl": "https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0038M0.do",
       "baseYear": 2026,
-      "verifiedAt": null
+      "verifiedAt": "2026-12-22"
     },
     "income-tax.wageDeduction": {
       "label": "근로소득공제",
