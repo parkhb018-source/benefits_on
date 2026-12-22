@@ -312,10 +312,10 @@
     "internMonths": 6,
     "internSupportMax": 2400000,
     "childcareSpecialMonthly": 900000,
-    "recruitStart": "2025년 11월 28일",
-    "recruitEnd": "2025년 12월 26일",
+    "recruitStart": "2026년 11월 27일",
+    "recruitEnd": "2026년 12월 24일",
     "callCenter": "1544-3388",
-    "source": "보건복지부 보도자료(2025.11.27) 붙임1 2026년 노인 일자리 및 사회활동 지원사업 개요, 정책브리핑(2026.2.2)"
+    "source": "보건복지부 보도자료(2025.11.27) 붙임1 2026년 노인 일자리 및 사회활동 지원사업 개요, 정책브리핑(2026.2.2). 모집 일정(recruitStart·recruitEnd)은 2027년 참여자 모집: 보건복지부 보도자료(2026.11.26)"
   },
   "spouseBereavementLeave": {
     "dailyCap": 84210,

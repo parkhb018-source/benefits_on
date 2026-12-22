@@ -5,8 +5,15 @@
     <link>https://benefitson.org/</link>
     <description>나이, 소득, 가구 형태만 입력하면 받을 수 있는 정부지원금을 바로 알려드려요.</description>
     <language>ko</language>
-    <lastBuildDate>Sun, 20 Dec 2026 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 09:00:00 +0900</lastBuildDate>
     <atom:link href="https://benefitson.org/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>노인일자리 2026 — 유형별 활동비와 신청 방법</title>
+      <link>https://benefitson.org/pages/article-senior-jobs</link>
+      <guid>https://benefitson.org/pages/article-senior-jobs</guid>
+      <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
+      <description>2026년 노인일자리 115만 2천 개, 공익활동 월 29만원·역량활용 월 761,000원 등 유형별 활동비와 참여 대상, 신청 방법을 보건복지부 공식 자료 기준으로 정리했어요.</description>
+    </item>
     <item>
       <title>2026 근로장려금 신청 방법 — 자격요건·소득기준·지급일정 총정리</title>
       <link>https://benefitson.org/pages/article-eitc</link>
@@ -104,13 +111,6 @@
       <guid>https://benefitson.org/pages/article-energy-voucher</guid>
       <pubDate>Wed, 30 Sep 2026 09:00:00 +0900</pubDate>
       <description>2026년 에너지바우처 지원 대상, 가구원수별 지원 금액(4인 이상 최대 701,300원), 신청 기간, 사용 방법을 공식 기준으로 정리했어요.</description>
-    </item>
-    <item>
-      <title>노인일자리 2026 — 유형별 활동비와 신청 방법</title>
-      <link>https://benefitson.org/pages/article-senior-jobs</link>
-      <guid>https://benefitson.org/pages/article-senior-jobs</guid>
-      <pubDate>Wed, 30 Sep 2026 09:00:00 +0900</pubDate>
-      <description>2026년 노인일자리 115만 2천 개, 공익활동 월 29만원·역량활용 월 761,000원 등 유형별 활동비와 참여 대상, 신청 방법을 보건복지부 공식 자료 기준으로 정리했어요.</description>
     </item>
     <item>
       <title>2026 신혼부부 지원금 총정리 — 결혼세액공제부터 전세자금 대출까지</title>
