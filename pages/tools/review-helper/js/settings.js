@@ -37,13 +37,24 @@ export function normalizeSettings(raw, opts = {}) {
 
 export const emptySettings = (opts) => normalizeSettings({}, opts);
 
-// storage: window.localStorage 같은 것(getItem/setItem). 없거나 오류면 null.
+// storage: window.localStorage 같은 것(getItem/setItem/removeItem). 없거나 오류면 null.
 export function loadSettings(storage, opts) {
   try {
     const raw = storage && storage.getItem(SETTINGS_KEY);
     return raw ? normalizeSettings(JSON.parse(raw), opts) : null;
   } catch (e) {
     return null;
+  }
+}
+
+// 가게 설정 모두 지우기 — 빈 값으로 덮지 않고 키를 없앤다. 키가 실제로 없어졌을 때만 true.
+export function clearSettings(storage) {
+  try {
+    if (!storage) return false;
+    storage.removeItem(SETTINGS_KEY);
+    return storage.getItem(SETTINGS_KEY) === null;
+  } catch (e) {
+    return false;
   }
 }
 

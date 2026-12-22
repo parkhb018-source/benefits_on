@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { SETTINGS_KEY, saveSettings, loadSettings, normalizeSettings } from '../../pages/tools/review-helper/js/settings.js';
+import { SETTINGS_KEY, saveSettings, loadSettings, clearSettings, normalizeSettings } from '../../pages/tools/review-helper/js/settings.js';
 
 const opts = { emojiChoices: ['😊', '🙏', '✨', '🍗', '🍕'], platformIds: ['baemin', 'coupangeats', 'yogiyo', 'naver_place'], toneIds: ['polite', 'short', 'sincere'] };
 
@@ -12,6 +12,7 @@ function fakeStorage() {
     m,
     getItem: (k) => (m.has(k) ? m.get(k) : null),
     setItem: (k, v) => { m.set(k, String(v)); },
+    removeItem: (k) => { m.delete(k); },
   };
 }
 
@@ -44,12 +45,36 @@ test('저장소를 못 쓰면 조용히 실패한다', () => {
   assert.equal(loadSettings(s, opts), null);
 });
 
+test('모두 지우기 — 키가 실제로 없어진다(빈 값으로 덮지 않음)', () => {
+  const s = fakeStorage();
+  s.setItem('other_key', 'x');
+  assert.equal(saveSettings(s, { shopName: '바삭치킨', closing: '감사합니다.', tone: 'short' }, opts), true);
+  assert.equal(clearSettings(s), true);
+  assert.equal(s.m.has(SETTINGS_KEY), false, '키가 남아 있지 않다');
+  assert.equal(s.getItem(SETTINGS_KEY), null);
+  assert.equal(loadSettings(s, opts), null, '다시 읽으면 설정 없음');
+  assert.equal(s.m.get('other_key'), 'x', '다른 키는 건드리지 않는다');
+  assert.equal(clearSettings(s), true, '이미 없으면 그대로 성공');
+});
+
+test('모두 지우기 — 저장소 오류면 실패(false)로 알린다', () => {
+  const broken = { getItem() { throw new Error('denied'); }, setItem() { throw new Error('denied'); }, removeItem() { throw new Error('denied'); } };
+  assert.equal(clearSettings(broken), false);
+  assert.equal(clearSettings(null), false);
+  // 오류 없이 지나가도 키가 남아 있으면 지운 것이 아니다
+  const stuck = fakeStorage();
+  saveSettings(stuck, { shopName: '바삭치킨' }, opts);
+  stuck.removeItem = () => {};
+  assert.equal(clearSettings(stuck), false);
+  assert.ok(stuck.m.has(SETTINGS_KEY));
+});
+
 test('도구 코드에서 저장소에 쓰는 곳은 settings.js 하나', () => {
   const dir = new URL('../../pages/tools/review-helper/', import.meta.url);
   const files = ['app.js', ...readdirSync(new URL('js/', dir)).filter((f) => f.endsWith('.js')).map((f) => `js/${f}`)];
   for (const f of files) {
     const code = readFileSync(new URL(f, dir), 'utf8').replace(/^\s*\/\/.*$/gm, '');
-    if (f !== 'js/settings.js') assert.ok(!/\.setItem\s*\(/.test(code), `${f} 에 setItem`);
+    if (f !== 'js/settings.js') assert.ok(!/\.(setItem|removeItem)\s*\(/.test(code), `${f} 에 setItem/removeItem`);
     assert.ok(!/sessionStorage|document\.cookie/.test(code), `${f} 에 sessionStorage/cookie`);
   }
 });

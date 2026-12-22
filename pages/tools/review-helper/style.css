@@ -368,6 +368,8 @@ svg { flex: none; }
 
 .rh-done { position: absolute; left: 16px; right: 16px; bottom: calc(100% + 10px); display: flex; gap: 8px; align-items: center; margin: 0; padding: 12px 14px; border-radius: 12px; background: var(--toast); color: #fff; font-size: 14px; box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.4); }
 .rh-done svg { color: #5DCAA5; }
+/* 가게 설정을 지운 뒤 안내(화면 어디서든 보이게 고정) */
+.rh-done.rh-toast { position: fixed; left: 16px; right: 16px; bottom: 96px; z-index: 90; max-width: 448px; margin: 0 auto; }
 
 /* ===== 아래에서 올라오는 창 · 확인창 ===== */
 .rh-layer { position: fixed; inset: 0; z-index: 100; }
@@ -390,6 +392,9 @@ svg { flex: none; }
 .rh-field { display: block; width: 100%; min-height: 44px; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 12px; background: var(--white); color: var(--text); font-size: 16px; }
 .rh-field:focus { outline: none; border-color: var(--primary); }
 .rh-ferr { margin: 5px 0 0; font-size: 13px; font-weight: 600; color: var(--red); }
+/* 가게 설정 모두 지우기 — 작은 회색 글자 버튼, 누르는 높이 44px */
+.rh-reset { display: block; min-height: 44px; margin: 8px auto 0; padding: 0 12px; border: 0; background: none; color: var(--muted); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.rh-reset-err { text-align: center; }
 .rh-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 44px; padding: 6px 8px; border: 1.5px solid var(--border); border-radius: 12px; }
 .rh-chips:focus-within { border-color: var(--primary); }
 .rh-chipx { display: inline-flex; align-items: center; gap: 4px; min-height: 30px; padding: 2px 4px 2px 8px; border: 0; border-radius: 8px; background: var(--surface); font-size: 14px; cursor: pointer; }

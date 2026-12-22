@@ -6,20 +6,20 @@
 
 import {
   TOOL_ID, HUB_URL, PLATFORM_CHIPS, DEFAULT_PLATFORM, DEFAULT_TONE, DESKTOP_MIN_WIDTH, OCR_ENABLED,
-} from './js/config.js?v=20261223c';
-import { loadData } from './js/data.js?v=20261223c';
-import { createAbuseChecker } from './js/abuse.js?v=20261223c';
-import { createClassifier } from './js/classify.js?v=20261223c';
+} from './js/config.js?v=20261223d';
+import { loadData } from './js/data.js?v=20261223d';
+import { createAbuseChecker } from './js/abuse.js?v=20261223d';
+import { createClassifier } from './js/classify.js?v=20261223d';
 import {
   listBlanks, splitTemplate, countBlanksLeft, visibleTones, effectiveTone, templateTexts, EMOJI_TOKEN,
-} from './js/fill.js?v=20261223c';
-import { policyFlags } from './js/policy.js?v=20261223c';
-import { shouldShowChecklist } from './js/report-gate.js?v=20261223c';
-import { prepareOcr, recognizeImage, terminateOcr, isOcrBusy } from './js/ocr.js?v=20261223c';
+} from './js/fill.js?v=20261223d';
+import { policyFlags } from './js/policy.js?v=20261223d';
+import { shouldShowChecklist } from './js/report-gate.js?v=20261223d';
+import { prepareOcr, recognizeImage, terminateOcr, isOcrBusy } from './js/ocr.js?v=20261223d';
 import {
   checkReply, countChars, findPhones, phoneDigits, removePhones, pickMenu, emojiValue, closingLine, composeReply, removeClosing,
-} from './js/reply.js?v=20261223c';
-import { loadSettings, saveSettings, emptySettings, normalizeSettings } from './js/settings.js?v=20261223c';
+} from './js/reply.js?v=20261223d';
+import { loadSettings, saveSettings, clearSettings, emptySettings, normalizeSettings } from './js/settings.js?v=20261223d';
 
 const MSG_CHECKING = '아직 확인 중인 정보예요. 공식 안내를 꼭 확인하세요.';
 const MSG_STALE = '정책이 바뀌었을 수 있어요. 공식 안내를 확인하세요.';
@@ -100,7 +100,7 @@ const EL_IDS = [
   'editArea', 'editText', 'editRevert', 'checkArea', 'altRow', 'variantNext', 'variantNo', 'editOpen',
   'replyDock', 'copyToast', 'copyToastText', 'replyCopy', 'afterCopy', 'copyAgain', 'nextReview', 'editDone', 'copyHint',
   'settingsLayer', 'setName', 'setNameErr', 'setClosing', 'setMenus', 'setMenuInput', 'setBanned', 'setBannedInput',
-  'setEmojiOn', 'setEmojis', 'setApps', 'setLater', 'setSave',
+  'setEmojiOn', 'setEmojis', 'setApps', 'setLater', 'setSave', 'setReset', 'setResetErr', 'settingsToast',
   'blankLayer', 'blankH', 'blankMeaning', 'blankLabel', 'blankInput', 'blankExample', 'blankClear', 'blankNext',
   'confirmLayer', 'confirmH', 'confirmP', 'confirmOk', 'confirmCancel',
 ];
@@ -1007,8 +1007,49 @@ function openSettings() {
   $('setMenuInput').value = '';
   $('setBannedInput').value = '';
   show('setNameErr', false);
+  show('setReset', hasShop()); // 저장된 가게 이름이 있을 때만(처음 설정할 때는 숨김)
+  show('setResetErr', false);
   renderSettingsForm();
   openLayer('settings');
+}
+
+// ===== 가게 설정 모두 지우기 =====
+// 확인창 [모두 지우기] → 키를 removeItem 으로 지운다. 지웠으면 확인창·가게 설정 창을 한 번에 닫고(저장 확인 없이, 기록도 남기지 않음)
+// 화면을 가게 설정 없는 상태로. 못 지웠으면 확인창만 닫고 가게 설정 창에 알린다(고치던 내용 그대로).
+// [그대로 두기]·뒤로가기는 확인창만 닫는다.
+function askResetSettings() {
+  show('setResetErr', false);
+  openConfirm({
+    title: '가게 설정을 모두 지울까요?',
+    desc: '가게 이름·맺음말·대표 메뉴·쓰지 않을 말·이모티콘·자주 쓰는 앱·말투가 이 휴대폰에서 지워져요. 되돌릴 수 없어요.',
+    ok: '모두 지우기', cancel: '그대로 두기',
+    onOk: () => {
+      if (!clearSettings(storage())) {
+        afterPop = () => show('setResetErr', true);
+        history.back();
+        return;
+      }
+      afterPop = afterResetSettings;
+      discardSettings = true;
+      history.go(-2);
+    },
+  });
+}
+
+// 두 창이 닫힌 뒤: 말투는 정중하게, 앱은 직접 고른 적이 없으면 기본값. 리뷰 글·별점·직접 고친 글은 그대로.
+function afterResetSettings() {
+  settings = null;
+  draft = null;
+  draftBase = null;
+  state.tone = DEFAULT_TONE;
+  if (!state.platformPicked) state.platform = DEFAULT_PLATFORM;
+  ev('review_helper_settings_reset', {});
+  renderHome();
+  if (state.analyzed) renderAll();
+  if (!$('setupCard').hidden && $('setupCard').offsetParent !== null) $('setupCard').focus({ preventScroll: true });
+  show('settingsToast', true);
+  clearTimeout(afterResetSettings.timer);
+  afterResetSettings.timer = setTimeout(() => show('settingsToast', false), 3500);
 }
 function settingsDirty() {
   if (!draft) return false;
@@ -1318,6 +1359,7 @@ function bindEvents() {
   // 가게 설정 창
   $('setLater').addEventListener('click', closeLayer);
   $('setSave').addEventListener('click', saveSettingsForm);
+  $('setReset').addEventListener('click', askResetSettings);
   $('setName').addEventListener('input', () => show('setNameErr', false));
   $('setEmojiOn').addEventListener('click', () => {
     draft.emojiOn = !draft.emojiOn;

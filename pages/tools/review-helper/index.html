@@ -31,7 +31,7 @@
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="style.css?v=20261223c">
+<link rel="stylesheet" href="style.css?v=20261223d">
 
 <script type="application/ld+json">
 {
@@ -331,6 +331,9 @@ data-ad-height = "100"></ins>
   </div>
 </main>
 
+<!-- 가게 설정을 지운 뒤 잠깐 보이는 안내 -->
+<p class="rh-done rh-toast" id="settingsToast" role="status" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>가게 설정을 지웠어요.</span></p>
+
 <!-- 가게 설정 (아래에서 올라오는 창) -->
 <div class="rh-layer" id="settingsLayer" hidden>
   <div class="rh-dim" data-layer-dismiss></div>
@@ -365,6 +368,8 @@ data-ad-height = "100"></ins>
         <legend class="rh-lbl"><span>자주 쓰는 앱</span><small>다음부터 미리 골라 둬요</small></legend>
         <div class="rh-apps" id="setApps"></div>
       </fieldset>
+      <button type="button" class="rh-reset" id="setReset" hidden>가게 설정 모두 지우기</button>
+      <p class="rh-ferr rh-reset-err" id="setResetErr" role="alert" hidden>지우지 못했어요. 다시 눌러 주세요.</p>
     </div>
     <div class="rh-dock rh-two"><button type="button" class="rh-ghost" id="setLater">나중에</button><button type="button" class="rh-cta" id="setSave">저장하기</button></div>
   </div>
@@ -497,6 +502,6 @@ data-ad-height = "100"></ins>
   </div>
 </footer>
 
-<script type="module" src="app.js?v=20261223c"></script>
+<script type="module" src="app.js?v=20261223d"></script>
 </body>
 </html>
