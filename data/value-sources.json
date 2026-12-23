@@ -325,6 +325,20 @@
       "sourceUrl": "https://www.law.go.kr/법령/근로기준법",
       "baseYear": null,
       "verifiedAt": "2026-12-04"
+    },
+    "constants.foodVoucher": {
+      "label": "농식품 바우처 지원 대상·월 지원금·신청기간",
+      "sourceName": "농림축산식품부 보도자료(2026.12.21) 「2027년 농식품 바우처, 지원금 늘리고 품목 넓혀, 든든한 먹거리 지원한다」",
+      "sourceUrl": "https://www.mafra.go.kr/bbs/home/792/582672/artclView.do",
+      "baseYear": 2027,
+      "verifiedAt": "2026-12-23"
+    },
+    "constants.firstPensionPremium": {
+      "label": "청년 생애 첫 연금보험료 지원 금액·신청기간",
+      "sourceName": "국민연금공단 보도자료(2026.11.26) 「청년 생애 첫 연금보험료 지원 사전 신청 '벌써 5만 명' 2009년생 10명 중 1명 신청 완료」",
+      "sourceUrl": "https://www.nps.or.kr/pnsgdnc/nscvrgdata/getOHAE0002M1.do?menuId=MN24000898&pstId=ZZ202600000000001297&hmpgCd=01&hmpgBbsCd=BS20240145",
+      "baseYear": 2027,
+      "verifiedAt": "2026-12-23"
     }
   },
   "calculators": {

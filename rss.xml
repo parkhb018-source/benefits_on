@@ -5,8 +5,43 @@
     <link>https://benefitson.org/</link>
     <description>나이, 소득, 가구 형태만 입력하면 받을 수 있는 정부지원금을 바로 알려드려요.</description>
     <language>ko</language>
-    <lastBuildDate>Tue, 22 Dec 2026 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 09:00:00 +0900</lastBuildDate>
     <atom:link href="https://benefitson.org/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>2027 농식품 바우처, 우리 집도 받을 수 있을까?</title>
+      <link>https://benefitson.org/pages/article-food-voucher</link>
+      <guid>https://benefitson.org/pages/article-food-voucher</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>농식품 바우처는 생계급여를 받는 가구 가운데 임산부·아동·청년이 있는 집에 국산 신선식품을 살 금액을 매달 카드로 넣어 줍니다. 2027년 가구원 수별 월 지원금(1인 50,000원~10인 이상 233,000원), 남은 돈 이월, 살 수 있는 식품, 신청 방법을 정리했어요.</description>
+    </item>
+    <item>
+      <title>2009년생 첫 국민연금 보험료 지원, 지금 신청해도 될까?</title>
+      <link>https://benefitson.org/pages/article-first-pension</link>
+      <guid>https://benefitson.org/pages/article-first-pension</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>2027년에 18세가 되는 2009년생부터 국민연금 첫 달 보험료 4만 1천원을 나라가 대신 내줍니다. 2008년생이 받을 수 없는 이유, 추후납부와의 관계, 신청 기간과 부모 대리 신청 방법을 정리했어요.</description>
+    </item>
+    <item>
+      <title>생활·의료 지원 정책 2026 — 생계·의료비·에너지바우처 모음</title>
+      <link>https://benefitson.org/pages/living-medical</link>
+      <guid>https://benefitson.org/pages/living-medical</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>생계 지원, 의료비 지원, 에너지바우처처럼 일상생활과 건강을 지키는 정부 지원을 한곳에 모았어요.</description>
+    </item>
+    <item>
+      <title>노후·연금 지원 정책 2026 — 기초연금·국민연금·노인일자리 모음</title>
+      <link>https://benefitson.org/pages/senior-pension</link>
+      <guid>https://benefitson.org/pages/senior-pension</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>기초연금, 국민연금, 노인일자리, 어르신 돌봄처럼 노후 생활에 관련된 정부 지원을 한곳에 모았어요.</description>
+    </item>
+    <item>
+      <title>육아·교육 지원 정책 2026 — 출산·보육·육아휴직·학비 지원 모음</title>
+      <link>https://benefitson.org/pages/parenting-education</link>
+      <guid>https://benefitson.org/pages/parenting-education</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>임신·출산, 보육료, 육아휴직, 학비·장학금처럼 아이를 키우고 배우는 데 필요한 정부 지원을 한곳에 모았어요.</description>
+    </item>
     <item>
       <title>청년도약계좌 가입자, 청년미래적금으로 갈아탈까?</title>
       <link>https://benefitson.org/pages/article-youth-account</link>

@@ -2037,6 +2037,20 @@
       "serviceField": "농림축산어업",
       "basis": "공식분야 \"농림축산어업\" 그대로",
       "addedAt": null
+    },
+    {
+      "id": "B55284500010",
+      "menu": "생활·의료",
+      "serviceField": "농림축산어업",
+      "basis": "수동 지정",
+      "addedAt": "2026-12-23"
+    },
+    {
+      "id": "NPS000000001",
+      "menu": "노후·연금",
+      "serviceField": "생활안정",
+      "basis": "수동 지정",
+      "addedAt": "2026-12-23"
     }
   ],
   "articles": [
@@ -2169,6 +2183,16 @@
       "slug": "article-infertility-treatment-leave",
       "menu": "육아·교육",
       "addedAt": "2026-11-29"
+    },
+    {
+      "slug": "article-food-voucher",
+      "menu": "생활·의료",
+      "addedAt": "2026-12-23"
+    },
+    {
+      "slug": "article-first-pension",
+      "menu": "노후·연금",
+      "addedAt": "2026-12-23"
     }
   ]
 }
