@@ -6,20 +6,20 @@
 
 import {
   TOOL_ID, HUB_URL, PLATFORM_CHIPS, DEFAULT_PLATFORM, DEFAULT_TONE, DESKTOP_MIN_WIDTH, OCR_ENABLED,
-} from './js/config.js?v=20261223d';
-import { loadData } from './js/data.js?v=20261223d';
-import { createAbuseChecker } from './js/abuse.js?v=20261223d';
-import { createClassifier } from './js/classify.js?v=20261223d';
+} from './js/config.js?v=20261223e';
+import { loadData } from './js/data.js?v=20261223e';
+import { createAbuseChecker } from './js/abuse.js?v=20261223e';
+import { createClassifier } from './js/classify.js?v=20261223e';
 import {
   listBlanks, splitTemplate, countBlanksLeft, visibleTones, effectiveTone, templateTexts, EMOJI_TOKEN,
-} from './js/fill.js?v=20261223d';
-import { policyFlags } from './js/policy.js?v=20261223d';
-import { shouldShowChecklist } from './js/report-gate.js?v=20261223d';
-import { prepareOcr, recognizeImage, terminateOcr, isOcrBusy } from './js/ocr.js?v=20261223d';
+} from './js/fill.js?v=20261223e';
+import { policyFlags } from './js/policy.js?v=20261223e';
+import { shouldShowChecklist } from './js/report-gate.js?v=20261223e';
+import { prepareOcr, recognizeImage, terminateOcr, isOcrBusy } from './js/ocr.js?v=20261223e';
 import {
   checkReply, countChars, findPhones, phoneDigits, removePhones, pickMenu, emojiValue, closingLine, composeReply, removeClosing,
-} from './js/reply.js?v=20261223d';
-import { loadSettings, saveSettings, clearSettings, emptySettings, normalizeSettings } from './js/settings.js?v=20261223d';
+} from './js/reply.js?v=20261223e';
+import { loadSettings, saveSettings, clearSettings, emptySettings, normalizeSettings } from './js/settings.js?v=20261223e';
 
 const MSG_CHECKING = '아직 확인 중인 정보예요. 공식 안내를 꼭 확인하세요.';
 const MSG_STALE = '정책이 바뀌었을 수 있어요. 공식 안내를 확인하세요.';
@@ -1255,6 +1255,7 @@ function bindEvents() {
     if (fx) { fixIssue(fx.dataset.fix); return; }
     if (t.closest('#closingRemove')) { removeClosingNow(); return; }
     if (t.closest('#typeToggle')) { state.typesOpen = !state.typesOpen; renderReply(); return; }
+    if (t.closest('#resToggle')) { state.typesOpen = !state.typesOpen; renderResult(); return; }
     if (t.closest('#detailsToggle')) { state.detailsOpen = !state.detailsOpen; renderReply(); return; }
     const ce = t.closest('[data-emoji]');
     if (ce) { toggleEmoji(ce.dataset.emoji); return; }

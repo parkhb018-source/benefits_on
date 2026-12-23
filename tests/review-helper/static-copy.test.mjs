@@ -50,3 +50,9 @@ test('사용 방법 — 이물질 리뷰 말투 두 가지', () => {
   const how = pick(/<h2 id="howH">사용 방법<\/h2>([\s\S]*?)<\/details>/);
   assert.ok(how && how.includes('말투를 고르고(이물질 리뷰는 정중하게·진정성 있게 두 가지)'));
 });
+
+test('PC 결과 열 [유형이 맞지 않나요? 바꾸기] 버튼에 클릭 처리가 있다(1.8.0 에서 빠졌던 것)', () => {
+  const app = readFileSync(new URL('../../pages/tools/review-helper/app.js', import.meta.url), 'utf8');
+  assert.ok(html.includes('id="resToggle"'));
+  assert.ok(app.includes("t.closest('#resToggle')"));
+});
