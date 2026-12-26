@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-25",
-  "count": 1049,
+  "updatedAt": "2026-12-26",
+  "count": 1044,
   "items": [
     {
       "id": "PBLN_000000000128540",
@@ -9374,47 +9374,6 @@
       "source": "bizinfo"
     },
     {
-      "id": "PBLN_000000000128206",
-      "title": "[충북] 2026년 AX 수준진단ㆍ컨설팅 수요기업 수시 모집 공고",
-      "summary": "2026년도 산업통상부, 충청북도, 청주시가 지원하는 「충북청주 첨단 반도체패키징분야 AX 실증산단 구축사업」과 관련하여 도내 제조기업의 AI 전환(AX) 촉진 및 제조 경쟁력 강화를 위한 AX 수준진단ㆍ컨설팅 수…",
-      "summaryLength": 283,
-      "agency": "충청북도",
-      "fields": [
-        "기술"
-      ],
-      "fieldMid": "기술사업화/이전/지도",
-      "sigungu": null,
-      "regionFixed": false,
-      "regionCount": 1,
-      "regionLabel": "충북",
-      "conditions": [
-        {
-          "type": "region",
-          "op": "in",
-          "value": [
-            "충북"
-          ],
-          "required": true
-        },
-        {
-          "type": "businessType",
-          "op": "in",
-          "value": [
-            "중소기업"
-          ],
-          "required": true
-        }
-      ],
-      "period": {
-        "raw": "2026-11-30 ~ 2026-12-25",
-        "start": "2026-11-30",
-        "end": "2026-12-25",
-        "always": false
-      },
-      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128206",
-      "source": "bizinfo"
-    },
-    {
       "id": "PBLN_000000000128202",
       "title": "[인천] 2026년 연구장비 공동활용 지원사업 모집 연장 공고",
       "summary": "인천테크노파크는 인천 내 중소기업의 R&D 기술 경쟁력 강화와 사업화 가속화 촉진을 위한「인천 연구장비 공동활용 지원사업」을 추진하고 있습니다. 아래와 같이 참여기업을 모집하오니, 많은 신청 바랍니다.☞ 다음 사항…",
@@ -10855,62 +10814,6 @@
         "always": false
       },
       "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127842",
-      "source": "bizinfo"
-    },
-    {
-      "id": "PBLN_000000000127806",
-      "title": "2027년 자동차ㆍ조선산업 발전 유공(자동차산업) 포상 공고",
-      "summary": "제24회 자동차의 날을 맞이하여 2027년도「자동차ㆍ조선 산업 발전 유공자 포상」중 자동차산업 분야 발전에 기여한 유공자를 발굴하여 그 공로를 기리고자 다음과 같이 공고하오니, 관심 있으신 분들의 많은 신청 바랍니…",
-      "summaryLength": 462,
-      "agency": "산업통상부",
-      "fields": [
-        "경영"
-      ],
-      "fieldMid": "디자인/상품화/사업화",
-      "sigungu": null,
-      "regionFixed": false,
-      "regionCount": 16,
-      "regionLabel": "전국",
-      "conditions": [
-        {
-          "type": "region",
-          "op": "in",
-          "value": [
-            "서울",
-            "부산",
-            "대구",
-            "인천",
-            "전남광주",
-            "대전",
-            "울산",
-            "세종",
-            "경기",
-            "강원",
-            "충북",
-            "충남",
-            "전북",
-            "경북",
-            "경남",
-            "제주"
-          ],
-          "required": true
-        },
-        {
-          "type": "businessType",
-          "op": "in",
-          "value": [
-            "중소기업"
-          ],
-          "required": true
-        }
-      ],
-      "period": {
-        "raw": "2026-11-09 ~ 2026-12-25",
-        "start": "2026-11-09",
-        "end": "2026-12-25",
-        "always": false
-      },
-      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127806",
       "source": "bizinfo"
     },
     {
@@ -12398,47 +12301,6 @@
       "source": "bizinfo"
     },
     {
-      "id": "PBLN_000000000127426",
-      "title": "[전남광주] 2026년 청년기업 인증 계획 공고",
-      "summary": "「전라남도 청년기업 육성 및 지원 조례」제7조에 따라 전남광주통합특별시 청년기업의 활동을 적극적으로 지원하여 청년 인구 유출을 막고 ‘청년들이 기업하기 좋은 전남광주’ 조성을 위해 2026년도 전남광주통합특별시 청…",
-      "summaryLength": 469,
-      "agency": "전남광주통합특별시",
-      "fields": [
-        "기타"
-      ],
-      "fieldMid": "제도",
-      "sigungu": null,
-      "regionFixed": false,
-      "regionCount": 1,
-      "regionLabel": "전남광주",
-      "conditions": [
-        {
-          "type": "region",
-          "op": "in",
-          "value": [
-            "전남광주"
-          ],
-          "required": true
-        },
-        {
-          "type": "businessType",
-          "op": "in",
-          "value": [
-            "중소기업"
-          ],
-          "required": true
-        }
-      ],
-      "period": {
-        "raw": "상시 접수",
-        "start": null,
-        "end": null,
-        "always": true
-      },
-      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127426",
-      "source": "bizinfo"
-    },
-    {
       "id": "PBLN_000000000127424",
       "title": "[대구] 2026년 5차 대경 이음 미래모빌리티 일자리고도화 수혜기업 모집 수정 재공고(지역산업맞춤형 일자리지원사업 대경권 광역이음프로젝트)",
       "summary": "대구-경북지역 자동차부품기업간 협력을 통해 동반성장과 미래모빌리티 산업 경쟁력 강화에 도모하고자「2026년 지역산업맞춤형 일자리지원사업」 “대경 이음 미래모빌리티 일자리 고도화” 프로그램을 안내하오니, 참여를 희망…",
@@ -13849,62 +13711,6 @@
         "always": true
       },
       "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126939",
-      "source": "bizinfo"
-    },
-    {
-      "id": "PBLN_000000000126930",
-      "title": "2027년 한국표준과학연구원(KRISS) 기술홈닥터 지원사업 참여기업 모집 공고",
-      "summary": "한국표준과학연구원(KRISS)에서 전문가 부족 및 애로기술로 어려움을 겪는 중소기업을 무상으로 지원하여 기업의 부담을 줄이고 기업의 성장을 지원하고자 2027년 「KRISS 기술홈닥터 지원사업」의 참여기업을 다음과…",
-      "summaryLength": 315,
-      "agency": "과학기술정보통신부",
-      "fields": [
-        "기술"
-      ],
-      "fieldMid": "기술정보제공",
-      "sigungu": null,
-      "regionFixed": false,
-      "regionCount": 16,
-      "regionLabel": "전국",
-      "conditions": [
-        {
-          "type": "region",
-          "op": "in",
-          "value": [
-            "서울",
-            "부산",
-            "대구",
-            "인천",
-            "전남광주",
-            "대전",
-            "울산",
-            "세종",
-            "경기",
-            "강원",
-            "충북",
-            "충남",
-            "전북",
-            "경북",
-            "경남",
-            "제주"
-          ],
-          "required": true
-        },
-        {
-          "type": "businessType",
-          "op": "in",
-          "value": [
-            "중소기업"
-          ],
-          "required": true
-        }
-      ],
-      "period": {
-        "raw": "2026-10-01 ~ 2026-12-25",
-        "start": "2026-10-01",
-        "end": "2026-12-25",
-        "always": false
-      },
-      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126930",
       "source": "bizinfo"
     },
     {
@@ -17750,47 +17556,6 @@
         "always": false
       },
       "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000125997",
-      "source": "bizinfo"
-    },
-    {
-      "id": "PBLN_000000000125943",
-      "title": "[부산] 동래구 2026년 청년기업 인증 및 지원 계획 공고",
-      "summary": "「부산광역시동래구 청년기업 육성 및 지원에 관한 조례」 제6조에 따라 동래구 청년의 경제활동을 촉진하고 지역경제 활성화에 기여하고자 2026년 동래구 청년기업 인증 및 지원 계획을 다음과 같이 공고합니다.☞ 동래구…",
-      "summaryLength": 282,
-      "agency": "부산광역시",
-      "fields": [
-        "경영"
-      ],
-      "fieldMid": "디자인/상품화/사업화",
-      "sigungu": "동래구",
-      "regionFixed": false,
-      "regionCount": 1,
-      "regionLabel": "부산",
-      "conditions": [
-        {
-          "type": "region",
-          "op": "in",
-          "value": [
-            "부산"
-          ],
-          "required": true
-        },
-        {
-          "type": "businessType",
-          "op": "in",
-          "value": [
-            "중소기업"
-          ],
-          "required": true
-        }
-      ],
-      "period": {
-        "raw": "상시 접수",
-        "start": null,
-        "end": null,
-        "always": true
-      },
-      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000125943",
       "source": "bizinfo"
     },
     {
