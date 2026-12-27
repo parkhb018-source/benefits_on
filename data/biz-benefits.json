@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-26",
-  "count": 1044,
+  "updatedAt": "2026-12-27",
+  "count": 1043,
   "items": [
     {
       "id": "PBLN_000000000128540",
@@ -13890,47 +13890,6 @@
         "always": true
       },
       "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126884",
-      "source": "bizinfo"
-    },
-    {
-      "id": "PBLN_000000000126877",
-      "title": "[경남] 창원시 2026년 창원지능형의료기기지원센터 활성화 지원사업 수정 공고(AI 빅데이터 기반 의료바이오 첨단기기 연구제조센터 구축사업)",
-      "summary": "산업통상자원부 ⸢AI 빅데이터 기반 의료바이오 첨단기기 연구제조센터 구축사업 ⸥을 통해 창원시가 지원하는 2026년 창원지능형의료기기지원센터 활성화 지원사업을 안내하오니 관심있는 기업들의 많은 참여 바랍니다.☞ 관…",
-      "summaryLength": 313,
-      "agency": "경상남도",
-      "fields": [
-        "기술"
-      ],
-      "fieldMid": "기술사업화/이전/지도",
-      "sigungu": null,
-      "regionFixed": false,
-      "regionCount": 1,
-      "regionLabel": "경남",
-      "conditions": [
-        {
-          "type": "region",
-          "op": "in",
-          "value": [
-            "경남"
-          ],
-          "required": true
-        },
-        {
-          "type": "businessType",
-          "op": "in",
-          "value": [
-            "중소기업"
-          ],
-          "required": true
-        }
-      ],
-      "period": {
-        "raw": "상시 접수",
-        "start": null,
-        "end": null,
-        "always": true
-      },
-      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126877",
       "source": "bizinfo"
     },
     {
