@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-27",
-  "count": 1043,
+  "updatedAt": "2026-12-28",
+  "count": 1039,
   "items": [
     {
       "id": "PBLN_000000000128540",
@@ -1705,47 +1705,6 @@
         "always": false
       },
       "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128505",
-      "source": "bizinfo"
-    },
-    {
-      "id": "PBLN_000000000128504",
-      "title": "2026년 베트남 호치민ㆍ하노이 K-뷰티 상담회 수출컨소시엄 참여기업 모집 공고(전북해외통상거점센터(베트남))",
-      "summary": "전북특별자치도경제통상진흥원에서는 국내 K-뷰티 기업의 베트남 시장 진출과 신규 수출 판로 개척을 지원하고자 호치민과 하노이에서 수출상담회를 개최합니다. 현지 유망 수입ㆍ유통기업과의 비즈니스 상담을 통해 새로운 수출…",
-      "summaryLength": 263,
-      "agency": "전북특별자치도",
-      "fields": [
-        "수출"
-      ],
-      "fieldMid": "시장개척",
-      "sigungu": null,
-      "regionFixed": true,
-      "regionCount": 1,
-      "regionLabel": "전북",
-      "conditions": [
-        {
-          "type": "region",
-          "op": "in",
-          "value": [
-            "전북"
-          ],
-          "required": true
-        },
-        {
-          "type": "businessType",
-          "op": "in",
-          "value": [
-            "중소기업"
-          ],
-          "required": true
-        }
-      ],
-      "period": {
-        "raw": "2026-12-17 ~ 2026-12-27",
-        "start": "2026-12-17",
-        "end": "2026-12-27",
-        "always": false
-      },
-      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128504",
       "source": "bizinfo"
     },
     {
@@ -4961,62 +4920,6 @@
       "source": "bizinfo"
     },
     {
-      "id": "PBLN_000000000128424",
-      "title": "2027년 일본 도쿄 K-F&B 판로 정착 및 수출 확대 수출컨소시엄 참여기업 모집 변경 공고(FOODEX JAPAN 2027 & 팝업스토어)",
-      "summary": "(재)진주바이오산업진흥원은 국내 식품 관련 중소기업의 해외시장 진출 및 판로 정착을 위해 2026. 12. 15. 공고한 「2027 일본 도쿄 K-F&B 판로 정착 및 수출 확대 수출컨소시엄」 참여기업 모집공고의 …",
-      "summaryLength": 355,
-      "agency": "중소벤처기업부",
-      "fields": [
-        "수출"
-      ],
-      "fieldMid": "시장개척",
-      "sigungu": null,
-      "regionFixed": false,
-      "regionCount": 16,
-      "regionLabel": "전국",
-      "conditions": [
-        {
-          "type": "region",
-          "op": "in",
-          "value": [
-            "서울",
-            "부산",
-            "대구",
-            "인천",
-            "전남광주",
-            "대전",
-            "울산",
-            "세종",
-            "경기",
-            "강원",
-            "충북",
-            "충남",
-            "전북",
-            "경북",
-            "경남",
-            "제주"
-          ],
-          "required": true
-        },
-        {
-          "type": "businessType",
-          "op": "in",
-          "value": [
-            "중소기업"
-          ],
-          "required": true
-        }
-      ],
-      "period": {
-        "raw": "2026-12-15 ~ 2026-12-27",
-        "start": "2026-12-15",
-        "end": "2026-12-27",
-        "always": false
-      },
-      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128424",
-      "source": "bizinfo"
-    },
-    {
       "id": "PBLN_000000000128423",
       "title": "2027년 기업훈련 탄력운영제 참여기업 모집 공고",
       "summary": "2026년 사업주 직업능력개발훈련 사업의 일환으로 실시하는「기업훈련 탄력운영제」를 붙임과 같이 공고하오니 많은 참여 바랍니다.☞ 고용보험 가입한 기업 중 자체훈련 수요가 있는 모든 기업☞「사업주 직업능력개발훈련 지…",
@@ -5932,62 +5835,6 @@
         "always": false
       },
       "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128397",
-      "source": "bizinfo"
-    },
-    {
-      "id": "PBLN_000000000128396",
-      "title": "2027년 중국 상하이 화동권 프리미엄 소비재 글로벌 판로개척 수출컨소시엄 참여기업 모집 공고",
-      "summary": "중국시장진출을 위해 2027 중국 상하이 화동권 프리미엄 소비재 글로벌 판로개척 수출 컨소시엄에 참가할 업체를 다음과 같이 모집하오니 많은 참여 바랍니다.☞ 중소기업기본법 제2조에 따른 대한민국 중소기업- 업체 및…",
-      "summaryLength": 266,
-      "agency": "중소벤처기업부",
-      "fields": [
-        "수출"
-      ],
-      "fieldMid": "시장개척",
-      "sigungu": null,
-      "regionFixed": false,
-      "regionCount": 16,
-      "regionLabel": "전국",
-      "conditions": [
-        {
-          "type": "region",
-          "op": "in",
-          "value": [
-            "서울",
-            "부산",
-            "대구",
-            "인천",
-            "전남광주",
-            "대전",
-            "울산",
-            "세종",
-            "경기",
-            "강원",
-            "충북",
-            "충남",
-            "전북",
-            "경북",
-            "경남",
-            "제주"
-          ],
-          "required": true
-        },
-        {
-          "type": "businessType",
-          "op": "in",
-          "value": [
-            "중소기업"
-          ],
-          "required": true
-        }
-      ],
-      "period": {
-        "raw": "2026-12-14 ~ 2026-12-27",
-        "start": "2026-12-14",
-        "end": "2026-12-27",
-        "always": false
-      },
-      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128396",
       "source": "bizinfo"
     },
     {
@@ -30115,61 +29962,6 @@
         "always": true
       },
       "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120509",
-      "source": "bizinfo"
-    },
-    {
-      "id": "PBLN_000000000120474",
-      "title": "2026년 판판셀러 지원사업 온라인쇼핑몰 통합관리시스템 모집 공고",
-      "summary": "판판셀러는 국내 민간 온라인쇼핑몰과 시스템을 연동하여 상품, 주문, 문의, 통계 등을 일괄 처리하도록 지원하는 온라인 쇼핑몰 통합관리 시스템입니다.☞ 중기업, 소기업, 소상공인① 중소기업이 제조ㆍ위탁하여 '생산'한…",
-      "summaryLength": 198,
-      "agency": "중소벤처기업부",
-      "fields": [
-        "내수"
-      ],
-      "fieldMid": "온라인",
-      "sigungu": null,
-      "regionFixed": false,
-      "regionCount": 15,
-      "regionLabel": "전국",
-      "conditions": [
-        {
-          "type": "region",
-          "op": "in",
-          "value": [
-            "서울",
-            "부산",
-            "대구",
-            "인천",
-            "대전",
-            "울산",
-            "세종",
-            "경기",
-            "강원",
-            "충북",
-            "충남",
-            "전북",
-            "경북",
-            "경남",
-            "제주"
-          ],
-          "required": true
-        },
-        {
-          "type": "businessType",
-          "op": "in",
-          "value": [
-            "중소기업"
-          ],
-          "required": true
-        }
-      ],
-      "period": {
-        "raw": "2026-04-07 ~ 2026-12-27",
-        "start": "2026-04-07",
-        "end": "2026-12-27",
-        "always": false
-      },
-      "applyUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120474",
       "source": "bizinfo"
     },
     {
