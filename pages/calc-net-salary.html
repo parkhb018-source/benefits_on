@@ -75,7 +75,7 @@
 <script src="/assets/js/analytics.js"></script>
 </head>
 <body>
-<!-- policy-deps: income-tax:insurance.pensionRate, income-tax:insurance.pensionCap, income-tax:insurance.healthRate, income-tax:insurance.ltCareRate, income-tax:insurance.employmentRate, income-tax:basicDeductionPerPerson, income-tax:wageDeduction.cap, income-tax:wageIncomeTaxCredit.lowThreshold, income-tax:wageIncomeTaxCredit.lowRate, income-tax:wageIncomeTaxCredit.highRate, income-tax:wageIncomeTaxCredit.capBrackets.0.cap, income-tax:wageIncomeTaxCredit.capBrackets.2.cap, income-tax:localIncomeTax.rate -->
+<!-- policy-deps: income-tax:insurance.pensionRate, income-tax:insurance.pensionCap, income-tax:insurance.healthRate, income-tax:insurance.ltCareRate, income-tax:insurance.employmentRate, income-tax:localIncomeTax.rate -->
 <ins class="kakao_ad_area" style="display:none;"
 data-ad-unit = "DAN-ntJWItYnhuyVV5W8"
 data-ad-width = "320"
@@ -167,7 +167,7 @@ data-ad-height = "100"></ins>
             <p class="result-note-small">
               ※ 2027년 기준 (국민연금 5%, 건강보험 3.595%, 장기요양보험 건강보험료×13.90%, 고용보험 1.0%)<br>
               ※ 실제 보험료는 10원 미만을 떼고 부과돼 몇 원 차이가 날 수 있습니다.<br>
-              ※ 소득세는 간이세액표 기준 근사치이며, 실제 납부액과 다를 수 있습니다.<br>
+              ※ 간이세액표 100% 기준이에요. 8~20세 자녀가 있거나 80%·120%를 골랐다면 달라져요.<br>
               ※ 정확한 금액은 회사 급여명세서 또는 국세청 홈택스를 통해 확인하세요.
             </p>
           </div>
@@ -190,19 +190,19 @@ data-ad-height = "100"></ins>
           </tbody>
         </table>
         <p>2027년에는 국민연금이 4.75%에서 5%로, 장기요양보험이 건강보험료의 13.14%에서 13.90%로, 고용보험이 0.9%에서 1.0%로 올랐습니다. 월급 300만원이면 4대보험으로 한 달에 약 1만 1천원을 더 냅니다.</p>
-        <h3>② 근로소득공제 (연간)</h3>
-        <p>과세 대상 소득을 줄여주는 공제로, 총급여 구간에 따라 공제율이 달라집니다. 500만원 이하분은 70%, 500만~1,500만원 구간은 40%, 1,500만~4,500만원 구간은 15%, 4,500만~1억원 구간은 5%가 적용되며, 공제액은 최대 2,000만원까지만 인정됩니다.</p>
-        <h3>③ 종합소득세 (초과누진세율)</h3>
+        <h3>② 소득세와 지방소득세</h3>
+        <p>회사는 매달 소득세를 직접 계산하지 않고 국세청 <strong>근로소득 간이세액표</strong>에서 월급과 가족 수에 맞는 금액을 찾아 뗍니다. 이 계산기도 같은 표를 씁니다. 지방소득세는 그 소득세의 10%입니다.</p>
         <table>
-          <thead><tr><th>과세표준</th><th>세율</th><th>누진공제</th></tr></thead>
+          <thead><tr><th>월급 (세전)</th><th>1명</th><th>2명</th><th>3명</th></tr></thead>
           <tbody>
-            <tr><td>1,400만원 이하</td><td>6%</td><td>0원</td></tr>
-            <tr><td>5,000만원 이하</td><td>15%</td><td>126만원</td></tr>
-            <tr><td>8,800만원 이하</td><td>24%</td><td>576만원</td></tr>
-            <tr><td>1억 5,000만원 이하</td><td>35%</td><td>1,544만원</td></tr>
+            <tr><td>200만원</td><td>19,520원</td><td>14,750원</td><td>6,600원</td></tr>
+            <tr><td>300만원</td><td>74,350원</td><td>56,850원</td><td>31,940원</td></tr>
+            <tr><td>400만원</td><td>195,960원</td><td>167,950원</td><td>109,590원</td></tr>
+            <tr><td>500만원</td><td>335,470원</td><td>306,710원</td><td>237,850원</td></tr>
           </tbody>
         </table>
-        <p>여기에 부양가족 1인당 150만원의 기본공제를 뺀 뒤 세율을 적용하고, 근로소득세액공제(산출세액 130만원 이하분 55%, 초과분 30%, 총급여 구간별 한도 74만~50만원)를 다시 차감해 최종 소득세를 구합니다. 지방소득세는 이 소득세의 10%입니다.</p>
+        <p>간이세액표 100% 기준이에요. 8~20세 자녀가 있거나 80%·120%를 골랐다면 달라져요. 월급이 1,000만원을 넘으면 표에 적힌 계산식으로 구합니다.</p>
+        <p>매달 떼는 소득세는 미리 내는 금액이라, 실제로 낼 세금과의 차이는 다음 해 초 연말정산에서 돌려받거나 더 냅니다. 이번 연말정산 결과가 궁금하면 <a href="calc-tax-refund">연말정산 환급 계산기</a>를 이용하세요.</p>
 
         <div style="margin:40px 0;text-align:center;">
           <ins class="adsbygoogle"
@@ -218,12 +218,12 @@ data-ad-height = "100"></ins>
         <table>
           <thead><tr><th>구분</th><th>연봉 3,600만원 · 부양가족 2명</th><th>연봉 5,000만원 · 부양가족 1명</th></tr></thead>
           <tbody>
-            <tr><td>월 4대보험 공제</td><td>약 30만 3천원</td><td>약 42만 1천원</td></tr>
-            <tr><td>월 소득세+지방세</td><td>약 8만 1천원</td><td>약 25만 3천원</td></tr>
-            <tr><td>월 실수령액</td><td>약 262만원</td><td>약 349만원</td></tr>
+            <tr><td>월 4대보험 공제</td><td>302,841원</td><td>420,613원</td></tr>
+            <tr><td>월 소득세+지방소득세</td><td>62,535원</td><td>239,052원</td></tr>
+            <tr><td>월 실수령액</td><td>2,634,624원</td><td>3,507,002원</td></tr>
           </tbody>
         </table>
-        <p>같은 연봉이라도 부양가족 수가 많을수록 기본공제가 늘어 소득세 부담이 줄어들고, 실수령액은 커집니다.</p>
+        <p>같은 연봉이라도 부양가족 수가 많으면 매달 떼는 소득세가 줄어 실수령액이 커집니다. 월급 300만원이면 혼자일 때 74,350원, 2명일 때 56,850원을 뗍니다.</p>
 
         <h2>자주 묻는 질문</h2>
         <h3>Q. 상여금이나 비과세 수당도 포함해서 입력해야 하나요?</h3>
@@ -237,10 +237,7 @@ data-ad-height = "100"></ins>
           <p><strong>이 계산기의 기준</strong></p>
           <ul>
             <li>4대보험 근로자 부담 요율 — 국민연금법·국민건강보험법·노인장기요양보험법·고용산재보험료징수법 시행령의 2027년 요율. 국민연금 기준소득월액 상한 659만원은 2027년 6월까지 · 기준 연도 2027 · 확인일 2027-01-01 · <a href="https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0038M0.do" target="_blank" rel="noopener" style="color: var(--primary);">출처 ↗</a></li>
-            <li>근로소득공제 — 소득세법 제47조 (2026년·2027년 소득에 같은 기준) · 확인일 2027-01-01 · <a href="https://www.law.go.kr/법령/소득세법/제47조" target="_blank" rel="noopener" style="color: var(--primary);">출처 ↗</a></li>
-            <li>기본공제(1인당) — 소득세법 제50조 (2026년·2027년 소득에 같은 금액) · 확인일 2027-01-01 · <a href="https://www.law.go.kr/법령/소득세법/제50조" target="_blank" rel="noopener" style="color: var(--primary);">출처 ↗</a></li>
-            <li>종합소득세 기본세율 — 소득세법 제55조 (2026년·2027년 소득에 같은 기준) · 확인일 2027-01-01 · <a href="https://www.law.go.kr/법령/소득세법/제55조" target="_blank" rel="noopener" style="color: var(--primary);">출처 ↗</a></li>
-            <li>근로소득세액공제 — 국가법령정보센터 - 소득세법 제59조(근로소득세액공제) · 기준 연도 2026 · <a href="https://www.law.go.kr/법령/소득세법/제59조" target="_blank" rel="noopener" style="color: var(--primary);">출처 ↗</a></li>
+            <li>매달 떼는 소득세(간이세액표) — 소득세법 시행령 별표 2(2026.2.27 개정) · 기준 연도 2027 · 확인일 2027-01-01 · <a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=164357181&amp;bylClsCd=110201" target="_blank" rel="noopener" style="color: var(--primary);">출처 ↗</a></li>
             <li>지방소득세 — 지방세법 제92조 · 기준 연도 2027 · 확인일 2027-01-01 · <a href="https://www.law.go.kr/법령/지방세법/제92조" target="_blank" rel="noopener" style="color: var(--primary);">출처 ↗</a></li>
           </ul>
           <p style="margin-bottom:0;">계산 결과는 참고용입니다. 바로잡은 내용은 <a href="updates" style="color: var(--primary);">업데이트 기록</a>에서 볼 수 있습니다.</p>
@@ -268,10 +265,11 @@ data-ad-height = "100"></ins>
 
   <script src="../main.js?v=20270101a"></script>
   <script type="module">
-    import { calcNetSalary } from '../engine/income-tax-calculator.js';
+    import { calcNetSalary } from '../engine/income-tax-calculator.js?v=20270101';
 
     let isAnnualMode = true;
     let policy = null;
+    let taxTable = null;
 
     const tabAnnual  = document.getElementById('tabAnnual');
     const tabMonthly = document.getElementById('tabMonthly');
@@ -289,9 +287,9 @@ data-ad-height = "100"></ins>
       }
     }, { once: true });
 
-    fetch('../data/income-tax-policy.json?v=20270101')
-      .then((res) => res.json())
-      .then((data) => { policy = data; })
+    Promise.all(['income-tax-policy', 'withholding-tax-table'].map((name) =>
+      fetch('../data/' + name + '.json?v=20270101b').then((res) => res.json())))
+      .then(([p, t]) => { policy = p; taxTable = t; })
       .catch(() => {
         document.getElementById('netMonthly').textContent = '정책 데이터를 불러오지 못했습니다';
       });
@@ -314,13 +312,13 @@ data-ad-height = "100"></ins>
     });
 
     document.getElementById('calcBtn').addEventListener('click', function () {
-      if (!policy) return;
+      if (!policy || !taxTable) return;
 
       const inputVal  = parseFloat(salaryInput.value) || 0;
       const dependents = parseInt(document.getElementById('dependent-count').value);
       const annualGross = isAnnualMode ? inputVal * 10000 : inputVal * 10000 * 12;
 
-      const result = calcNetSalary({ annualGross, dependents }, policy);
+      const result = calcNetSalary({ annualGross, dependents }, policy, taxTable);
       const { insurance, incomeTax, localTax, totalDeduction, netMonthly, netAnnual } = result;
 
       document.getElementById('netMonthly').textContent = netMonthly.toLocaleString() + '원';

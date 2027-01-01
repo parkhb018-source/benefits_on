@@ -2,7 +2,7 @@
   "meta": {
     "policyName": "근로소득세·4대보험 계산 (실수령액·연말정산 공통)",
     "version": "2026.1",
-    "lastUpdated": "2026-09-21",
+    "lastUpdated": "2027-01-01",
     "note": "정책 숫자가 바뀌면 이 파일만 수정한다. 계산 로직(engine/income-tax-calculator.js)은 건드리지 않는다."
   },
   "sources": [
@@ -24,8 +24,8 @@
       "id": "law-wage-income-tax-credit",
       "title": "국가법령정보센터 - 소득세법 제59조(근로소득세액공제)",
       "url": "https://www.law.go.kr/법령/소득세법/제59조",
-      "checkedDate": null,
-      "note": "2026-11-29 조문 제목만 확인(이전에는 제55조로 잘못 연결). 공제율·한도 값은 아직 원문과 대조하지 않음"
+      "checkedDate": "2027-01-01",
+      "note": "산출세액 130만원 이하 55%, 초과분 30%. 한도(제2항): 총급여 3,300만원 이하 74만원, 7,000만원 이하 74만원−초과액×0.8%(최저 66만원), 1억 2,000만원 이하 66만원−초과액×50%(최저 50만원), 초과 50만원−초과액×50%(최저 20만원)"
     },
     {
       "id": "insurance-rates-2027",
@@ -77,10 +77,12 @@
     "lowThreshold": 1300000,
     "lowRate": 0.55,
     "highRate": 0.3,
+    "capNote": "한도 = base − (총급여 − threshold) × rate, min보다 작으면 min",
     "capBrackets": [
-      { "max": 33000000, "cap": 740000 },
-      { "max": 70000000, "cap": 660000 },
-      { "max": null,     "cap": 500000 }
+      { "max": 33000000,  "base": 740000, "threshold": 0,         "rate": 0,     "min": 740000 },
+      { "max": 70000000,  "base": 740000, "threshold": 33000000,  "rate": 0.008, "min": 660000 },
+      { "max": 120000000, "base": 660000, "threshold": 70000000,  "rate": 0.5,   "min": 500000 },
+      { "max": null,      "base": 500000, "threshold": 120000000, "rate": 0.5,   "min": 200000 }
     ],
     "sourceId": "law-wage-income-tax-credit"
   },

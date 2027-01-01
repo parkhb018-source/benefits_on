@@ -1360,6 +1360,8 @@ function validateDeliveryFeeRatesMatch() {
 const POLICY_FILE_ALIASES = {
   'constants': 'constants.json',
   'income-tax': 'income-tax-policy.json',
+  'year-end-tax': 'year-end-tax-policy.json',
+  'withholding-tax': 'withholding-tax-table.json',
   'youth-deposit': 'youth-deposit-policy.json',
   'retirement-pay': 'retirement-pay-net-calculator-policy.json',
   'parental-leave': 'parental-leave-policy.json',

@@ -300,10 +300,38 @@
     },
     "income-tax.wageIncomeTaxCredit": {
       "label": "근로소득세액공제",
-      "sourceName": "국가법령정보센터 - 소득세법 제59조(근로소득세액공제)",
+      "sourceName": "소득세법 제59조 (2026년·2027년 소득에 같은 기준)",
       "sourceUrl": "https://www.law.go.kr/법령/소득세법/제59조",
+      "baseYear": null,
+      "verifiedAt": "2027-01-01"
+    },
+    "withholding-tax.rows": {
+      "label": "매달 떼는 소득세(간이세액표)",
+      "sourceName": "소득세법 시행령 별표 2(2026.2.27 개정)",
+      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=164357181&bylClsCd=110201",
+      "baseYear": 2027,
+      "verifiedAt": "2027-01-01"
+    },
+    "year-end-tax.insurance2026": {
+      "label": "2026년 4대보험 근로자 부담 요율",
+      "sourceName": "국민연금공단 연금보험료 안내(4.75%, 상한 1~6월 637만원·7~12월 659만원), 2026년 건강보험 3.595%·장기요양 13.14%·고용보험 0.9%",
+      "sourceUrl": "https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0038M0.do",
       "baseYear": 2026,
-      "verifiedAt": null
+      "verifiedAt": "2027-01-01"
+    },
+    "year-end-tax.card": {
+      "label": "신용카드 등 소득공제",
+      "sourceName": "조세특례제한법 제126조의2",
+      "sourceUrl": "https://www.law.go.kr/법령/조세특례제한법/제126조의2",
+      "baseYear": 2026,
+      "verifiedAt": "2027-01-01"
+    },
+    "year-end-tax.specialCredits": {
+      "label": "의료비·교육비·기부금·보험료 세액공제, 표준세액공제",
+      "sourceName": "소득세법 제59조의4",
+      "sourceUrl": "https://www.law.go.kr/법령/소득세법/제59조의4",
+      "baseYear": 2026,
+      "verifiedAt": "2027-01-01"
     },
     "income-tax.localIncomeTax": {
       "label": "지방소득세",
@@ -522,8 +550,8 @@
     "calc-minimum-wage": ["constants.minimumWage", "constants.minimumWage2027", "constants.overtimePay"],
     "calc-weekly-holiday-pay": ["constants.minimumWage", "constants.minimumWage2027", "constants.weeklyHolidayPay"],
     "calc-unemployment": ["constants.unemployment", "constants.unemployment2027", "constants.unemploymentRules"],
-    "calc-net-salary": ["income-tax.insurance", "income-tax.wageDeduction", "income-tax.basicDeductionPerPerson", "income-tax.incomeTaxBrackets", "income-tax.wageIncomeTaxCredit", "income-tax.localIncomeTax"],
-    "calc-tax-refund": ["income-tax.wageDeduction", "income-tax.basicDeductionPerPerson", "income-tax.incomeTaxBrackets", "income-tax.wageIncomeTaxCredit"],
+    "calc-net-salary": ["income-tax.insurance", "withholding-tax.rows", "income-tax.localIncomeTax"],
+    "calc-tax-refund": ["income-tax.wageDeduction", "income-tax.basicDeductionPerPerson", "year-end-tax.insurance2026", "year-end-tax.card", "income-tax.incomeTaxBrackets", "income-tax.wageIncomeTaxCredit", "year-end-tax.specialCredits", "withholding-tax.rows", "income-tax.localIncomeTax"],
     "calc-parental-leave": ["parental-leave.general", "parental-leave.benefitFloor", "parental-leave.parents66", "parental-leave.singleParent", "parental-leave.eligibility"],
     "calc-retirement-pay": ["retirement-pay.eligibility", "retirement-pay.severancePayFormula", "retirement-pay.retirementTax", "retirement-pay.localIncomeTax", "retirement-pay.irpMandatoryTransfer"],
     "calc-youth-deposit": ["youth-deposit.eligibility", "youth-deposit.loan", "youth-deposit.interestSubsidy"]

@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "policyName": "연말정산 환급 계산 (2026년에 번 소득)",
+    "version": "2026.1",
+    "lastUpdated": "2027-01-01",
+    "note": "연말정산 계산기 전용. 근로소득공제·세율·근로소득세액공제·기본공제는 income-tax-policy.json, 이미 낸 세금 추정은 withholding-tax-table.json 을 함께 쓴다. 보험료율은 실수령액 계산기(2027년)와 달라 여기에 따로 둔다."
+  },
+  "incomeYear": 2026,
+  "insurance2026": {
+    "pensionRate": 0.0475,
+    "pensionCaps": [
+      { "months": 6, "cap": 6370000, "period": "1~6월" },
+      { "months": 6, "cap": 6590000, "period": "7~12월" }
+    ],
+    "healthRate": 0.03595,
+    "ltCareRate": 0.1314,
+    "employmentRate": 0.009
+  },
+  "card": {
+    "minSpendRate": 0.25,
+    "creditRate": 0.15,
+    "checkRate": 0.3,
+    "limits": [
+      { "max": 70000000, "cap": 3000000 },
+      { "max": null,     "cap": 2500000 }
+    ]
+  },
+  "specialCredits": {
+    "medical": { "rate": 0.15, "thresholdRate": 0.03, "otherFamilyCap": 7000000 },
+    "education": { "rate": 0.15, "universityCapPerPerson": 9000000, "schoolCapPerPerson": 3000000 },
+    "donation": { "incomeLimitRate": 0.3, "tierLimit": 10000000, "rate": 0.15, "highRate": 0.3 },
+    "insurancePremium": { "rate": 0.12, "cap": 1000000 },
+    "standardTaxCredit": 130000
+  }
+}
