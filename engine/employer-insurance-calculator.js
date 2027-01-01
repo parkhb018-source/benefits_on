@@ -13,7 +13,9 @@ function yearKey(policy, year) {
     years.indexOf(key) === -1 ||
     policy.pension.rateBp[key] === undefined ||
     policy.health.rateBp[key] === undefined ||
-    policy.ltCare.ratioToHealthBp[key] === undefined
+    policy.ltCare.ratioToHealthBp[key] === undefined ||
+    policy.employment.unemploymentRateBp[key] === undefined ||
+    policy.employment.stabilityRateBp[key] === undefined
   ) {
     throw new Error('정의되지 않은 연도: ' + year);
   }
@@ -35,6 +37,8 @@ export function calcEmployee(input, policy, year) {
   const salary = toSalary(input && input.salary);
   const over60 = !!(input && input.over60);
   const retirementEligible = !!(input && input.retirementEligible);
+  const employmentInsured = !(input && input.employmentInsured === false); // 값이 없으면 가입한 것으로 본다
+  const hiredAfter65 = !!(input && input.hiredAfter65);
 
   const p = policy.pension;
   let pensionBase = 0;
@@ -51,10 +55,16 @@ export function calcEmployee(input, policy, year) {
   const ltCareTotal = applyBp(healthTotal, policy.ltCare.ratioToHealthBp[key]);
   const ltCare = Math.floor(ltCareTotal / policy.ltCare.employerDivisor);
 
-  const insurance = pension + health + ltCare;
+  // 고용보험: 실업급여(절반 부담)와 고용안정·직업능력개발(사업주만 부담)을 따로 계산해 각각 원 미만을 버린 뒤 더한다.
+  // 65세 이후에 새로 채용한 직원은 실업급여 보험료만 내지 않는다.
+  const e = policy.employment;
+  const unemployment = hiredAfter65 ? 0 : applyBp(salary, e.unemploymentRateBp[key] / e.unemploymentEmployerDivisor);
+  const employment = employmentInsured ? unemployment + applyBp(salary, e.stabilityRateBp[key]) : 0;
+
+  const insurance = pension + health + ltCare + employment;
   const retirementReserve = retirementEligible ? Math.floor(salary / policy.retirement.monthlyDivisor) : 0;
 
-  return { pensionBase, pension, health, ltCare, insurance, retirementReserve };
+  return { pensionBase, pension, health, ltCare, employment, insurance, retirementReserve };
 }
 
 export function calcPayroll(employees, policy, year) {

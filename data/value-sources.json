@@ -375,6 +375,20 @@
       "baseYear": 2026,
       "verifiedAt": null
     },
+    "constants.emergencyWelfare2027": {
+      "label": "긴급복지 생계지원 금액·소득·재산 기준 (2027년)",
+      "sourceName": "보건복지부고시 제2026-265호 긴급지원 지원금액 및 재산의 합계액 기준",
+      "sourceUrl": "https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000290212",
+      "baseYear": 2027,
+      "verifiedAt": "2027-01-01"
+    },
+    "constants.nearPoorMedical2027": {
+      "label": "차상위 본인부담경감 소득 기준 (2027년 기준 중위소득 50%)",
+      "sourceName": "보건복지부 기준 중위소득 안내 (연도별 기준 중위소득 표)",
+      "sourceUrl": "https://www.mohw.go.kr/menu.es?mid=a10708010900",
+      "baseYear": 2027,
+      "verifiedAt": "2027-01-01"
+    },
     "employer-insurance.pension": {
       "label": "국민연금 보험료율·기준소득월액 상하한 (사업주 부담)",
       "sourceName": "국민연금공단 알기 쉬운 국민연금: 연금보험료",
@@ -395,6 +409,13 @@
       "sourceUrl": "https://www.korea.kr/news/policyNewsView.do?newsId=148974757",
       "baseYear": 2027,
       "verifiedAt": "2026-12-02"
+    },
+    "employer-insurance.employment": {
+      "label": "고용보험료율·적용 소득 기준 (사업주 부담)",
+      "sourceName": "고용산재보험료징수법 시행령 제12조 제1항(대통령령 제37053호), 고용보험법 시행령 제3조 제1항(대통령령 제37052호)",
+      "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=293683&efYd=20270101",
+      "baseYear": 2027,
+      "verifiedAt": "2027-01-01"
     },
     "employer-insurance.retirement": {
       "label": "퇴직금 지급 기준",

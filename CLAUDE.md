@@ -33,7 +33,8 @@
    - `policies.json` → `window.POLICIES` (정책 목록·마감일)
    - `matching-rules.json` → `window.MATCHING_RULES` (자가진단 매칭 규칙)
 3. DOM 반영은 **데이터 속성**으로 동작: `data-policy="path.to.value"`(점 표기 중첩 경로),
-   `data-policy-default` / `data-policy-min` / `data-policy-date`, `.policy-data-badge` 등.
+   `data-policy-default` / `data-policy-min` 등.
+   정리글의 "공식 자료 확인일" 배지(`.policy-data-badge`)는 HTML에 적힌 날짜를 그대로 보여 주며 스크립트가 바꾸지 않는다.
    포맷터는 `data-policy-format`(`currency`/`currency-man`/`number`/`percent`)로 지정.
 4. 관리자 저장 시 `window.htkonApplyConstants` / `htkonApplyPolicies`로 **새로고침 없이 즉시 반영**.
 
@@ -125,7 +126,7 @@ gov24 원문(CSV·JSON)이 실제로 갱신됐을 때만 쓰는 것이고, 그 �
   `scope`는 필수: `"content"`(정책·정리글·계산기 숫자 등 이용자가 알아야 할 내용) 또는 `"site"`(사이트 구조·표시 방식 변경).
   빠지거나 다른 값이면 빌드 실패.
 - 정책 값을 새로 넣거나 공식 원문과 대조했으면 `data/value-sources.json`의 해당 그룹 `sourceName`·`sourceUrl`·`verifiedAt`을 갱신한다.
-- "기준 최신 데이터" 날짜는 글 전체의 숫자를 공식 자료와 대조했을 때만 바꾼다. 일부만 고치면 "업데이트" 날짜만 바꾼다.
+- 정리글 배지의 "공식 자료 확인일" 날짜는 글 전체의 숫자를 공식 자료와 대조했을 때만 바꾼다. 일부만 고치면 "업데이트" 날짜만 바꾼다.
 
 ---
 

@@ -119,6 +119,7 @@ a { color: var(--color-accent); }
 .num-input:focus { background: #eaf2ff; }
 .money-input .unit { padding: 0 14px; color: var(--color-sub); white-space: nowrap; }
 .salary-man { margin: 4px 0 6px; min-height: 1.3em; font-size: 0.85rem; color: var(--color-accent); text-align: right; font-weight: 700; }
+.low-pay-note { margin: 0 0 8px; padding: 10px 12px; border-radius: 12px; background: #f7f8fa; font-size: 0.85rem; color: var(--color-text); }
 .check { display: flex; align-items: flex-start; gap: 8px; font-size: 0.9rem; margin-top: 6px; cursor: pointer; }
 .check input { width: 18px; height: 18px; margin: 2px 0 0; flex-shrink: 0; }
 
@@ -190,6 +191,10 @@ a { color: var(--color-accent); }
   html { font-size: 16px; }
   .panel { padding: 18px 14px; }
   .app-main { padding: 0 12px 32px; }
+  /* 직원별 표 6칸이 390px 화면에 들어가도록 머리글은 두 줄로 나누고 여백·글자를 줄인다 */
+  .staff-table { font-size: 0.75rem; }
+  .staff-table th, .staff-table td { padding: 8px 3px; }
+  .staff-table thead th { white-space: normal; word-break: keep-all; }
 }
 
 /* 공통 꼬리말 링크 — 다른 도구와 같게 */

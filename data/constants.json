@@ -554,6 +554,24 @@
     },
     "source": "조세특례제한법 제100조의3·제100조의5·부칙 제61조(법률 제22152호, 2026.12.22)"
   },
+  "emergencyWelfare2027": {
+    "year": 2027,
+    "incomePct": 75,
+    "income": { "1": 2052032, "2": 3360484, "3": 4288568, "4": 5197414, "5": 6047264, "6": 6846901 },
+    "incomeStep": 767598,
+    "livelihood": { "1": 800200, "2": 1314900, "3": 1680200, "4": 2038500, "5": 2375500, "6": 2694700 },
+    "livelihoodStep": 307600,
+    "priorityPayment": 300000,
+    "assetLimit": { "metro": 241000000, "city": 152000000, "rural": 130000000 },
+    "housingDeduction": { "metro": 69000000, "city": 42000000, "rural": 35000000 },
+    "source": "보건복지부고시 제2026-265호(2026.12.22) 긴급지원 지원금액 및 재산의 합계액 기준(2027.1.1 지급분부터). 소득은 2027년 기준 중위소득의 75%. 우선드림 30만원은 재정경제부 「2027년부터 이렇게 달라집니다」 118쪽"
+  },
+  "nearPoorMedical2027": {
+    "year": 2027,
+    "incomePct": 50,
+    "income": { "1": 1368021, "2": 2240323, "3": 2859046, "4": 3464943, "5": 4031510, "6": 4564601, "7": 5076333 },
+    "source": "보건복지부 2027년 기준 중위소득의 50%"
+  },
   "calcYearTabs": {
     "note": "계산기 연도 탭. 각 계산기는 effectiveFrom이 오늘(한국 시간) 이하인 마지막 연도를 기본으로 고르고, 목록의 마지막 show개만 탭으로 보여 준다. 새 해 값이 확정되면 값 키를 추가하고 여기에 한 줄을 더한다(페이지 제목·본문 표의 연도 문구는 그때 함께 고친다).",
     "show": 2,
@@ -614,6 +632,20 @@
     { "key": "educationBenefit2027.income.2", "fromKey": "medianIncome2027.person2", "multiplier": 0.5 },
     { "key": "educationBenefit2027.income.3", "fromKey": "medianIncome2027.person3", "multiplier": 0.5 },
     { "key": "educationBenefit2027.income.4", "fromKey": "medianIncome2027.person4", "multiplier": 0.5 },
+    { "key": "emergencyWelfare2027.income.1", "fromKey": "medianIncome2027.person1", "multiplier": 0.75 },
+    { "key": "emergencyWelfare2027.income.2", "fromKey": "medianIncome2027.person2", "multiplier": 0.75 },
+    { "key": "emergencyWelfare2027.income.3", "fromKey": "medianIncome2027.person3", "multiplier": 0.75 },
+    { "key": "emergencyWelfare2027.income.4", "fromKey": "medianIncome2027.person4", "multiplier": 0.75 },
+    { "key": "emergencyWelfare2027.income.5", "fromKey": "medianIncome2027.person5", "multiplier": 0.75 },
+    { "key": "emergencyWelfare2027.income.6", "fromKey": "medianIncome2027.person6", "multiplier": 0.75 },
+    { "key": "emergencyWelfare2027.incomeStep", "fromKey": "medianIncome2027.person8Step", "multiplier": 0.75 },
+    { "key": "nearPoorMedical2027.income.1", "fromKey": "medianIncome2027.person1", "multiplier": 0.5 },
+    { "key": "nearPoorMedical2027.income.2", "fromKey": "medianIncome2027.person2", "multiplier": 0.5 },
+    { "key": "nearPoorMedical2027.income.3", "fromKey": "medianIncome2027.person3", "multiplier": 0.5 },
+    { "key": "nearPoorMedical2027.income.4", "fromKey": "medianIncome2027.person4", "multiplier": 0.5 },
+    { "key": "nearPoorMedical2027.income.5", "fromKey": "medianIncome2027.person5", "multiplier": 0.5 },
+    { "key": "nearPoorMedical2027.income.6", "fromKey": "medianIncome2027.person6", "multiplier": 0.5 },
+    { "key": "nearPoorMedical2027.income.7", "fromKey": "medianIncome2027.person7", "multiplier": 0.5 },
     { "key": "foodVoucher.annualTotal.1", "fromKey": "foodVoucher.byHousehold.1", "multiplier": 12 },
     { "key": "foodVoucher.annualTotal.4", "fromKey": "foodVoucher.byHousehold.4", "multiplier": 12 },
     { "key": "foodVoucher.carryoverLimit2", "fromKey": "foodVoucher.byHousehold.2", "multiplier": 0.2 }

@@ -16,11 +16,11 @@
     {
       "id": "employer-insurance-calc",
       "title": "2027 사장님 4대보험 부담금 계산기",
-      "description": "직원 월급만 넣으면 2027년 국민연금·건강보험·장기요양 사업주 부담금과 2026년 대비 증가액, 퇴직금 적립 참고액을 계산해 드려요.",
+      "description": "직원 월급만 넣으면 2027년 국민연금·건강보험·장기요양·고용보험 사업주 부담금과 2026년 대비 증가액, 퇴직금 적립 참고액을 계산해 드려요.",
       "version": "",
       "icon": "🧾",
       "category": "계산기",
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2027-01-01",
       "url": "tools/employer-insurance-calc/"
     },
     {

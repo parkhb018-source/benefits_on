@@ -2,9 +2,9 @@
 // 계산은 engine/employer-insurance-calculator.js, 요율·상하한은 data/employer-insurance-policy.json 에만 있다.
 // 이 파일은 직원 행 관리 · 입력 정리 · 결과 표시 · GA 이벤트만 담당한다.
 
-import { calcPayroll, compareYears } from '../../../engine/employer-insurance-calculator.js';
+import { calcPayroll, compareYears } from '../../../engine/employer-insurance-calculator.js?v=20270101';
 
-const POLICY_URL = '../../../data/employer-insurance-policy.json';
+const POLICY_URL = '../../../data/employer-insurance-policy.json?v=20270101';
 const MAX_ROWS = 30;
 
 // ===== GA4 맞춤 이벤트 (assets/js/analytics.js) =====
@@ -25,6 +25,10 @@ let policy = null;
 
 function won(n) {
   return n.toLocaleString('ko-KR') + '원';
+}
+
+function num(n) {
+  return n.toLocaleString('ko-KR');
 }
 
 function signedWon(n) {
@@ -72,6 +76,8 @@ function employees() {
     salary: readSalary(row.querySelector('.salary-input')),
     over60: row.querySelector('.over60-input').checked,
     retirementEligible: row.querySelector('.retire-input').checked,
+    employmentInsured: row.querySelector('.employment-input').checked,
+    hiredAfter65: row.querySelector('.after65-input').checked,
   }));
 }
 
@@ -91,27 +97,29 @@ function render() {
   $('sum-diff-year').textContent = signedWon(diff.annualDiff);
   $('sum-ret-month').textContent = won(payroll.monthlyRetirement);
   $('sum-ret-year').textContent = won(payroll.annualRetirement);
-  $('table-heading').textContent = '직원별 사장님 부담 (' + toYear + '년)';
+  $('table-heading').textContent = '직원별 사장님 부담 (' + toYear + '년, 단위: 원)';
 
   const body = $('result-body');
   body.textContent = '';
-  const foot = { pension: 0, health: 0, ltCare: 0 };
+  const foot = { pension: 0, health: 0, ltCare: 0, employment: 0 };
   payroll.rows.forEach((r, i) => {
     foot.pension += r.pension;
     foot.health += r.health;
     foot.ltCare += r.ltCare;
+    foot.employment += r.employment;
     const tr = document.createElement('tr');
-    ['직원 ' + (i + 1), won(r.pension), won(r.health), won(r.ltCare), won(r.insurance)].forEach((text) => {
+    ['직원 ' + (i + 1), num(r.pension), num(r.health), num(r.ltCare), num(r.employment), num(r.insurance)].forEach((text) => {
       const td = document.createElement('td');
       td.textContent = text;
       tr.appendChild(td);
     });
     body.appendChild(tr);
   });
-  $('foot-pension').textContent = won(foot.pension);
-  $('foot-health').textContent = won(foot.health);
-  $('foot-ltcare').textContent = won(foot.ltCare);
-  $('foot-total').textContent = won(payroll.monthlyInsurance);
+  $('foot-pension').textContent = num(foot.pension);
+  $('foot-health').textContent = num(foot.health);
+  $('foot-ltcare').textContent = num(foot.ltCare);
+  $('foot-employment').textContent = num(foot.employment);
+  $('foot-total').textContent = num(payroll.monthlyInsurance);
 
   $('result-panel').hidden = false;
   return staff.length;
@@ -133,7 +141,9 @@ list.addEventListener('input', (e) => {
     const n = readSalary(t);
     const formatted = n ? n.toLocaleString('ko-KR') : '';
     if (t.value !== formatted) t.value = formatted;
-    t.closest('.employee-row').querySelector('.salary-man').textContent = manText(n);
+    const row = t.closest('.employee-row');
+    row.querySelector('.salary-man').textContent = manText(n);
+    row.querySelector('.low-pay-note').hidden = !(policy && n > 0 && n < policy.employment.lowPayThreshold);
   }
 });
 

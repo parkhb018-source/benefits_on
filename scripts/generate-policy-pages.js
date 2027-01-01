@@ -519,7 +519,7 @@ ${toolCardsHtml}
       </div>
     </div>
   </footer>
-  <script src="../data/policy-loader.js?v=20261130"></script>
+  <script src="../data/policy-loader.js?v=20270101"></script>
   <script src="../main.js?v=20270101"></script>
 </body>
 </html>
