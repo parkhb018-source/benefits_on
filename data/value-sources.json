@@ -47,8 +47,8 @@
       "verifiedAt": "2027-01-01"
     },
     "constants.unemploymentRules": {
-      "label": "실업급여 하한액 계산·180일 요건·수급 기간",
-      "sourceName": "고용보험법 제40조·제41조·제45조·제46조·제50조·별표 1, 같은 법 시행규칙 제91조의2",
+      "label": "실업급여 계산(평균임금·통상임금 중 큰 쪽의 60%)·하한액·180일 요건·수급 기간",
+      "sourceName": "고용보험법 제40조·제41조·제45조·제46조·제50조·별표 1, 같은 법 시행규칙 제91조의2, 근로기준법 시행령 제6조·별표 2",
       "sourceUrl": "https://www.law.go.kr/법령/고용보험법",
       "baseYear": 2027,
       "verifiedAt": "2027-01-01"
@@ -390,8 +390,8 @@
       "verifiedAt": "2027-01-01"
     },
     "retirement-pay.severancePayFormula": {
-      "label": "퇴직금 산정 공식",
-      "sourceName": "근로자퇴직급여 보장법 제8조",
+      "label": "퇴직금 산정 공식(평균임금·통상임금 중 큰 쪽)",
+      "sourceName": "근로자퇴직급여 보장법 제8조, 근로기준법 제2조 제2항, 같은 법 시행령 제6조·별표 2",
       "sourceUrl": "https://www.law.go.kr/법령/근로자퇴직급여보장법/제8조",
       "baseYear": 2027,
       "verifiedAt": "2027-01-01"

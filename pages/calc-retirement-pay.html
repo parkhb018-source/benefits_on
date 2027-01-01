@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>퇴직금 실수령액 계산기 2027 — 퇴직소득세·지방소득세 자동계산 — 혜택on</title>
-  <meta name="description" content="입사일·퇴직일·급여만 입력하면 예상 퇴직금과 퇴직소득세·지방소득세를 제외한 실수령액을 30초 만에 확인하세요.">
+  <meta name="description" content="입사일, 퇴직일, 월급과 기본급을 넣으면 평균임금과 통상임금 중 큰 쪽으로 퇴직금을 계산하고, 퇴직소득세와 지방소득세를 뺀 실수령액을 보여 줍니다.">
   <link rel="stylesheet" href="../style.css?v=20261202">
   <link rel="stylesheet" href="pages.css?v=20260914b">
   <style>
@@ -38,6 +38,9 @@
     .result-row .r-label { color: var(--text-muted); }
     .result-row .r-val { font-weight: 600; color: var(--text-dark); }
     .result-note-small { font-size: 0.78rem; color: var(--text-muted); margin-top: 12px; line-height: 1.5; }
+    .field-fill-btn { margin-top: 8px; padding: 8px 14px; background: #fff; color: var(--primary); border: 1.5px solid var(--primary); border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+    .field-fill-btn:hover { background: var(--bg-soft); }
+    .field-warn { font-size: 0.8rem; color: #7B6500; background: #FEF9E7; border-radius: 6px; padding: 8px 12px; margin-top: 8px; line-height: 1.5; }
     .breadcrumb { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 24px; }
     .breadcrumb a { color: var(--primary); text-decoration: none; }
     .breadcrumb a:hover { text-decoration: underline; }
@@ -52,10 +55,10 @@
   <meta property="og:image:height" content="630">
   <meta property="og:site_name" content="혜택on">
   <meta property="og:title" content="퇴직금 실수령액 계산기 2027 — 퇴직소득세·지방소득세 자동계산">
-  <meta property="og:description" content="입사일·퇴직일·급여만 입력하면 예상 퇴직금과 퇴직소득세·지방소득세를 제외한 실수령액을 30초 만에 확인하세요.">
+  <meta property="og:description" content="입사일, 퇴직일, 월급과 기본급을 넣으면 평균임금과 통상임금 중 큰 쪽으로 퇴직금을 계산하고, 퇴직소득세와 지방소득세를 뺀 실수령액을 보여 줍니다.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="퇴직금 실수령액 계산기 2027 — 퇴직소득세·지방소득세 자동계산 — 혜택on">
-  <meta name="twitter:description" content="입사일·퇴직일·급여만 입력하면 예상 퇴직금과 퇴직소득세·지방소득세를 제외한 실수령액을 30초 만에 확인하세요.">
+  <meta name="twitter:description" content="입사일, 퇴직일, 월급과 기본급을 넣으면 평균임금과 통상임금 중 큰 쪽으로 퇴직금을 계산하고, 퇴직소득세와 지방소득세를 뺀 실수령액을 보여 줍니다.">
   <meta name="twitter:image" content="https://benefitson.org/og-image.png">
   <meta name="robots" content="index, follow">
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -64,7 +67,7 @@
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "퇴직금 실수령액 계산기",
-    "description": "입사일·퇴직일·급여를 입력하면 예상 퇴직금과 퇴직소득세·지방소득세를 제외한 실수령액을 계산하는 도구",
+    "description": "입사일·퇴직일·월급·기본급을 입력하면 평균임금과 통상임금 중 큰 쪽으로 계산한 예상 퇴직금과 퇴직소득세·지방소득세를 제외한 실수령액을 계산하는 도구",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "All",
     "inLanguage": "ko",
@@ -128,7 +131,7 @@ data-ad-height = "100"></ins>
     <div class="calc-page-wrap">
       <p class="breadcrumb"><a href="../">홈</a> &rsaquo; <a href="calculators">계산기</a> &rsaquo; 퇴직금 실수령액 계산기</p>
       <h1 class="calc-page-title">퇴직금 실수령액 계산기</h1>
-      <p class="calc-page-sub">입사일·퇴직일·급여만 입력하면 예상 퇴직금과 세금을 제외한 실수령액을 확인할 수 있습니다.</p>
+      <p class="calc-page-sub">입사일, 퇴직일, 월급과 기본급을 넣으면 예상 퇴직금과 세금을 뺀 실수령액을 확인할 수 있습니다.</p>
 
       <div class="info-box">내가 퇴직금 지급 대상인지 먼저 확인하고 싶다면? <a href="tools/retirement-pay-eligibility-check/">퇴직금 지급 대상 자가진단</a>에서 1분 만에 확인해보세요.</div>
 
@@ -153,6 +156,14 @@ data-ad-height = "100"></ins>
           <p class="field-hint">최근 3개월간 받은 급여(기본급+수당)의 월평균 금액입니다.</p>
         </div>
 
+        <div class="calc-field">
+          <label for="ordinary-wage">그중 기본급과 매달 정해진 수당 (원, 선택)</label>
+          <input type="number" id="ordinary-wage" min="0" step="10000" placeholder="예) 3000000">
+          <button type="button" class="field-fill-btn" id="sameWageBtn">월급과 같아요</button>
+          <p class="field-warn" id="ordinaryWarn" hidden>평균 월급보다 많아요. 정기상여금을 더한 게 아니라면 금액이 맞는지 확인해 주세요.</p>
+          <p class="field-hint">야근수당이나 성과에 따라 달라지는 상여금은 빼고 적으세요. 두 달이나 분기마다 받기로 정해진 정기상여금은 1년 치를 12로 나눠 더하세요.</p>
+        </div>
+
         <div class="calc-row2">
           <div class="calc-field">
             <label for="annual-extra">연간 상여금·기타수당 총액 (원, 선택)</label>
@@ -172,6 +183,7 @@ data-ad-height = "100"></ins>
           <div class="calc-section-label">계산 결과</div>
           <div id="eligibilityBox"></div>
           <div id="irpBox"></div>
+          <div id="wageBox"></div>
           <div class="result-highlight" id="mainResult">—</div>
           <div class="result-rows" id="resultRows"></div>
           <p class="result-note-small" id="resultNote"></p>
@@ -180,23 +192,24 @@ data-ad-height = "100"></ins>
 
       <div class="article-body" style="margin-top:8px;">
         <h2>퇴직금 실수령액은 어떻게 계산하나요?</h2>
-        <p>퇴직금은 근로자퇴직급여 보장법에 따라 <strong>1일 평균임금 × 30일 × 근속연수</strong>로 계산합니다. 이 금액에서 퇴직소득세와 지방소득세를 원천징수하고 남은 금액이 실제로 받는 세후 금액입니다.</p>
+        <p>퇴직금은 근로자퇴직급여 보장법에 따라 <strong>하루 임금 × 30일 × 근속연수</strong>로 계산합니다. 하루 임금은 평균임금과 통상임금 중 큰 쪽입니다. 이 금액에서 퇴직소득세와 지방소득세를 원천징수하고 남은 금액이 실제로 받는 세후 금액입니다.</p>
 
         <h2>계산 방식 (간편 계산)</h2>
         <table>
           <thead><tr><th>단계</th><th>계산식</th></tr></thead>
           <tbody>
-            <tr><td>① 평균임금</td><td>(3개월 평균 월급여×3 + 기타수당×3/12) ÷ 퇴직일 이전 3개월 총일수</td></tr>
-            <tr><td>② 세전 예상 퇴직금</td><td>1일 평균임금 × 30 × (재직일수 ÷ 365)</td></tr>
-            <tr><td>③ 근속연수공제</td><td>근속연수 구간별 공제(국세청 기준표)</td></tr>
-            <tr><td>④ 환산급여</td><td>(퇴직금 − 근속연수공제) ÷ 근속연수 × 12</td></tr>
-            <tr><td>⑤ 환산급여공제</td><td>환산급여 구간별 공제(국세청 기준표)</td></tr>
-            <tr><td>⑥ 퇴직소득세</td><td>(과세표준×세율−누진공제) ÷ 12 × 근속연수</td></tr>
-            <tr><td>⑦ 지방소득세</td><td>퇴직소득세 × 10%</td></tr>
-            <tr><td>⑧ 예상 세후 금액</td><td>퇴직금 − 퇴직소득세 − 지방소득세</td></tr>
+            <tr><td>① 하루 평균임금</td><td>(3개월 평균 월급여×3 + 기타수당×3/12) ÷ 퇴직일 이전 3개월 총일수</td></tr>
+            <tr><td>② 하루 통상임금</td><td>기본급과 매달 정해진 수당 × 8시간 ÷ 209시간</td></tr>
+            <tr><td>③ 세전 예상 퇴직금</td><td>①과 ② 중 큰 쪽 × 30 × (재직일수 ÷ 365)</td></tr>
+            <tr><td>④ 근속연수공제</td><td>근속연수 구간별 공제(국세청 기준표)</td></tr>
+            <tr><td>⑤ 환산급여</td><td>(퇴직금 − 근속연수공제) ÷ 근속연수 × 12</td></tr>
+            <tr><td>⑥ 환산급여공제</td><td>환산급여 구간별 공제(국세청 기준표)</td></tr>
+            <tr><td>⑦ 퇴직소득세</td><td>(과세표준×세율−누진공제) ÷ 12 × 근속연수</td></tr>
+            <tr><td>⑧ 지방소득세</td><td>퇴직소득세 × 10%</td></tr>
+            <tr><td>⑨ 예상 세후 금액</td><td>퇴직금 − 퇴직소득세 − 지방소득세</td></tr>
           </tbody>
         </table>
-        <p>이 계산기는 최근 3개월 평균 급여를 기준으로 한 <strong>간편 계산</strong>입니다. 법에는 하루 평균임금이 하루 통상임금보다 적으면 통상임금으로 계산하라고 되어 있습니다. 월급이 대부분 기본급이라면 실제 퇴직금이 이 결과보다 많을 수 있습니다. <a href="article-severance">계산 예시 보기 →</a> 수습기간, 휴직·휴업 기간이 있었던 경우 실제 법정 평균임금과 다를 수 있습니다.</p>
+        <p>이 계산기는 최근 3개월 평균 급여를 기준으로 한 <strong>간편 계산</strong>입니다. 하루 평균임금이 하루 통상임금보다 적으면 법에 따라 통상임금으로 계산합니다. 기본급 칸을 비우면 평균임금으로만 계산하므로 실제 퇴직금이 더 많을 수 있습니다. 209시간은 주 40시간 근무의 한 달 기준시간입니다. 주 15시간 이상이면 근무시간이 짧아도 거의 같은 값이 나옵니다. <a href="article-severance">계산 예시 보기 →</a> 수습기간, 휴직·휴업 기간이 있었던 경우 실제 법정 평균임금과 다를 수 있습니다.</p>
 
         <div style="margin:40px 0;text-align:center;">
           <ins class="adsbygoogle"
@@ -222,7 +235,7 @@ data-ad-height = "100"></ins>
           <p><strong>이 계산기의 기준</strong></p>
           <ul>
             <li>퇴직금 지급 요건 — 근로자퇴직급여 보장법 제4조 · 기준 연도 2027 · 확인일 2027-01-01 · <a href="https://www.law.go.kr/법령/근로자퇴직급여보장법/제4조" target="_blank" rel="noopener" style="color: var(--primary);">출처 ↗</a></li>
-            <li>퇴직금 산정 공식 — 근로자퇴직급여 보장법 제8조 · 기준 연도 2027 · 확인일 2027-01-01 · <a href="https://www.law.go.kr/법령/근로자퇴직급여보장법/제8조" target="_blank" rel="noopener" style="color: var(--primary);">출처 ↗</a></li>
+            <li>퇴직금 산정 공식(평균임금·통상임금 중 큰 쪽) — 근로자퇴직급여 보장법 제8조, 근로기준법 제2조 제2항, 같은 법 시행령 제6조·별표 2 · 기준 연도 2027 · 확인일 2027-01-01 · <a href="https://www.law.go.kr/법령/근로자퇴직급여보장법/제8조" target="_blank" rel="noopener" style="color: var(--primary);">출처 ↗</a></li>
             <li>퇴직소득세(근속연수공제·환산급여공제·세율) — 국세청 퇴직소득세 계산방법, 소득세법 제48조·제55조 · 기준 연도 2027 · 확인일 2027-01-01 · <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=6444&amp;cntntsId=7880" target="_blank" rel="noopener" style="color: var(--primary);">출처 ↗</a></li>
             <li>지방소득세(퇴직소득분) — 지방세법 제92조 · 기준 연도 2027 · 확인일 2027-01-01 · <a href="https://www.law.go.kr/법령/지방세법/제92조" target="_blank" rel="noopener" style="color: var(--primary);">출처 ↗</a></li>
             <li>IRP(개인형 퇴직연금) 이전 의무 — 근로자퇴직급여 보장법 시행령 제3조의2, 고용노동부고시 제2026-65호(300만원 이하 예외) · 기준 연도 2027 · 확인일 2027-01-01 · <a href="https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20260900094" target="_blank" rel="noopener" style="color: var(--primary);">출처 ↗</a></li>
@@ -251,13 +264,14 @@ data-ad-height = "100"></ins>
 
   <script src="../main.js?v=20270101a"></script>
   <script type="module">
-    import { checkEligibility, calculate } from '../engine/retirement-pay-calculator.js?v=20270101';
+    import { checkEligibility, calculate } from '../engine/retirement-pay-calculator.js?v=20270101b';
 
     const calcBtn = document.getElementById('calcBtn');
     const resetBtn = document.getElementById('resetBtn');
     const calcResult = document.getElementById('calcResult');
     const eligibilityBox = document.getElementById('eligibilityBox');
     const irpBox = document.getElementById('irpBox');
+    const wageBox = document.getElementById('wageBox');
     const mainResultEl = document.getElementById('mainResult');
     const resultRowsEl = document.getElementById('resultRows');
     const resultNoteEl = document.getElementById('resultNote');
@@ -274,12 +288,33 @@ data-ad-height = "100"></ins>
       }
     }, { once: true });
 
-    fetch('../data/retirement-pay-net-calculator-policy.json')
+    fetch('../data/retirement-pay-net-calculator-policy.json?v=20270101b')
       .then((res) => res.json())
       .then((data) => { policy = data; })
       .catch(() => {
         resultNoteEl.textContent = '정책 데이터를 불러오지 못했습니다. 페이지를 새로고침해주세요.';
       });
+
+    // ===== 기본급과 매달 정해진 수당(월 통상임금) — 선택 입력 =====
+    const wageEl = document.getElementById('monthly-wage');
+    const ordinaryEl = document.getElementById('ordinary-wage');
+    const ordinaryWarnEl = document.getElementById('ordinaryWarn');
+    // 비움 → null, 음수·0·숫자 아님 → NaN
+    function readOrdinary() {
+      if (ordinaryEl.validity.badInput) return NaN;
+      if (ordinaryEl.value === '') return null;
+      const n = Number(ordinaryEl.value);
+      return n > 0 ? n : NaN;
+    }
+    function updateOrdinaryWarn() {
+      ordinaryWarnEl.hidden = !(Number(wageEl.value) > 0 && readOrdinary() > Number(wageEl.value));
+    }
+    wageEl.addEventListener('input', updateOrdinaryWarn);
+    ordinaryEl.addEventListener('input', updateOrdinaryWarn);
+    document.getElementById('sameWageBtn').addEventListener('click', function () {
+      ordinaryEl.value = wageEl.value;
+      updateOrdinaryWarn();
+    });
 
     function won(n) {
       return Math.round(n).toLocaleString('ko-KR') + '원';
@@ -288,6 +323,7 @@ data-ad-height = "100"></ins>
     function showError(message) {
       eligibilityBox.innerHTML = '';
       irpBox.innerHTML = '';
+      wageBox.innerHTML = '';
       mainResultEl.textContent = '입력값을 확인해주세요';
       resultRowsEl.innerHTML = '';
       resultNoteEl.textContent = message;
@@ -316,12 +352,18 @@ data-ad-height = "100"></ins>
         showError('급여는 0보다 커야 합니다.');
         return;
       }
+      const ordinary = readOrdinary();
+      if (Number.isNaN(ordinary)) {
+        showError('기본급과 매달 정해진 수당은 0보다 커야 합니다. 모르면 비워 두세요.');
+        return;
+      }
 
-      const input = { hireDate, resignDate, monthlyWage, annualExtra, age };
+      const input = { hireDate, resignDate, monthlyWage, monthlyOrdinaryWage: ordinary, annualExtra, age };
       const eligibility = checkEligibility(input, policy);
 
       if (!eligibility.eligible) {
         irpBox.innerHTML = '';
+        wageBox.innerHTML = '';
         eligibilityBox.innerHTML = eligibility.maybeLastWorkday
           ? '<div class="eligibility-box warn">⚠️ <strong>혹시 마지막으로 일한 날을 넣으셨나요?</strong><br>넣은 날짜로는 재직일수가 364일이라 1년에 하루가 모자랍니다. 퇴직일은 마지막 근무일의 다음 날이에요. 12월 31일까지 일했다면 1월 1일을 넣고 다시 계산해 보세요. 넣은 날짜가 퇴직일이 맞다면 법정 퇴직금 대상이 아닙니다.</div>'
           : '<div class="eligibility-box warn">⚠️ ' + eligibility.reasons.join(' ') + '</div>';
@@ -346,10 +388,17 @@ data-ad-height = "100"></ins>
         irpBox.innerHTML = '';
       }
 
+      wageBox.innerHTML = ordinary === null
+        ? '<div class="eligibility-box warn">기본급을 넣지 않아 평균임금으로만 계산했어요. 실제 금액은 더 많을 수 있어요.</div>'
+        : '';
+
       mainResultEl.textContent = '예상 세후 금액 ' + won(result.netPay);
 
       const rows = [
         ['재직기간', result.eligibility.serviceDays + '일 (세금계산용 근속연수 ' + result.taxServiceYears + '년)'],
+        ['하루 평균임금', won(result.dailyAverageWage)],
+        ...(result.dailyOrdinaryWage === null ? [] : [['하루 통상임금', won(result.dailyOrdinaryWage)]]),
+        ['계산에 쓴 임금', (result.wageBasis === 'ordinary' ? '통상임금' : '평균임금') + (result.dailyOrdinaryWage === null ? '' : ' (둘 중 큰 쪽)')],
         ['세전 예상 퇴직금 (간편 계산)', won(result.severancePay)],
         ['예상 퇴직소득세', won(result.tax.retirementIncomeTax)],
         ['예상 지방소득세', won(result.tax.localIncomeTax)],
@@ -370,6 +419,8 @@ data-ad-height = "100"></ins>
       document.getElementById('hire-date').value = '';
       document.getElementById('resign-date').value = '';
       document.getElementById('monthly-wage').value = '';
+      ordinaryEl.value = '';
+      updateOrdinaryWarn();
       document.getElementById('annual-extra').value = '';
       document.getElementById('age').value = '';
       calcResult.classList.remove('show');

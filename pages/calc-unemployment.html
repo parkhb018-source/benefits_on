@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>실업급여 계산기 2027 — 수급액·수급기간 계산 — 혜택on</title>
-  <meta name="description" content="2027년 퇴사자 기준까지 반영했어요. 월급과 하루 근무시간, 고용보험 가입기간을 입력하면 실업급여 하루 금액과 받는 기간을 바로 계산해드려요.">
+  <meta name="description" content="2027년 퇴사자 기준까지 반영했어요. 월급과 기본급, 하루 근무시간, 고용보험 가입기간을 입력하면 실업급여 하루 금액과 받는 기간을 바로 계산해드려요.">
   <link rel="stylesheet" href="../style.css?v=20261202">
   <link rel="stylesheet" href="pages.css?v=20260914b">
   <style>
@@ -51,6 +51,9 @@
     .eligibility-box.warn { background: #FEF9E7; border-left: 3px solid #f1c40f; color: #7B6500; }
     .info-box { background: #EBF5FB; border-left: 3px solid var(--primary); padding: 12px 16px; border-radius: 0 8px 8px 0; font-size: 0.82rem; color: var(--primary-dark); margin-bottom: 20px; line-height: 1.6; }
     .result-note-small { font-size: 0.78rem; color: var(--text-muted); margin-top: 12px; line-height: 1.6; }
+    .field-fill-btn { margin-top: 8px; padding: 8px 14px; background: #fff; color: var(--primary); border: 1.5px solid var(--primary); border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+    .field-fill-btn:hover { background: var(--bg-soft); }
+    .field-warn { font-size: 0.8rem; color: #7B6500; background: #FEF9E7; border-radius: 6px; padding: 8px 12px; margin-top: 8px; line-height: 1.5; }
     .breadcrumb { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 24px; }
     .breadcrumb a { color: var(--primary); text-decoration: none; }
     @media (max-width: 480px) { .result-3col { grid-template-columns: 1fr; } }
@@ -69,7 +72,7 @@
   <meta property="og:site_name" content="혜택on">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="실업급여 계산기 2027 — 수급액·수급기간 계산 — 혜택on">
-  <meta name="twitter:description" content="2027년 퇴사자 기준까지 반영했어요. 월급과 하루 근무시간, 고용보험 가입기간을 입력하면 실업급여 하루 금액과 받는 기간을 바로 계산해드려요.">
+  <meta name="twitter:description" content="2027년 퇴사자 기준까지 반영했어요. 월급과 기본급, 하루 근무시간, 고용보험 가입기간을 입력하면 실업급여 하루 금액과 받는 기간을 바로 계산해드려요.">
   <meta name="twitter:image" content="https://benefitson.org/og-image.png">
   <meta name="robots" content="index, follow">
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -130,7 +133,7 @@ data-ad-height = "100"></ins>
     <div class="calc-page-wrap">
       <p class="breadcrumb"><a href="../">홈</a> &rsaquo; <a href="calculators">계산기</a> &rsaquo; 실업급여 계산기</p>
       <h1 class="calc-page-title">실업급여 계산기</h1>
-      <p class="calc-page-sub">월급과 하루 근무시간, 고용보험 가입기간을 입력하면 실업급여 수급액과 수급기간을 계산해드려요.</p>
+      <p class="calc-page-sub">월급과 기본급, 하루 근무시간, 고용보험 가입기간을 입력하면 실업급여 수급액과 수급기간을 계산해드려요.</p>
 
       <div class="year-tabs" id="yearTabs" role="group" aria-label="퇴사 연도 선택">
         <button type="button" data-year="2026" aria-pressed="false">2026년 퇴사</button>
@@ -144,17 +147,22 @@ data-ad-height = "100"></ins>
 
       <div class="calc-card">
         <div class="calc-section-label">정보 입력</div>
-        <div class="calc-row2">
-          <div class="calc-field">
-            <label for="avg-salary">퇴직 전 3개월 평균 월급 (만원)</label>
-            <input type="number" id="avg-salary" value="" min="0" step="10" placeholder="예) 300">
-            <p class="field-hint">세전 급여 기준</p>
-          </div>
-          <div class="calc-field">
-            <label for="insure-months">고용보험 가입기간 (개월)</label>
-            <input type="number" id="insure-months" value="" min="0" step="1" placeholder="예) 24">
-            <p class="field-hint">현 직장 + 이전 직장 합산 가능</p>
-          </div>
+        <div class="calc-field">
+          <label for="avg-salary">퇴직 전 3개월 평균 월급 (만원)</label>
+          <input type="number" id="avg-salary" value="" min="0" step="10" placeholder="예) 300">
+          <p class="field-hint">세전 급여 기준</p>
+        </div>
+        <div class="calc-field">
+          <label for="ordinary-wage">그중 기본급과 매달 정해진 수당 (만원, 선택)</label>
+          <input type="number" id="ordinary-wage" value="" min="0" step="10" placeholder="예) 300">
+          <button type="button" class="field-fill-btn" id="sameWageBtn">월급과 같아요</button>
+          <p class="field-warn" id="ordinaryWarn" hidden>평균 월급보다 많아요. 정기상여금을 더한 게 아니라면 금액이 맞는지 확인해 주세요.</p>
+          <p class="field-hint">야근수당이나 성과에 따라 달라지는 상여금은 빼고 적으세요. 두 달이나 분기마다 받기로 정해진 정기상여금은 1년 치를 12로 나눠 더하세요.</p>
+        </div>
+        <div class="calc-field">
+          <label for="insure-months">고용보험 가입기간 (개월)</label>
+          <input type="number" id="insure-months" value="" min="0" step="1" placeholder="예) 24">
+          <p class="field-hint">현 직장 + 이전 직장 합산 가능</p>
         </div>
         <div class="calc-field">
           <label for="daily-hours">하루 근무시간</label>
@@ -195,12 +203,13 @@ data-ad-height = "100"></ins>
 
         <div class="calc-result" id="calcResult">
           <div class="eligibility-box" id="eligBox"></div>
+          <div id="wageBox"></div>
           <div class="result-3col" id="result3col"></div>
           <p class="policy-fallback-notice" id="policyFallbackNotice">※ 최신 기준값을 불러오지 못해 저장된 기준으로 계산했습니다. 정확한 최신 기준은 새로고침 후 다시 확인해주세요.</p>
           <div class="detail-rows" id="detailRows"></div>
           <p class="result-note-small">
             <span id="limitNote">※ 2027년 퇴사 기준: 일 상한액 70,568원, 하한액 최저임금(10,700원)×80%×8시간 = 68,480원</span><br>
-            ※ 평균임금으로만 계산했어요. 통상임금이 더 크면 그 금액의 60%로 계산하므로 실제로는 더 받을 수 있어요(고용보험법 제45조).<br>
+            ※ 마지막 직장에서 일용근로자였다면 통상임금과 비교하지 않아요(고용보험법 제45조). 기본급 칸을 비우고 계산하세요.<br>
             ※ 퇴직 전 3개월을 92일로 보고 계산했어요. 실제로는 퇴직한 달에 따라 89~92일이라 조금 다를 수 있어요.<br>
             ※ 실제 수급액은 고용센터 또는 고용24에서 확인하세요.<br>
             ※ 자발적 퇴직의 경우 수급이 제한될 수 있습니다 (정당한 사유 예외 있음).
@@ -210,19 +219,21 @@ data-ad-height = "100"></ins>
 
       <div class="article-body" style="margin-top:8px;">
         <h2>실업급여(구직급여)는 어떻게 계산되나요?</h2>
-        <p>실업급여는 퇴직 전 평균임금의 60%를 하루 단위로 지급하되, 정해진 상한액·하한액 사이에서만 지급됩니다. 실제 받는 총액은 <strong>일 실업급여 × 소정급여일수</strong>로 결정되며, 소정급여일수는 나이와 고용보험 가입기간에 따라 달라집니다.</p>
+        <p>실업급여는 퇴직 전 평균임금과 통상임금 중 큰 쪽의 60%를 하루 단위로 지급하되, 정해진 상한액·하한액 사이에서만 지급됩니다. 실제 받는 총액은 <strong>일 실업급여 × 소정급여일수</strong>로 결정되며, 소정급여일수는 나이와 고용보험 가입기간에 따라 달라집니다.</p>
 
         <h2>계산 방식</h2>
         <table>
           <thead><tr><th>단계</th><th>계산식</th></tr></thead>
           <tbody>
             <tr><td>① 일 평균임금</td><td>퇴직 전 3개월 평균 월급 × 3 ÷ 92</td></tr>
-            <tr><td>② 일 실업급여(구직급여일액)</td><td>일 평균임금 × 60%</td></tr>
-            <tr><td>③ 상한·하한 적용</td><td>2027년 퇴사: 상한 70,568원 / 하한 68,480원<br>2026년 퇴사: 상한 68,100원 / 하한 66,048원<br>(하한액은 하루 8시간 근무 기준)</td></tr>
-            <tr><td>④ 소정급여일수</td><td>나이 + 고용보험 가입기간에 따라 120~270일</td></tr>
-            <tr><td>⑤ 총 수령액</td><td>③ × ④</td></tr>
+            <tr><td>② 일 통상임금</td><td>기본급과 매달 정해진 수당 × 8시간 ÷ 209시간</td></tr>
+            <tr><td>③ 일 실업급여(구직급여일액)</td><td>①과 ② 중 큰 쪽 × 60%</td></tr>
+            <tr><td>④ 상한·하한 적용</td><td>2027년 퇴사: 상한 70,568원 / 하한 68,480원<br>2026년 퇴사: 상한 68,100원 / 하한 66,048원<br>(하한액은 하루 8시간 근무 기준)</td></tr>
+            <tr><td>⑤ 소정급여일수</td><td>나이 + 고용보험 가입기간에 따라 120~270일</td></tr>
+            <tr><td>⑥ 총 수령액</td><td>④ × ⑤</td></tr>
           </tbody>
         </table>
+        <p>209시간은 주 40시간 근무의 한 달 기준시간입니다. 주 15시간 이상이면 근무시간이 짧아도 거의 같은 값이 나옵니다. 하루 2시간 이하면 이 식이 맞지 않아 통상임금을 비교하지 않으니 고용센터에서 확인하세요. 마지막 직장에서 일용근로자였던 사람도 통상임금과 비교하지 않습니다.</p>
         <p>하한액은 최저임금 × 80% × 하루 근무시간입니다. 2027년에 하루 4시간 일하다 그만뒀다면 10,700원 × 80% × 4시간 = 34,240원입니다. 상한액은 근무시간과 관계없이 같습니다.</p>
         <p>상한액은 2027년 퇴사자부터 최저임금 × 8시간 × 1.374 × 60%로 계산합니다. 이 식으로 나온 70,568.64원에서 원 미만을 뺀 값을 썼습니다.</p>
         <h3>소정급여일수표 (가입기간별)</h3>
@@ -248,13 +259,14 @@ data-ad-height = "100"></ins>
         </div>
 
         <h2>계산 예시 (2027년 퇴사)</h2>
+        <p>월급이 모두 기본급일 때의 금액입니다. 이때는 통상임금이 평균임금보다 큽니다.</p>
         <table>
           <thead><tr><th>구분</th><th>월급 120만원 · 하루 4시간 · 가입 1년 · 35세</th><th>월급 300만원 · 하루 8시간 · 가입 2년 · 35세</th><th>월급 400만원 · 하루 8시간 · 가입 5년 · 55세</th></tr></thead>
           <tbody>
-            <tr><td>일 평균임금 × 60%</td><td>23,478원 → 하한액 적용</td><td>58,696원 → 하한액 적용</td><td>78,261원 → 상한액 적용</td></tr>
-            <tr><td>일 실업급여</td><td>34,240원</td><td>68,480원</td><td>70,568원</td></tr>
+            <tr><td>일 통상임금 × 60%</td><td>27,560원 → 하한액 적용</td><td>68,900원 → 그대로 적용</td><td>91,866원 → 상한액 적용</td></tr>
+            <tr><td>일 실업급여</td><td>34,240원</td><td>68,900원</td><td>70,568원</td></tr>
             <tr><td>소정급여일수</td><td>150일</td><td>150일</td><td>240일</td></tr>
-            <tr><td>예상 총 수령액</td><td>513만 6,000원</td><td>1,027만 2,000원</td><td>1,693만 6,320원</td></tr>
+            <tr><td>예상 총 수령액</td><td>513만 6,000원</td><td>1,033만 5,000원</td><td>1,693만 6,320원</td></tr>
           </tbody>
         </table>
         <p>계산한 금액이 하한액보다 적으면 하한액을, 상한액보다 많으면 상한액을 받습니다. 50세 이상은 같은 가입기간이라도 소정급여일수가 더 깁니다.</p>
@@ -272,7 +284,7 @@ data-ad-height = "100"></ins>
           <ul>
             <li>구직급여(실업급여) 일 상한액·하한액 — 고용노동부 보도자료(2026년 구직급여 상한액 68,100원·하한액 66,048원), 고용보험법 제46조 · 기준 연도 2026 · 확인일 2027-01-01 · <a href="https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=18440" target="_blank" rel="noopener" style="color: var(--primary);">출처 ↗</a></li>
             <li>구직급여(실업급여) 일 상한액·하한액 (2027년 퇴사) — 고용보험법 시행령 제68조(대통령령 제37052호). 상한액은 법령 산식으로 계산 · 기준 연도 2027 · 확인일 2027-01-01 · <a href="https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=293995&amp;efYd=20270101&amp;chrClsCd=010202" target="_blank" rel="noopener" style="color: var(--primary);">출처 ↗</a></li>
-            <li>실업급여 하한액 계산·180일 요건·수급 기간 — 고용보험법 제40조·제41조·제45조·제46조·제50조·별표 1, 같은 법 시행규칙 제91조의2 · 기준 연도 2027 · 확인일 2027-01-01 · <a href="https://www.law.go.kr/법령/고용보험법" target="_blank" rel="noopener" style="color: var(--primary);">출처 ↗</a></li>
+            <li>실업급여 계산(평균임금·통상임금 중 큰 쪽의 60%)·하한액·180일 요건·수급 기간 — 고용보험법 제40조·제41조·제45조·제46조·제50조·별표 1, 같은 법 시행규칙 제91조의2, 근로기준법 시행령 제6조·별표 2 · 기준 연도 2027 · 확인일 2027-01-01 · <a href="https://www.law.go.kr/법령/고용보험법" target="_blank" rel="noopener" style="color: var(--primary);">출처 ↗</a></li>
           </ul>
           <p style="margin-bottom:0;">계산 결과는 참고용입니다. 바로잡은 내용은 <a href="updates" style="color: var(--primary);">업데이트 기록</a>에서 볼 수 있습니다.</p>
         </div>
@@ -299,7 +311,7 @@ data-ad-height = "100"></ins>
   <script src="../data/policy-loader.js?v=20270101"></script>
   <script src="../main.js?v=20270101a"></script>
   <script type="module">
-  import { calcUnemployment, dailyFloorFor } from '../engine/unemployment-calculator.js?v=20270101';
+  import { calcUnemployment, dailyFloorFor } from '../engine/unemployment-calculator.js?v=20270101b';
 
     // ===== GA4 맞춤 이벤트 (assets/js/analytics.js) =====
     // gtag·analytics.js 미로딩(광고차단 등) 환경에서도 계산기가 정상 동작해야 하므로 항상 try/catch로 감싼다.
@@ -344,11 +356,36 @@ data-ad-height = "100"></ins>
     };
     const RULES_FALLBACK = {
       standardDailyHours: 8, floorRatePct: 80, replaceRatePct: 60, averageMonths: 3, averageDays: 92,
+      ordinaryWage: { dailyHours: 8, monthlyHours: 209, skipUpToDailyHours: 2 },
       minMonths: 6, checkUntilMonths: 8, benefitYears: [1, 3, 5, 10],
       benefitDays: { under50: [120, 150, 180, 210, 240], over50: [120, 180, 210, 240, 270] },
     };
-    function rules() { return (window.POLICY_DATA && window.POLICY_DATA.unemploymentRules) || RULES_FALLBACK; }
+    // 옛 constants.json(브라우저 캐시·관리자 저장값)에는 ordinaryWage 가 없으므로 그때도 폴백을 쓴다.
+    function rules() {
+      const r = window.POLICY_DATA && window.POLICY_DATA.unemploymentRules;
+      return r && r.ordinaryWage ? r : RULES_FALLBACK;
+    }
     const hoursEl = document.getElementById('daily-hours');
+    // ===== 기본급과 매달 정해진 수당(월 통상임금) — 선택 입력 =====
+    const wageEl = document.getElementById('avg-salary');
+    const ordinaryEl = document.getElementById('ordinary-wage');
+    const ordinaryWarnEl = document.getElementById('ordinaryWarn');
+    // 비움 → null, 음수·0·숫자 아님 → NaN
+    function readOrdinary() {
+      if (ordinaryEl.validity.badInput) return NaN;
+      if (ordinaryEl.value === '') return null;
+      const n = Number(ordinaryEl.value);
+      return n > 0 ? n : NaN;
+    }
+    function updateOrdinaryWarn() {
+      ordinaryWarnEl.hidden = !(Number(wageEl.value) > 0 && readOrdinary() > Number(wageEl.value));
+    }
+    wageEl.addEventListener('input', updateOrdinaryWarn);
+    ordinaryEl.addEventListener('input', updateOrdinaryWarn);
+    document.getElementById('sameWageBtn').addEventListener('click', function () {
+      ordinaryEl.value = wageEl.value;
+      updateOrdinaryWarn();
+    });
     const yearTabsEl = document.getElementById('yearTabs');
     // 오늘(한국 시간). 확인용으로 ?calc_date=YYYY-MM-DD 를 주면 그 날짜를 오늘로 본다.
     const today = (function () {
@@ -409,8 +446,21 @@ data-ad-height = "100"></ins>
       const detailRows  = document.getElementById('detailRows');
       const calcResult  = document.getElementById('calcResult');
       const fallbackNotice = document.getElementById('policyFallbackNotice');
+      const wageBox     = document.getElementById('wageBox');
+      const ordinary    = readOrdinary(); // 만원
 
       // 수급 자격 판단
+      if (Number.isNaN(ordinary)) {
+        eligBox.className = 'eligibility-box warn';
+        eligBox.innerHTML = '⚠️ 기본급과 매달 정해진 수당은 0보다 커야 합니다. 모르면 비워 두세요.';
+        wageBox.innerHTML = '';
+        result3col.innerHTML = '';
+        detailRows.innerHTML = '';
+        fallbackNotice.classList.remove('show');
+        calcResult.classList.add('show');
+        return;
+      }
+
       const eligible = quitReason === 'involuntary' && insureMonths >= rules().minMonths;
 
       if (!eligible) {
@@ -418,6 +468,7 @@ data-ad-height = "100"></ins>
         eligBox.innerHTML = quitReason === 'voluntary'
           ? '⚠️ <strong>자발적 퇴직</strong>의 경우 원칙적으로 실업급여 수급이 제한됩니다. 질병, 임금 체불, 회사 이전 등 정당한 사유가 있는 경우 예외 적용이 가능하므로 고용센터에 문의하세요.'
           : '⚠️ 고용보험에 가입한 지 <strong>6개월이 안 되면</strong> 급여를 받은 날이 180일에 모자라 실업급여를 받기 어려워요. 퇴직 전 18개월 안에 다른 직장을 다녔다면 그 기간도 더해서 넣어 보세요.';
+        wageBox.innerHTML = '';
         result3col.innerHTML = '';
         detailRows.innerHTML = '';
         fallbackNotice.classList.remove('show');
@@ -427,7 +478,7 @@ data-ad-height = "100"></ins>
 
       const tab = currentTab();
       const r = calcUnemployment(
-        { monthlyWage: avgMonthly, insureMonths: insureMonths, dailyHours: Number(hoursEl.value), over50: ageGroup >= 59 },
+        { monthlyWage: avgMonthly, monthlyOrdinaryWage: ordinary === null ? undefined : ordinary * 10000, insureMonths: insureMonths, dailyHours: Number(hoursEl.value), over50: ageGroup >= 59 },
         limitsOf(tab), rules()
       );
 
@@ -438,6 +489,12 @@ data-ad-height = "100"></ins>
         eligBox.className = 'eligibility-box ok';
         eligBox.innerHTML = '✅ <strong>가입기간과 퇴직 사유 조건에 맞아요.</strong> 퇴직 후 12개월 안에 고용센터나 고용24에서 신청하세요.<br>일주일에 일하는 날이 적으면 급여를 받은 날이 180일이 안 될 수 있어요.';
       }
+
+      const wageNotes = [];
+      if (ordinary === null) wageNotes.push('기본급을 넣지 않아 평균임금으로만 계산했어요. 실제 금액은 더 많을 수 있어요.');
+      if (r.ordinarySkipped) wageNotes.push('하루 2시간 이하로 일했다면 통상임금 계산 방법이 달라 비교하지 않았어요. 정확한 금액은 고용센터에서 확인하세요.');
+      wageBox.innerHTML = wageNotes.length ? '<div class="eligibility-box warn">' + wageNotes.join('<br>') + '</div>' : '';
+      const basisName = r.wageBasis === 'ordinary' ? '통상임금' : '평균임금';
 
       const usedFallback = !(window.POLICY_DATA && window.POLICY_DATA[tab.limits] && window.POLICY_DATA.unemploymentRules);
       fallbackNotice.classList.toggle('show', usedFallback);
@@ -469,7 +526,9 @@ data-ad-height = "100"></ins>
         ['퇴직 전 3개월 평균 월급', avgMonthly.toLocaleString() + '원'],
         ['하루 근무시간', hoursEl.value + '시간' + (hoursEl.value === '8' ? ' 이상' : '')],
         ['일 평균임금 (월급×3÷92일)', r.dailyAverage.toLocaleString() + '원'],
-        ['평균임금의 60%', r.computed.toLocaleString() + '원'],
+        ...(r.dailyOrdinary === null ? [] : [['일 통상임금 (×8÷209시간)', r.dailyOrdinary.toLocaleString() + '원']]),
+        ['계산에 쓴 임금', basisName + (r.dailyOrdinary === null ? '' : ' (둘 중 큰 쪽)')],
+        [basisName + '의 60%', r.computed.toLocaleString() + '원'],
         ['일 실업급여', dailyBenefit.toLocaleString() + '원' + (r.applied === 'floor' ? ' (하한액)' : r.applied === 'ceiling' ? ' (상한액)' : '')],
         ['적용 기준', tab.year + '년 퇴사'],
         ['일 상한액', r.dailyCeiling.toLocaleString() + '원'],
@@ -493,6 +552,8 @@ data-ad-height = "100"></ins>
 
     document.getElementById('resetBtn').addEventListener('click', function () {
       document.getElementById('avg-salary').value = '';
+      ordinaryEl.value = '';
+      updateOrdinaryWarn();
       document.getElementById('insure-months').value = '';
       document.getElementById('worker-age').value = '';
       hoursEl.value = '8';

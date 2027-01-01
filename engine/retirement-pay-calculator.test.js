@@ -150,5 +150,36 @@ test('퇴직일_2026-01-01~2026-12-31(364일) → 마지막 근무일을 넣었�
   assert.deepEqual([r.eligible, r.serviceDays, r.maybeLastWorkday], [false, 364, true]);
 });
 
+// 통상임금 비교 — 근로기준법 제2조 제2항. 하루 통상임금 = 월 통상임금 × 8 ÷ 209
+const ordinaryCases = [
+  ['2024-01-01', '2027-01-01', 3_000_000, undefined, 8_812_388, 91_497, 9_149, 8_711_742, 'average'],
+  ['2024-01-01', '2027-01-01', 3_000_000, 3_000_000, 10_344_366, 128_264, 12_826, 10_203_276, 'ordinary'],
+  ['2024-01-01', '2027-01-01', 4_000_000, 3_000_000, 11_749_851, 161_996, 16_199, 11_571_656, 'average'],
+  ['2025-01-01', '2028-01-01', 3_000_000, 3_000_000, 10_334_928, 128_038, 12_803, 10_194_087, 'ordinary'],
+];
+for (const [hire, resign, wage, ordinary, severance, tax, local, net, basis] of ordinaryCases) {
+  test(`통상임금_${hire}~${resign}, 월급 ${wage}, 통상임금 ${ordinary ?? '비움'} → 세전 ${severance}`, () => {
+    const r = calculate({ ...makeInput(hire, resign, wage, 0), monthlyOrdinaryWage: ordinary }, policy);
+    assert.deepEqual(
+      [r.severancePay, r.tax.retirementIncomeTax, r.tax.localIncomeTax, r.netPay, r.wageBasis],
+      [severance, tax, local, net, basis]
+    );
+  });
+}
+
+test('통상임금_비우면 하루 통상임금은 null, 넣으면 월 통상임금×8÷209(반올림 없음)', () => {
+  const base = makeInput('2024-01-01', '2027-01-01', 3_000_000, 0);
+  assert.equal(calculate(base, policy).dailyOrdinaryWage, null);
+  assert.equal(calculate({ ...base, monthlyOrdinaryWage: 3_000_000 }, policy).dailyOrdinaryWage, (3_000_000 * 8) / 209);
+});
+
+test('통상임금_연간 상여금은 평균임금에만 더한다', () => {
+  const base = { ...makeInput('2024-01-01', '2027-01-01', 3_000_000, 0), monthlyOrdinaryWage: 3_000_000 };
+  const a = calculate(base, policy);
+  const b = calculate({ ...base, annualExtra: 1_200_000 }, policy);
+  assert.equal(b.dailyOrdinaryWage, a.dailyOrdinaryWage);
+  assert.ok(b.dailyAverageWage > a.dailyAverageWage);
+});
+
 console.log(`\n${passed} passed, ${failed} failed`);
 if (failed > 0) process.exit(1);

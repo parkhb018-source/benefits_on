@@ -2,7 +2,7 @@
 // 정책 숫자는 이 파일에 없다. 전부 ../data/retirement-pay-net-calculator-policy.json 에서 온다.
 // 법/정책이 바뀌면 policy.json만 수정하면 된다.
 //
-// 계산 흐름: 근속기간 → 평균임금 → 퇴직금 → 퇴직소득공제(근속연수공제) → 환산급여
+// 계산 흐름: 근속기간 → 평균임금·통상임금 중 큰 쪽 → 퇴직금 → 퇴직소득공제(근속연수공제) → 환산급여
 //           → 환산급여공제 → 과세표준 → 퇴직소득세(연분연승) → 지방소득세 → 예상 세후 금액
 
 /**
@@ -10,6 +10,7 @@
  * @property {string} hireDate     입사일 (YYYY-MM-DD)
  * @property {string} resignDate   퇴직일 = 마지막 근무일의 다음 날 (YYYY-MM-DD)
  * @property {number} monthlyWage  퇴직 전 3개월 평균 월급여 (원)
+ * @property {number} [monthlyOrdinaryWage] 월 통상임금 (원, 선택 — 없으면 평균임금으로만 계산)
  * @property {number} [annualExtra] 연간 상여금·기타수당 총액 (원, 기본값 0)
  * @property {number} [age]        만 나이 (IRP 고지 판단용, 선택)
  */
@@ -78,18 +79,37 @@ export function calculateAverageWage(input, policy) {
 }
 
 /**
- * 법정 퇴직금 산출(간편 계산) — CAL-RET-02.
+ * 하루 통상임금 = 월 통상임금 × 8 ÷ 209 — 근로기준법 시행령 제6조. 입력이 없으면 null.
  * @param {RetirementPayInput} input
  * @param {Object} policy
- * @returns {{ severancePay: number, serviceDays: number, dailyAverageWage: number }}
+ * @returns {number|null}
+ */
+export function calculateDailyOrdinaryWage(input, policy) {
+  if (!input.monthlyOrdinaryWage) return null;
+  const { dailyHours, monthlyHours } = policy.severancePayFormula.ordinaryWage;
+  return (input.monthlyOrdinaryWage * dailyHours) / monthlyHours;
+}
+
+/**
+ * 법정 퇴직금 산출(간편 계산) — CAL-RET-02.
+ * 하루 임금은 평균임금과 통상임금 중 큰 쪽 — 근로기준법 제2조 제2항.
+ * @param {RetirementPayInput} input
+ * @param {Object} policy
+ * @returns {{
+ *   severancePay: number, serviceDays: number, dailyAverageWage: number,
+ *   dailyOrdinaryWage: number|null, wageBasis: 'average'|'ordinary'
+ * }}
  */
 export function calculateSeverancePay(input, policy) {
   const { serviceDays } = calculateServicePeriod(input);
   const { dailyAverageWage } = calculateAverageWage(input, policy);
+  const dailyOrdinaryWage = calculateDailyOrdinaryWage(input, policy);
+  const wageBasis = dailyOrdinaryWage !== null && dailyOrdinaryWage > dailyAverageWage ? 'ordinary' : 'average';
+  const dailyWage = wageBasis === 'ordinary' ? dailyOrdinaryWage : dailyAverageWage;
   const raw =
-    dailyAverageWage * policy.severancePayFormula.paidDaysPerYear * (serviceDays / policy.severancePayFormula.daysPerYear);
+    dailyWage * policy.severancePayFormula.paidDaysPerYear * (serviceDays / policy.severancePayFormula.daysPerYear);
   const severancePay = Math.floor(raw);
-  return { severancePay, serviceDays, dailyAverageWage };
+  return { severancePay, serviceDays, dailyAverageWage, dailyOrdinaryWage, wageBasis };
 }
 
 function findBracket(brackets, amount) {
@@ -176,6 +196,8 @@ export function isIrpMandatoryTransferTarget(input, severancePay, policy) {
  *   taxServiceYears: number,
  *   severancePay: number,
  *   dailyAverageWage: number,
+ *   dailyOrdinaryWage: number|null,
+ *   wageBasis: 'average'|'ordinary',
  *   tax: ReturnType<typeof calculateRetirementTax>,
  *   netPay: number,
  *   irpNoticeRequired: boolean
@@ -184,10 +206,10 @@ export function isIrpMandatoryTransferTarget(input, severancePay, policy) {
 export function calculate(input, policy) {
   const eligibility = checkEligibility(input, policy);
   const { taxServiceYears } = calculateServicePeriod(input);
-  const { severancePay, dailyAverageWage } = calculateSeverancePay(input, policy);
+  const { severancePay, dailyAverageWage, dailyOrdinaryWage, wageBasis } = calculateSeverancePay(input, policy);
   const tax = calculateRetirementTax(severancePay, taxServiceYears, policy);
   const netPay = severancePay - tax.retirementIncomeTax - tax.localIncomeTax;
   const irpNoticeRequired = isIrpMandatoryTransferTarget(input, severancePay, policy);
 
-  return { eligibility, taxServiceYears, severancePay, dailyAverageWage, tax, netPay, irpNoticeRequired };
+  return { eligibility, taxServiceYears, severancePay, dailyAverageWage, dailyOrdinaryWage, wageBasis, tax, netPay, irpNoticeRequired };
 }

@@ -183,6 +183,20 @@
       <description>2027년 1학기 국가장학금 2차 신청은 2월 2일부터 3월 16일까지입니다. 재학생이 2차에 신청하면 쓰게 되는 구제 기회 2회와 바뀐 지원구간, 성적 기준을 확인하세요.</description>
     </item>
     <item>
+      <title>퇴직금 실수령액 계산기 2027 — 퇴직소득세·지방소득세 자동계산</title>
+      <link>https://benefitson.org/pages/calc-retirement-pay</link>
+      <guid>https://benefitson.org/pages/calc-retirement-pay</guid>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+      <description>입사일, 퇴직일, 월급과 기본급을 넣으면 평균임금과 통상임금 중 큰 쪽으로 퇴직금을 계산하고, 퇴직소득세와 지방소득세를 뺀 실수령액을 보여 줍니다.</description>
+    </item>
+    <item>
+      <title>실업급여 계산기 2027 — 수급액·수급기간 계산</title>
+      <link>https://benefitson.org/pages/calc-unemployment</link>
+      <guid>https://benefitson.org/pages/calc-unemployment</guid>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+      <description>2027년 퇴사자 기준까지 반영했어요. 월급과 기본급, 하루 근무시간, 고용보험 가입기간을 입력하면 실업급여 하루 금액과 받는 기간을 바로 계산해드려요.</description>
+    </item>
+    <item>
       <title>일자리·소득 지원 정책 2027 — 실업급여·취업 지원·근로장려금 모음</title>
       <link>https://benefitson.org/pages/jobs-income</link>
       <guid>https://benefitson.org/pages/jobs-income</guid>
@@ -286,20 +300,6 @@
       <guid>https://benefitson.org/pages/calc-net-salary</guid>
       <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
       <description>2027년 기준으로 연봉을 입력하면 4대보험과 세금을 뺀 실수령액을 바로 계산해드려요.</description>
-    </item>
-    <item>
-      <title>실업급여 계산기 2027 — 수급액·수급기간 계산</title>
-      <link>https://benefitson.org/pages/calc-unemployment</link>
-      <guid>https://benefitson.org/pages/calc-unemployment</guid>
-      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
-      <description>2027년 퇴사자 기준까지 반영했어요. 월급과 하루 근무시간, 고용보험 가입기간을 입력하면 실업급여 하루 금액과 받는 기간을 바로 계산해드려요.</description>
-    </item>
-    <item>
-      <title>퇴직금 실수령액 계산기 2027 — 퇴직소득세·지방소득세 자동계산</title>
-      <link>https://benefitson.org/pages/calc-retirement-pay</link>
-      <guid>https://benefitson.org/pages/calc-retirement-pay</guid>
-      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
-      <description>입사일·퇴직일·급여만 입력하면 예상 퇴직금과 퇴직소득세·지방소득세를 제외한 실수령액을 30초 만에 확인하세요.</description>
     </item>
     <item>
       <title>최저임금 월급 계산기 2026·2027 — 2027년 시급 10,700원 월급 환산</title>

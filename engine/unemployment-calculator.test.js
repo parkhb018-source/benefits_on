@@ -69,5 +69,38 @@ test('소정급여일수 경계(50세 미만 / 50세 이상)', () => {
   assert.deepEqual(months.map((m) => benefitDaysFor(m, true, rules)), [120, 180, 180, 210, 210, 240, 240, 270]);
 });
 
+// 통상임금 비교 — 고용보험법 제45조 제2항. 하루 통상임금 = 월 통상임금 × 8 ÷ 209
+const ordinary2027 = (man, ordinaryMan, dailyHours) =>
+  calcUnemployment(
+    { monthlyWage: man * MAN, monthlyOrdinaryWage: ordinaryMan === null ? undefined : ordinaryMan * MAN, insureMonths: 24, dailyHours, over50: false },
+    c.unemployment2027, rules
+  );
+const ordinaryCases = [
+  [300, null, 8, 58_696, 68_480, 'floor', 'average'],
+  [250, 250, 8, 57_416, 68_480, 'floor', 'ordinary'],
+  [300, 300, 8, 68_900, 68_900, 'none', 'ordinary'],
+  [400, 300, 8, 78_261, 70_568, 'ceiling', 'average'],
+  [400, 400, 8, 91_866, 70_568, 'ceiling', 'ordinary'],
+  [120, 120, 4, 27_560, 34_240, 'floor', 'ordinary'],
+];
+for (const [man, ordinaryMan, hours, computed, daily, applied, basis] of ordinaryCases) {
+  test(`통상임금_월급 ${man}만·통상임금 ${ordinaryMan ?? '비움'}·${hours}시간 → 60% ${computed}원, 일 ${daily}원`, () => {
+    const r = ordinary2027(man, ordinaryMan, hours);
+    assert.deepEqual([r.computed, r.dailyBenefit, r.applied, r.wageBasis], [computed, daily, applied, basis]);
+  });
+}
+
+test('통상임금_300만원·24개월·35세 → 150일, 10,335,000원', () => {
+  const r = ordinary2027(300, 300, 8);
+  assert.deepEqual([r.benefitDays, r.total], [150, 10_335_000]);
+});
+
+test('통상임금_하루 2시간 이하는 비교하지 않고, 3시간부터 비교한다', () => {
+  const two = ordinary2027(60, 60, 2);
+  const three = ordinary2027(90, 90, 3);
+  assert.deepEqual([two.ordinarySkipped, two.dailyOrdinary, two.wageBasis], [true, null, 'average']);
+  assert.deepEqual([three.ordinarySkipped, three.wageBasis], [false, 'ordinary']);
+});
+
 console.log(`\n${passed} passed, ${failed} failed`);
 if (failed > 0) process.exit(1);
