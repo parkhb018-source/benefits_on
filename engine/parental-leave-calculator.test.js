@@ -39,7 +39,7 @@ test('일반 12개월, 통상임금 300만원 → 250×3 + 200×3 + 160×6 = 2,3
 });
 
 test('6+6 6개월, 통상임금 300만원 → 250+250+300+300+300+300 = 1,700만원', () => {
-  const r = calcSchedule({ ordinaryWage: 300 * MAN, months: 6, type: 'parents66' }, policy);
+  const r = calcSchedule({ ordinaryWage: 300 * MAN, months: 6, type: 'parents66', spouseMonths: 6 }, policy);
   assert.deepEqual(amounts(r), [250, 250, 300, 300, 300, 300]);
   assert.deepEqual(r.schedule.map((row) => row.capApplied), [true, true, false, false, false, false]);
   assert.equal(r.total, 1700 * MAN);
@@ -52,10 +52,26 @@ test('6+6 7개월차부터 일반 기준(80%, 상한 160만원)', () => {
 });
 
 test('6+6 첫 6개월 최대치 합계 = 1인 최대 2,000만원 (월별 상한 합계와 일치)', () => {
-  const r = calcSchedule({ ordinaryWage: 1000 * MAN, months: 6, type: 'parents66' }, policy);
+  const r = calcSchedule({ ordinaryWage: 1000 * MAN, months: 6, type: 'parents66', spouseMonths: 6 }, policy);
   assert.equal(r.total, policy.parents66.perPersonMax);
   const capSum = policy.parents66.brackets.reduce((s, b) => s + b.cap, 0);
   assert.equal(capSum, policy.parents66.perPersonMax);
+});
+
+for (const [spouseMonths, total] of [[6, 2660], [3, 2360], [1, 2310]]) {
+  test(`6+6 본인 12개월·배우자 ${spouseMonths}개월, 통상임금 300만원 → ${total.toLocaleString()}만원`, () => {
+    const r = calcSchedule({ ordinaryWage: 300 * MAN, months: 12, type: 'parents66', spouseMonths }, policy);
+    assert.equal(r.total, total * MAN);
+  });
+}
+
+test('6+6 배우자 3개월 → 250·250·300, 4~6개월 200, 7~12개월 160', () => {
+  const r = calcSchedule({ ordinaryWage: 300 * MAN, months: 12, type: 'parents66', spouseMonths: 3 }, policy);
+  assert.deepEqual(amounts(r), [250, 250, 300, 200, 200, 200, 160, 160, 160, 160, 160, 160]);
+});
+
+test('6+6인데 배우자 개월 수가 없으면 예외', () => {
+  assert.throws(() => calcSchedule({ ordinaryWage: 300 * MAN, months: 6, type: 'parents66' }, policy));
 });
 
 test('한부모 3개월, 통상임금 300만원 → 300×3 = 900만원 (상한 300만원 경계)', () => {
@@ -98,6 +114,11 @@ test('수급요건: 179일·29일 미충족 사유 2건', () => {
   const r = checkEligibility({ insuredDays: 179, leaveDays: 29 }, policy);
   assert.equal(r.eligible, false);
   assert.equal(r.reasons.length, 2);
+});
+
+test('수급요건: 단기 육아휴직은 7일 이상', () => {
+  assert.equal(checkEligibility({ insuredDays: 180, leaveDays: 7, shortLeave: true }, policy).eligible, true);
+  assert.equal(checkEligibility({ insuredDays: 180, leaveDays: 6, shortLeave: true }, policy).eligible, false);
 });
 
 console.log(`\n${passed} passed, ${failed} failed`);

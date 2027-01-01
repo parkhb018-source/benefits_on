@@ -108,6 +108,19 @@
     "minWageBase": 10700,
     "source": "고용보험법 시행령 제68조(대통령령 제37052호, 2027.1.1 시행)"
   },
+  "unemploymentRules": {
+    "note": "실업급여 계산기 공통 기준. 하한액 = 최저임금 × floorRatePct × 하루 소정근로시간. averageDays 는 퇴직 전 3개월을 92일로 본 값(실제 89~92일). 180일은 보수를 받은 날만 세므로 가입 minMonths 이상 checkUntilMonths 미만이면 확인 안내를 띄운다. benefitDays 는 가입 1년 미만/1~3년/3~5년/5~10년/10년 이상. 1년 보수로 기초일액을 계산하는 개정(법률 제21473호)은 2028-01-01 이후 이직자부터라 넣지 않았다.",
+    "standardDailyHours": 8,
+    "floorRatePct": 80,
+    "replaceRatePct": 60,
+    "averageMonths": 3,
+    "averageDays": 92,
+    "minMonths": 6,
+    "checkUntilMonths": 8,
+    "benefitYears": [1, 3, 5, 10],
+    "benefitDays": { "under50": [120, 150, 180, 210, 240], "over50": [120, 180, 210, 240, 270] },
+    "source": "고용보험법 제40조·제41조·제45조·제46조·제50조·별표 1, 같은 법 시행규칙 제91조의2"
+  },
   "youthMonthlyRent": {
     "year": 2026,
     "maxMonthly": 200000,
@@ -424,6 +437,12 @@
     "includedHourly2027": 12840,
     "claimYears": 3,
     "source": "근로기준법 제2조 제1항 제8호·제18조 제3항·제49조·제50조·제55조 제1항, 같은 법 시행령 제30조 제1항·별표 1"
+  },
+  "overtimePay": {
+    "note": "주 40시간을 넘는 연장근로에 시급의 몇 배를 주는지. 상시 근로자 5명 미만 사업장에는 가산수당 규정이 적용되지 않는다.",
+    "under5Multiplier": 1,
+    "from5Multiplier": 1.5,
+    "source": "근로기준법 제11조·제56조 제1항, 같은 법 시행령 제7조·별표 1"
   },
   "foodVoucher": {
     "year": 2027,

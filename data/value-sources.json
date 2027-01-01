@@ -46,6 +46,20 @@
       "baseYear": 2027,
       "verifiedAt": "2027-01-01"
     },
+    "constants.unemploymentRules": {
+      "label": "실업급여 하한액 계산·180일 요건·수급 기간",
+      "sourceName": "고용보험법 제40조·제41조·제45조·제46조·제50조·별표 1, 같은 법 시행규칙 제91조의2",
+      "sourceUrl": "https://www.law.go.kr/법령/고용보험법",
+      "baseYear": 2027,
+      "verifiedAt": "2027-01-01"
+    },
+    "constants.overtimePay": {
+      "label": "연장근로 수당 배율",
+      "sourceName": "근로기준법 제11조·제56조 제1항, 같은 법 시행령 제7조·별표 1",
+      "sourceUrl": "https://www.law.go.kr/법령/근로기준법/제56조",
+      "baseYear": 2027,
+      "verifiedAt": "2027-01-01"
+    },
     "constants.youthMonthlyRent": {
       "label": "청년월세 지원 금액·기간",
       "sourceName": "복지로 2026년 청년월세 지원 신청 안내, 국토교통부 청년월세 지원",
@@ -328,10 +342,10 @@
     },
     "parental-leave.eligibility": {
       "label": "수급 요건·신청 기한",
-      "sourceName": "고용24 - 육아휴직급여 제도안내",
-      "sourceUrl": null,
-      "baseYear": 2026,
-      "verifiedAt": null
+      "sourceName": "고용보험법 제70조(육아휴직 급여)",
+      "sourceUrl": "https://www.law.go.kr/법령/고용보험법/제70조",
+      "baseYear": 2027,
+      "verifiedAt": "2027-01-01"
     },
     "retirement-pay.eligibility": {
       "label": "퇴직금 지급 요건",
@@ -505,9 +519,9 @@
   "calculators": {
     "calc-eitc": ["constants.eitc"],
     "calc-median-income": ["constants.medianIncome2026", "constants.medianIncomeBenefitRatios2026", "constants.medianIncome2027", "constants.medianIncomeBenefitRatios2027"],
-    "calc-minimum-wage": ["constants.minimumWage", "constants.minimumWage2027"],
+    "calc-minimum-wage": ["constants.minimumWage", "constants.minimumWage2027", "constants.overtimePay"],
     "calc-weekly-holiday-pay": ["constants.minimumWage", "constants.minimumWage2027", "constants.weeklyHolidayPay"],
-    "calc-unemployment": ["constants.unemployment", "constants.unemployment2027"],
+    "calc-unemployment": ["constants.unemployment", "constants.unemployment2027", "constants.unemploymentRules"],
     "calc-net-salary": ["income-tax.insurance", "income-tax.wageDeduction", "income-tax.basicDeductionPerPerson", "income-tax.incomeTaxBrackets", "income-tax.wageIncomeTaxCredit", "income-tax.localIncomeTax"],
     "calc-tax-refund": ["income-tax.wageDeduction", "income-tax.basicDeductionPerPerson", "income-tax.incomeTaxBrackets", "income-tax.wageIncomeTaxCredit"],
     "calc-parental-leave": ["parental-leave.general", "parental-leave.benefitFloor", "parental-leave.parents66", "parental-leave.singleParent", "parental-leave.eligibility"],

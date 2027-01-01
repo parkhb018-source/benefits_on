@@ -46,6 +46,10 @@
     .year-tabs button { flex: 1 1 auto; padding: 10px 14px; background: transparent; color: var(--text-muted); border: 1.5px solid var(--border); border-radius: 10px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all .2s; }
     .year-tabs button:hover { background: var(--bg-soft); color: var(--text-dark); border-color: var(--text-muted); }
     .year-tabs button[aria-pressed="true"] { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .wage-case { display: block; }
+    .wage-case + .wage-case { margin-top: 8px; }
+    .wage-case small { display: block; font-size: 0.8rem; font-weight: 600; }
+    .r-val .pair { display: block; text-align: right; white-space: nowrap; }
   </style>
   <link rel="canonical" href="https://benefitson.org/pages/calc-minimum-wage">
   <meta property="og:url" content="https://benefitson.org/pages/calc-minimum-wage">
@@ -192,8 +196,9 @@ data-ad-height = "100"></ins>
             <tr><td>① 주당 근무시간</td><td>1일 근무시간 × 주 근무일수</td></tr>
             <tr><td>② 주휴수당 발생 여부</td><td>주당 근무시간이 15시간 이상이면 발생</td></tr>
             <tr><td>③ 주휴시간</td><td>(주당 근무시간 ÷ 40) × 8시간 (최대 8시간)</td></tr>
-            <tr><td>④ 월 환산 시간</td><td>(주당 근무시간 + 주휴시간) × 4.345주</td></tr>
-            <tr><td>⑤ 월급</td><td>월 환산 시간 × 시급</td></tr>
+            <tr><td>④ 연장시간</td><td>주 40시간을 넘는 시간. 직원 5명 미만은 1배, 5명 이상은 1.5배로 계산</td></tr>
+            <tr><td>⑤ 월 환산 시간</td><td>(40시간까지의 근무시간 + 주휴시간 + 연장시간 × 배율) × 4.345주</td></tr>
+            <tr><td>⑥ 월급</td><td>월 환산 시간 × 시급</td></tr>
           </tbody>
         </table>
         <p>4.345는 1년(365일)을 12개월·7일로 나눠 얻은 평균 주 수(52.14주 ÷ 12개월)입니다. 이 계산기는 세금·4대보험을 떼기 전 세전 금액을 보여줍니다.</p>
@@ -221,6 +226,9 @@ data-ad-height = "100"></ins>
         </table>
         <p>주휴수당은 4주 평균 1주 소정근로시간이 15시간 이상이어야 발생합니다. 예를 들어 하루 3시간씩 주 5일(15시간)은 해당되지만, 하루 3시간씩 주 4일(12시간)은 해당되지 않습니다. 요일마다 근무시간이 다르다면 <a href="calc-weekly-holiday-pay">주휴수당 계산기</a>로 확인해 보세요.</p>
 
+        <h3>주 6일 일해서 40시간을 넘는다면</h3>
+        <p>하루 8시간씩 주 6일이면 주 48시간이라 8시간이 연장근로입니다. 2027년 최저시급으로 직원이 5명 미만인 곳은 월 2,600,100원, 5명 이상인 곳은 월 2,792,700원입니다. 직원이 5명 이상이면 연장시간에 시급의 1.5배를 줘야 해서 금액이 다릅니다.</p>
+
         <h2>자주 묻는 질문</h2>
         <h3>Q. 2027년 최저임금은 언제부터 적용되나요?</h3>
         <p>2027년 1월 1일 근무분부터 시급 10,700원이 적용됩니다. 2026년 12월 31일까지 일한 시간은 2026년 최저시급 10,320원이 기준이라, 12월 근무분 급여를 1월에 받더라도 12월 근무분은 2026년 기준으로 봅니다. 위 계산기에서 연도를 골라 두 해를 비교해 보세요.</p>
@@ -236,6 +244,7 @@ data-ad-height = "100"></ins>
           <ul>
             <li>최저임금 — 고용노동부 보도자료(2025.8.5) 「2026년 적용 최저임금 시간급 10,320원」 · 기준 연도 2026 · 확인일 2027-01-01 · <a href="https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=18144" target="_blank" rel="noopener" style="color: var(--primary);">출처 ↗</a></li>
             <li>최저임금 (2027년) — 고용노동부 2026.08.05 고시 (2027년 적용 최저임금) · 기준 연도 2027 · 확인일 2027-01-01 · <a href="https://www.minimumwage.go.kr/minWage/policy/decisionMain.do" target="_blank" rel="noopener" style="color: var(--primary);">출처 ↗</a></li>
+            <li>연장근로 수당 배율 — 근로기준법 제11조·제56조 제1항, 같은 법 시행령 제7조·별표 1 · 기준 연도 2027 · 확인일 2027-01-01 · <a href="https://www.law.go.kr/법령/근로기준법/제56조" target="_blank" rel="noopener" style="color: var(--primary);">출처 ↗</a></li>
           </ul>
           <p style="margin-bottom:0;">계산 결과는 참고용입니다. 바로잡은 내용은 <a href="updates" style="color: var(--primary);">업데이트 기록</a>에서 볼 수 있습니다.</p>
         </div>
@@ -261,8 +270,9 @@ data-ad-height = "100"></ins>
 
   <script src="../data/policy-loader.js?v=20270101"></script>
   <script src="../main.js?v=20270101a"></script>
-  <script>
-  (function () {
+  <script type="module">
+  import { calcMonthlyWage } from '../engine/minimum-wage-calculator.js?v=20270101';
+
     const calcBtn = document.getElementById('calcBtn');
     const calcResult = document.getElementById('calcResult');
     const monthlyTotalEl = document.getElementById('monthlyTotal');
@@ -289,6 +299,8 @@ data-ad-height = "100"></ins>
       minimumWage:     { hourlyRate: 10320, monthlyStandard209: 2156880, increaseRate: '2.9%' },
       minimumWage2027: { hourlyRate: 10700, monthlyStandard209: 2236300, increaseRate: '3.7%' },
     };
+    const RULES_FALLBACK = { minWeeklyHours: 15, fullTimeWeeklyHours: 40, holidayHoursPerFullWeek: 8, weeksPerMonth: 4.345 };
+    const OVERTIME_FALLBACK = { under5Multiplier: 1, from5Multiplier: 1.5 };
     const yearTabsEl = document.getElementById('yearTabs');
     const wageInput  = document.getElementById('hourly-wage');
     // 오늘(한국 시간). 확인용으로 ?calc_date=YYYY-MM-DD 를 주면 그 날짜를 오늘로 본다.
@@ -372,38 +384,37 @@ data-ad-height = "100"></ins>
       const minWage    = current.wage.hourlyRate;
       const hourlyWage = parseInt(document.getElementById('hourly-wage').value) || minWage;
 
-      const weeklyHours = dailyHours * workDays;
+      const pd = window.POLICY_DATA;
+      const r = calcMonthlyWage({ dailyHours, workDays, hourlyWage }, (pd && pd.weeklyHolidayPay) || RULES_FALLBACK, (pd && pd.overtimePay) || OVERTIME_FALLBACK);
+      const over = r.overtimeHours > 0;
+      const pair = (fmt) => over
+        ? '<span class="pair">5명 미만 ' + fmt(r.under5) + '</span><span class="pair">5명 이상 ' + fmt(r.from5) + '</span>'
+        : fmt(r.under5);
 
-      // 주휴수당: 주 15시간 이상 근무 시 발생
-      const hasJuHyu = weeklyHours >= 15;
-      // 주휴시간 = (주당 소정근로시간 / 40) * 8, 최대 8시간
-      const juHyuHours = hasJuHyu ? Math.min((weeklyHours / 40) * 8, 8) : 0;
-      const totalWeeklyHours = weeklyHours + juHyuHours;
-
-      // 월 환산: 4.345주
-      const monthlyHours = Math.round(totalWeeklyHours * 4.345);
-      const monthlyPay   = Math.round(monthlyHours * hourlyWage);
-      const weeklyPay    = Math.round(totalWeeklyHours * hourlyWage);
-      const annualPay    = monthlyPay * 12;
-      const juHyuPay     = Math.round(juHyuHours * 4.345 * hourlyWage);
-
-      monthlyTotalEl.textContent = '월 ' + monthlyPay.toLocaleString() + '원';
+      monthlyTotalEl.innerHTML = over
+        ? '<span class="wage-case"><small>직원 5명 미만</small> 월 ' + won(r.under5.monthlyPay) + '</span>' +
+          '<span class="wage-case"><small>직원 5명 이상</small> 월 ' + won(r.from5.monthlyPay) + '</span>'
+        : '월 ' + won(r.under5.monthlyPay);
 
       const rows = [
         ['적용 연도', current.year + '년 기준 (최저시급 ' + won(minWage) + ')'],
-        ['주당 소정근로시간', weeklyHours + '시간'],
-        ['주휴수당 적용', hasJuHyu ? '적용 (주 ' + juHyuHours.toFixed(1) + '시간)' : '미적용 (주 15시간 미만)'],
-        ['월 환산 총 근무시간', monthlyHours + '시간'],
-        ['주휴수당 포함 월급', monthlyPay.toLocaleString() + '원'],
-        ['주급 (참고)', weeklyPay.toLocaleString() + '원'],
-        ['연간 총 급여 (참고)', annualPay.toLocaleString() + '원'],
+        ['주당 소정근로시간', r.regularHours + '시간'],
       ];
+      if (over) rows.push(['주당 연장시간', r.overtimeHours + '시간']);
+      rows.push(
+        ['주휴수당 적용', r.hasHoliday ? '적용 (주 ' + r.holidayHours.toFixed(1) + '시간)' : '미적용 (주 15시간 미만)'],
+        [over ? '월 환산 시간' : '월 환산 총 근무시간', pair((x) => x.monthlyHours + '시간')],
+        ['주휴수당 포함 월급', pair((x) => won(x.monthlyPay))],
+        ['주급 (참고)', pair((x) => won(x.weeklyPay))],
+        ['연간 총 급여 (참고)', pair((x) => won(x.annualPay))]
+      );
       resultRowsEl.innerHTML = rows.map(([l, v]) =>
         `<div class="result-row"><span class="r-label">${l}</span><span class="r-val">${v}</span></div>`
       ).join('');
 
       resultNoteEl.textContent =
-        '※ 위 금액은 세금·4대보험 공제 전 금액입니다. 실수령액은 실수령액 계산기를 이용해주세요. 주휴수당은 1주 소정근로시간이 15시간 이상인 경우 발생합니다.';
+        '※ 위 금액은 세금·4대보험 공제 전 금액입니다. 실수령액은 실수령액 계산기를 이용해주세요. 주휴수당은 1주 소정근로시간이 15시간 이상인 경우 발생합니다.' +
+        (over ? ' 주 40시간을 넘는 시간은 직원이 5명 이상이면 시급의 1.5배, 5명 미만이면 1배로 계산했습니다.' : '');
 
       calcResult.classList.add('show');
     }
@@ -420,7 +431,6 @@ data-ad-height = "100"></ins>
       document.getElementById('hourly-wage').value = '';
       calcResult.classList.remove('show');
     });
-  }());
   </script>
 </body>
 </html>

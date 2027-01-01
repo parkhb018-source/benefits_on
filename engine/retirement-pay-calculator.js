@@ -8,7 +8,7 @@
 /**
  * @typedef {Object} RetirementPayInput
  * @property {string} hireDate     입사일 (YYYY-MM-DD)
- * @property {string} resignDate   퇴사일 (YYYY-MM-DD)
+ * @property {string} resignDate   퇴직일 = 마지막 근무일의 다음 날 (YYYY-MM-DD)
  * @property {number} monthlyWage  퇴직 전 3개월 평균 월급여 (원)
  * @property {number} [annualExtra] 연간 상여금·기타수당 총액 (원, 기본값 0)
  * @property {number} [age]        만 나이 (IRP 고지 판단용, 선택)
@@ -42,7 +42,8 @@ export function calculateServicePeriod(input) {
  * 소정근로시간(주 15시간) 요건은 5개 입력 제한으로 별도 입력받지 않으며, UI 안내문으로만 고지한다(LAW-RET-02).
  * @param {RetirementPayInput} input
  * @param {Object} policy data/retirement-pay-net-calculator-policy.json 의 내용
- * @returns {{ eligible: boolean, reasons: string[] }}
+ * @returns {{ eligible: boolean, serviceDays: number, reasons: string[], maybeLastWorkday: boolean }}
+ *   maybeLastWorkday: 딱 하루가 모자람 → 퇴직일 대신 마지막 근무일을 넣었을 수 있어 화면에서 먼저 확인을 권한다.
  */
 export function checkEligibility(input, policy) {
   const { serviceDays } = calculateServicePeriod(input);
@@ -52,7 +53,8 @@ export function checkEligibility(input, policy) {
     reasons.push('계속근로기간이 1년 미만이면 법정 퇴직금 지급 대상이 아닙니다.');
   }
 
-  return { eligible: reasons.length === 0, serviceDays, reasons };
+  const maybeLastWorkday = serviceDays === policy.eligibility.minServiceDays - 1;
+  return { eligible: reasons.length === 0, serviceDays, reasons, maybeLastWorkday };
 }
 
 /**

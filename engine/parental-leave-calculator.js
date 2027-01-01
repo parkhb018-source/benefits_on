@@ -14,12 +14,14 @@
  * @property {number} ordinaryWage  월 통상임금 (원)
  * @property {number} months        육아휴직 사용 개월 수
  * @property {ParentalLeaveType} type
+ * @property {number} [spouseMonths] 배우자가 쓰는 개월 수 (type이 parents66일 때 필수, 1 이상)
  */
 
 /**
  * @typedef {Object} EligibilityInput
  * @property {number} insuredDays   고용보험 피보험단위기간 (일)
  * @property {number} leaveDays     같은 자녀에 대한 육아휴직 사용 일수
+ * @property {boolean} [shortLeave] 단기 육아휴직(1주·2주)이면 true
  */
 
 const TYPES = ['general', 'parents66', 'singleParent'];
@@ -67,20 +69,27 @@ export function calcMonthlyBenefit(monthIndex, ordinaryWage, type, policy) {
 
 /**
  * 사용 개월 수만큼 월별 지급액과 총액을 계산한다.
+ * 6+6은 본인과 배우자 중 짧은 개월 수까지만 적용하고, 그 뒤 달은 같은 개월차의 일반 기준을 쓴다
+ * (시행령 제95조의3 제1항 제1호 — "부모가 육아휴직을 사용한 기간이 각각 n개월인 경우").
  * @param {ParentalLeaveInput} input
  * @param {Object} policy
  * @returns {{ schedule: ReturnType<typeof calcMonthlyBenefit>[], total: number }}
  */
 export function calcSchedule(input, policy) {
-  const { ordinaryWage, months, type } = input;
+  const { ordinaryWage, months, type, spouseMonths } = input;
   const maxMonths = policy.eligibility.maxLeaveMonths;
   if (!Number.isInteger(months) || months < 1 || months > maxMonths) {
     throw new Error(`사용 개월 수는 1~${maxMonths} 사이여야 합니다`);
   }
 
+  if (type === 'parents66' && !(Number.isInteger(spouseMonths) && spouseMonths >= 1)) {
+    throw new Error('6+6은 배우자가 쓰는 개월 수가 필요합니다');
+  }
+
   const schedule = [];
   for (let m = 1; m <= months; m++) {
-    schedule.push(calcMonthlyBenefit(m, ordinaryWage, type, policy));
+    const monthType = type === 'parents66' && m > spouseMonths ? 'general' : type;
+    schedule.push(calcMonthlyBenefit(m, ordinaryWage, monthType, policy));
   }
   const total = schedule.reduce((sum, row) => sum + row.amount, 0);
   return { schedule, total };
@@ -99,8 +108,9 @@ export function checkEligibility(input, policy) {
   if (!(input.insuredDays >= e.insuredDaysMin)) {
     reasons.push(`고용보험 피보험단위기간이 ${e.insuredDaysMin}일 이상이어야 합니다.`);
   }
-  if (!(input.leaveDays >= e.leaveDaysMin)) {
-    reasons.push(`같은 자녀에 대해 육아휴직을 ${e.leaveDaysMin}일 이상 사용해야 합니다.`);
+  const leaveDaysMin = input.shortLeave ? e.shortLeaveDaysMin : e.leaveDaysMin;
+  if (!(input.leaveDays >= leaveDaysMin)) {
+    reasons.push(`같은 자녀에 대해 육아휴직을 ${leaveDaysMin}일 이상 사용해야 합니다.`);
   }
 
   return { eligible: reasons.length === 0, reasons };

@@ -137,5 +137,18 @@ test('근속연수공제_정확히20년은 10<n≤20 구간(4000만원 아님)',
   assert.equal(tax.serviceYearDeduction, 40_000_000); // 15,000,000+(20-10)*2,500,000
 });
 
+// 퇴직일 = 마지막 근무일의 다음 날
+test('퇴직일_2026-01-01~2027-01-01, 월 300만원 → 세전 2,934,782원', () => {
+  const r = calculate(makeInput('2026-01-01', '2027-01-01', 3_000_000, 0), policy);
+  assert.equal(r.eligibility.eligible, true);
+  assert.equal(r.eligibility.maybeLastWorkday, false);
+  assert.equal(r.severancePay, 2_934_782);
+});
+
+test('퇴직일_2026-01-01~2026-12-31(364일) → 마지막 근무일을 넣었는지 확인 안내', () => {
+  const r = checkEligibility(makeInput('2026-01-01', '2026-12-31', 3_000_000, 0), policy);
+  assert.deepEqual([r.eligible, r.serviceDays, r.maybeLastWorkday], [false, 364, true]);
+});
+
 console.log(`\n${passed} passed, ${failed} failed`);
 if (failed > 0) process.exit(1);

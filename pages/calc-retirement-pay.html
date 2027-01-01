@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>퇴직금 실수령액 계산기 2026 — 퇴직소득세·지방소득세 자동계산 — 혜택on</title>
-  <meta name="description" content="입사일·퇴사일·급여만 입력하면 예상 퇴직금과 퇴직소득세·지방소득세를 제외한 실수령액을 30초 만에 확인하세요.">
+  <meta name="description" content="입사일·퇴직일·급여만 입력하면 예상 퇴직금과 퇴직소득세·지방소득세를 제외한 실수령액을 30초 만에 확인하세요.">
   <link rel="stylesheet" href="../style.css?v=20261202">
   <link rel="stylesheet" href="pages.css?v=20260914b">
   <style>
@@ -52,10 +52,10 @@
   <meta property="og:image:height" content="630">
   <meta property="og:site_name" content="혜택on">
   <meta property="og:title" content="퇴직금 실수령액 계산기 2026 — 퇴직소득세·지방소득세 자동계산">
-  <meta property="og:description" content="입사일·퇴사일·급여만 입력하면 예상 퇴직금과 퇴직소득세·지방소득세를 제외한 실수령액을 30초 만에 확인하세요.">
+  <meta property="og:description" content="입사일·퇴직일·급여만 입력하면 예상 퇴직금과 퇴직소득세·지방소득세를 제외한 실수령액을 30초 만에 확인하세요.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="퇴직금 실수령액 계산기 2026 — 퇴직소득세·지방소득세 자동계산 — 혜택on">
-  <meta name="twitter:description" content="입사일·퇴사일·급여만 입력하면 예상 퇴직금과 퇴직소득세·지방소득세를 제외한 실수령액을 30초 만에 확인하세요.">
+  <meta name="twitter:description" content="입사일·퇴직일·급여만 입력하면 예상 퇴직금과 퇴직소득세·지방소득세를 제외한 실수령액을 30초 만에 확인하세요.">
   <meta name="twitter:image" content="https://benefitson.org/og-image.png">
   <meta name="robots" content="index, follow">
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -64,7 +64,7 @@
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "퇴직금 실수령액 계산기",
-    "description": "입사일·퇴사일·급여를 입력하면 예상 퇴직금과 퇴직소득세·지방소득세를 제외한 실수령액을 계산하는 도구",
+    "description": "입사일·퇴직일·급여를 입력하면 예상 퇴직금과 퇴직소득세·지방소득세를 제외한 실수령액을 계산하는 도구",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "All",
     "inLanguage": "ko",
@@ -128,7 +128,7 @@ data-ad-height = "100"></ins>
     <div class="calc-page-wrap">
       <p class="breadcrumb"><a href="../">홈</a> &rsaquo; <a href="calculators">계산기</a> &rsaquo; 퇴직금 실수령액 계산기</p>
       <h1 class="calc-page-title">퇴직금 실수령액 계산기</h1>
-      <p class="calc-page-sub">입사일·퇴사일·급여만 입력하면 예상 퇴직금과 세금을 제외한 실수령액을 확인할 수 있습니다.</p>
+      <p class="calc-page-sub">입사일·퇴직일·급여만 입력하면 예상 퇴직금과 세금을 제외한 실수령액을 확인할 수 있습니다.</p>
 
       <div class="info-box">내가 퇴직금 지급 대상인지 먼저 확인하고 싶다면? <a href="tools/retirement-pay-eligibility-check/">퇴직금 지급 대상 자가진단</a>에서 1분 만에 확인해보세요.</div>
 
@@ -141,8 +141,9 @@ data-ad-height = "100"></ins>
             <input type="date" id="hire-date">
           </div>
           <div class="calc-field">
-            <label for="resign-date">퇴사일</label>
+            <label for="resign-date">퇴직일 (마지막 근무일의 다음 날)</label>
             <input type="date" id="resign-date">
+            <p class="field-hint">예) 12월 31일까지 일했다면 1월 1일</p>
           </div>
         </div>
 
@@ -185,7 +186,7 @@ data-ad-height = "100"></ins>
         <table>
           <thead><tr><th>단계</th><th>계산식</th></tr></thead>
           <tbody>
-            <tr><td>① 평균임금</td><td>(3개월 평균 월급여×3 + 기타수당×3/12) ÷ 퇴사일 기준 최근 3개월 총일수</td></tr>
+            <tr><td>① 평균임금</td><td>(3개월 평균 월급여×3 + 기타수당×3/12) ÷ 퇴직일 이전 3개월 총일수</td></tr>
             <tr><td>② 세전 예상 퇴직금</td><td>1일 평균임금 × 30 × (재직일수 ÷ 365)</td></tr>
             <tr><td>③ 근속연수공제</td><td>근속연수 구간별 공제(국세청 기준표)</td></tr>
             <tr><td>④ 환산급여</td><td>(퇴직금 − 근속연수공제) ÷ 근속연수 × 12</td></tr>
@@ -212,6 +213,8 @@ data-ad-height = "100"></ins>
         <p>만 55세 미만이며 퇴직금이 300만원을 초과하는 경우, 퇴직금은 원칙적으로 IRP(개인형 퇴직연금) 계좌로 지급되고 세금은 실제 인출 시점까지 이연됩니다. 이 경우 "예상 세후 금액"은 즉시 현금으로 받는 금액이 아니라 향후 부담할 것으로 예상되는 세금을 미리 계산한 참고값입니다.</p>
         <h3>Q. 근속기간이 1년 미만이면 퇴직금을 못 받나요?</h3>
         <p>네, 근로자퇴직급여 보장법상 계속근로기간이 1년 미만이거나 4주 평균 1주 소정근로시간이 15시간 미만이면 법정 퇴직금 지급 대상이 아닙니다.</p>
+        <h3>Q. 퇴직일에는 어떤 날짜를 넣나요?</h3>
+        <p>마지막으로 일한 날의 다음 날을 넣습니다. 1월 1일에 입사해 12월 31일까지 일했다면 퇴직일은 다음 해 1월 1일이고, 근속 1년을 채운 것으로 봅니다. 12월 31일을 넣으면 하루가 모자라 대상이 아닌 것으로 나옵니다.</p>
         <h3>Q. 이 계산기 결과가 실제 지급액과 다를 수 있나요?</h3>
         <p>네. 이 계산기는 간편 계산이라 수습·휴직 등 예외기간이나 임원 퇴직소득 한도, 중간정산 이력, 동일 과세연도 복수 퇴직소득 같은 특수한 경우는 반영하지 않습니다. 정확한 금액은 회사의 임금대장과 국세청 홈택스 또는 세무 전문가를 통해 확인하세요.</p>
         <!-- AUTOGEN:CALC_BASIS:START — data/value-sources.json 으로 scripts/build-pages.js 가 채운다. 직접 고치지 않는다. -->
@@ -248,7 +251,7 @@ data-ad-height = "100"></ins>
 
   <script src="../main.js?v=20270101a"></script>
   <script type="module">
-    import { checkEligibility, calculate } from '../engine/retirement-pay-calculator.js';
+    import { checkEligibility, calculate } from '../engine/retirement-pay-calculator.js?v=20270101';
 
     const calcBtn = document.getElementById('calcBtn');
     const resetBtn = document.getElementById('resetBtn');
@@ -302,11 +305,11 @@ data-ad-height = "100"></ins>
       const age = ageValue === '' ? undefined : Number(ageValue);
 
       if (!hireDate || !resignDate) {
-        showError('입사일과 퇴사일을 입력해주세요.');
+        showError('입사일과 퇴직일을 입력해주세요.');
         return;
       }
       if (new Date(resignDate) <= new Date(hireDate)) {
-        showError('퇴사일은 입사일 이후여야 합니다.');
+        showError('퇴직일은 입사일 이후여야 합니다.');
         return;
       }
       if (!monthlyWage || monthlyWage <= 0) {
@@ -319,9 +322,10 @@ data-ad-height = "100"></ins>
 
       if (!eligibility.eligible) {
         irpBox.innerHTML = '';
-        eligibilityBox.innerHTML =
-          '<div class="eligibility-box warn">⚠️ ' + eligibility.reasons.join(' ') + '</div>';
-        mainResultEl.textContent = '법정 퇴직금 지급 대상이 아닙니다';
+        eligibilityBox.innerHTML = eligibility.maybeLastWorkday
+          ? '<div class="eligibility-box warn">⚠️ <strong>혹시 마지막으로 일한 날을 넣으셨나요?</strong><br>넣은 날짜로는 재직일수가 364일이라 1년에 하루가 모자랍니다. 퇴직일은 마지막 근무일의 다음 날이에요. 12월 31일까지 일했다면 1월 1일을 넣고 다시 계산해 보세요. 넣은 날짜가 퇴직일이 맞다면 법정 퇴직금 대상이 아닙니다.</div>'
+          : '<div class="eligibility-box warn">⚠️ ' + eligibility.reasons.join(' ') + '</div>';
+        mainResultEl.textContent = eligibility.maybeLastWorkday ? '퇴직일을 다시 확인해 주세요' : '법정 퇴직금 지급 대상이 아닙니다';
         resultRowsEl.innerHTML =
           '<div class="result-row"><span class="r-label">계속근로기간</span><span class="r-val">' + eligibility.serviceDays + '일</span></div>';
         resultNoteEl.innerHTML = '4주 평균 1주 소정근로시간이 ' + policy.eligibility.minWeeklyHoursOver4Weeks + '시간 미만인 경우에도 법정 퇴직금 지급 대상이 아닙니다. 계속근로기간·소정근로시간 판단이 애매하다면 <a href="tools/retirement-pay-eligibility-check/">퇴직금 지급 대상 자가진단</a>에서 다시 확인해보세요.';
