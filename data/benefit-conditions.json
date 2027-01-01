@@ -2352,55 +2352,6 @@
         "always": false
       }
     },
-    "999000000068": {
-      "serviceId": "999000000068",
-      "conditions": [
-        {
-          "type": "age",
-          "op": "between",
-          "value": [
-            18,
-            64
-          ],
-          "required": true
-        },
-        {
-          "type": "household",
-          "op": "in",
-          "value": [
-            "1인가구",
-            "다자녀가구",
-            "한부모가정",
-            "다문화가족",
-            "무주택세대"
-          ],
-          "required": false
-        },
-        {
-          "type": "employment",
-          "op": "in",
-          "value": [
-            "취업준비중",
-            "무직·기타"
-          ],
-          "required": false
-        },
-        {
-          "type": "incomeLevel",
-          "op": "in",
-          "value": [
-            "중위0-50"
-          ],
-          "required": false
-        }
-      ],
-      "period": {
-        "raw": "나라통계 조사원모집 공고 참고",
-        "start": null,
-        "end": null,
-        "always": false
-      }
-    },
     "999000000064": {
       "serviceId": "999000000064",
       "conditions": [
@@ -9653,59 +9604,6 @@
       ],
       "period": {
         "raw": "대학 등에 최초로 신입학 또는 편입한 날부터 6년의 범위",
-        "start": null,
-        "end": null,
-        "always": false
-      }
-    },
-    "174100000087": {
-      "serviceId": "174100000087",
-      "conditions": [
-        {
-          "type": "age",
-          "op": "between",
-          "value": [
-            15,
-            34
-          ],
-          "required": true
-        },
-        {
-          "type": "household",
-          "op": "in",
-          "value": [
-            "1인가구",
-            "다자녀가구",
-            "한부모가정",
-            "다문화가족",
-            "무주택세대"
-          ],
-          "required": false
-        },
-        {
-          "type": "employment",
-          "op": "in",
-          "value": [
-            "취업준비중",
-            "무직·기타"
-          ],
-          "required": false
-        },
-        {
-          "type": "incomeLevel",
-          "op": "in",
-          "value": [
-            "중위0-50",
-            "중위51-75",
-            "중위76-100",
-            "중위101-200",
-            "중위200초과"
-          ],
-          "required": false
-        }
-      ],
-      "period": {
-        "raw": "지역별 운영기관 모집 일정 확인 · 2027년 운영 지역은 1월 18일까지 공모 중",
         "start": null,
         "end": null,
         "always": false
