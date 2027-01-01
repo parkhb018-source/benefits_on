@@ -25,6 +25,7 @@
     .calc-field input:focus, .calc-field select:focus { border-color: var(--primary); outline: none; background: #fff; }
     .calc-field .field-hint { font-size: 0.78rem; color: var(--text-muted); margin-top: 5px; }
     .calc-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 480px) { .calc-row2 { grid-template-columns: minmax(0, 1fr); gap: 0; } }
     .calc-btn { width: 100%; padding: 14px; background: var(--primary); color: #fff; border: none; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer; margin-top: 8px; transition: background .2s; }
     .calc-btn:hover { background: var(--primary-dark); }
     .calc-btn-reset { width: 100%; padding: 12px; background: transparent; color: var(--text-muted); border: 1.5px solid var(--border); border-radius: 10px; font-size: 0.95rem; font-weight: 600; cursor: pointer; margin-top: 8px; transition: all .2s; }
