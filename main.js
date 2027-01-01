@@ -642,7 +642,7 @@ if (bannerClose && banner) {
     '청년월세 특별지원':    { icon: '🏠', desc: '월 최대 20만원, 최장 24개월 지원 (생애 1회)',        url: 'pages/article-youth-rent' },
     '청년미래적금':         { icon: '💰', desc: '월 최대 50만원·3년, 정부기여금 6%(우대형 12%) · 2차 신청 10/7~16', url: 'pages/article-youth-savings' },
     '청년도약계좌':         { icon: '📈', desc: '신규 가입 종료(2025.12) · 가입자는 미래적금 갈아타기 가능',   url: 'pages/article-youth-dream-account' },
-    '국민취업지원제도':     { icon: '💼', desc: '구직촉진수당 월 60만원 × 6개월 (Ⅰ유형)',            url: 'pages/article-youth-job-support' },
+    '국민취업지원제도':     { icon: '💼', desc: '구직촉진수당 월 65만원 × 6개월 (Ⅰ유형)',            url: 'pages/article-youth-job-support' },
     '청년 소득공제':        { icon: '💳', desc: '중소기업 취업 청년 소득세 90% 감면',                 url: 'pages/article-youth-sme-tax' },
     '국민내일배움카드':     { icon: '🎓', desc: '직업훈련 비용 최대 500만원 지원',                    url: 'pages/article-tomorrow-learning' },
     '근로장려금':           { icon: '💵', desc: '맞벌이 기준 연간 최대 330만원',                      url: 'pages/article-eitc' },
@@ -653,7 +653,7 @@ if (bannerClose && banner) {
     '국민연금 수령 조회':   { icon: '📊', desc: '예상 수령액을 미리 확인하세요',                      url: 'pages/article-national-pension' },
     '퇴직금 계산기':        { icon: '💰', desc: '퇴직소득세·지방소득세 뺀 예상 실수령액 계산',        url: 'pages/calc-retirement-pay' },
     '기초연금':             { icon: '👴', desc: '소득 하위 70% 어르신, 월 최대 349,700원 (2026년)',   url: 'pages/article-basic-pension' },
-    '노인일자리사업':       { icon: '🌟', desc: '월 최대 76만원, 다양한 사회활동 참여',               url: 'pages/article-senior-jobs' },
+    '노인일자리사업':       { icon: '🌟', desc: '월 최대 77만원, 다양한 사회활동 참여',               url: 'pages/article-senior-jobs' },
     '에너지바우처':         { icon: '⚡', desc: '취약계층 에너지 비용, 4인 이상 최대 70만원',         url: 'pages/article-energy-voucher' },
     '청소년 교육지원금':    { icon: '🎒', desc: '교육활동비 지원, 학교별 상이',                       url: 'pages/article-teen-edu' },
     '방과후 지원 프로그램': { icon: '🏫', desc: '방과후 학교 자유수강권 지원',                        url: 'pages/article-after-school' }

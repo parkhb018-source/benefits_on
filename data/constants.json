@@ -439,6 +439,121 @@
     "applyUntil": "27세 생일 전",
     "source": "국민연금공단 보도자료(2026.11.26) 청년 생애 첫 연금보험료 지원 사전 신청 5만 명 + 국민연금 온에어(2026.10.1) 청년 생애 첫 연금보험료 지원 안내 (2026년 12월 23일 조회)"
   },
+  "nationalEmploymentSupport2027": {
+    "year": 2027,
+    "allowanceMonthly": 650000,
+    "allowanceMonthlyPrev": 600000,
+    "allowanceTotal": 3900000,
+    "allowanceFrom": "2027년 1월 1일",
+    "selfIncomeLimit": 1641625,
+    "source": "고용24 국민취업지원제도 취업지원신청 소개(2027.1.1 조회), 고용노동부 보도자료(구직촉진수당 월 65만원, 기존 참여자 포함)"
+  },
+  "spouseBereavementLeave2027": {
+    "dailyCap": 86120,
+    "cap2Days": 172240,
+    "cap3Days": 258360,
+    "source": "고용노동부고시 제2026-118호 「출산전후휴가 급여등 상한액 고시」(2026.12.30, 2027.1.1~12.31)"
+  },
+  "infertilityLeave2027": {
+    "dailyCap": 86120,
+    "capTotal": 344480,
+    "source": "고용노동부고시 제2026-118호 「출산전후휴가 급여등 상한액 고시」(2026.12.30, 2027.1.1~12.31)"
+  },
+  "spouseBirthLeave2027": {
+    "dailyCap": 86120,
+    "capTotal20Days": 1722400,
+    "source": "고용노동부고시 제2026-118호 「출산전후휴가 급여등 상한액 고시」(2026.12.30, 2027.1.1~12.31)"
+  },
+  "childcare2027": {
+    "year": 2027,
+    "fee0": 619000,
+    "fee1": 546000,
+    "fee2": 452000,
+    "fee3to5": 280000,
+    "parentBenefit0": 1000000,
+    "parentBenefit1": 500000,
+    "parentBenefitCash0": 381000,
+    "idolbomBasicHourly": 13430,
+    "idolbomComprehensiveHourly": 17450,
+    "idolbomHoursYear": 960,
+    "idolbomHoursYearPriority": 1080,
+    "source": "교육부 2027년도 보육사업안내(2026.12.30), 아이돌봄서비스 2027년 이용요금표(2026.12.17)·소득 재판정 안내(2026.12.30)"
+  },
+  "youthSmeTax2027": {
+    "rateYouth": 90,
+    "annualCap": 2000000,
+    "employedBy": "2029년 12월 31일",
+    "yearsZone1": 5,
+    "yearsZone2": 6,
+    "yearsZone3": 7,
+    "yearsZone4": 10,
+    "zoneNote": "1~4권역 지역 구분은 시행령에서 정한다. 2027-01-01 현재 미공포.",
+    "source": "조세특례제한법 제30조·부칙 제12조(법률 제22152호, 2026.12.22)"
+  },
+  "housingBenefit2027": {
+    "year": 2027,
+    "rent": {
+      "1": [381000, 313000, 259000, 234000],
+      "2": [431000, 352000, 291000, 265000],
+      "3": [514000, 422000, 347000, 318000],
+      "4": [596000, 488000, 403000, 369000],
+      "5": [618000, 505000, 418000, 382000],
+      "6": [731000, 599000, 492000, 452000]
+    },
+    "rentNote": "가구원수별 [1급지, 2급지, 3급지, 4급지] 기준임대료(원/월)",
+    "income": {
+      "1": 1313300,
+      "2": 2150710,
+      "3": 2744684,
+      "4": 3326345,
+      "5": 3870249,
+      "6": 4382016
+    },
+    "repairLight": 5900000,
+    "repairMedium": 10950000,
+    "repairHeavy": 16010000,
+    "source": "국토교통부고시 제2026-455호(2026.8.31) 2027년 주거급여 선정기준 및 최저보장수준"
+  },
+  "educationBenefit2027": {
+    "year": 2027,
+    "activityElementary": 513000,
+    "activityMiddle": 714000,
+    "activityHigh": 945000,
+    "activityFrom": "2027년 3월",
+    "income": {
+      "1": 1368021,
+      "2": 2240323,
+      "3": 2859046,
+      "4": 3464943
+    },
+    "source": "교육부고시 제2026-21호(2026.9.18) 2027년 교육급여 선정기준 및 최저보장수준"
+  },
+  "youthMonthlyRent2027": {
+    "year": 2027,
+    "ageMin": 18,
+    "ageMax": 34,
+    "militaryAddYears": 3,
+    "youthIncomePct": 100,
+    "familyIncomePct": 140,
+    "nearPoorMonths": 48,
+    "source": "재정경제부 「2027년부터 이렇게 달라집니다」(신청 일정은 2027-01-01 현재 미발표)"
+  },
+  "eitcFrom2027Income": {
+    "note": "2027년에 번 소득부터 적용. 첫 신청은 2027년 9월 반기 신청.",
+    "single": {
+      "incomeLimit": 26000000,
+      "maxAmount": 1800000
+    },
+    "singleEarner": {
+      "incomeLimit": 37000000,
+      "maxAmount": 3100000
+    },
+    "dualEarner": {
+      "incomeLimit": 52000000,
+      "maxAmount": 3600000
+    },
+    "source": "조세특례제한법 제100조의3·제100조의5·부칙 제61조(법률 제22152호, 2026.12.22)"
+  },
   "calcYearTabs": {
     "note": "계산기 연도 탭. 각 계산기는 effectiveFrom이 오늘(한국 시간) 이하인 마지막 연도를 기본으로 고르고, 목록의 마지막 show개만 탭으로 보여 준다. 새 해 값이 확정되면 값 키를 추가하고 여기에 한 줄을 더한다(페이지 제목·본문 표의 연도 문구는 그때 함께 고친다).",
     "show": 2,
@@ -483,7 +598,22 @@
     { "key": "spouseBereavementLeave.cap2Days", "fromKey": "spouseBereavementLeave.dailyCap", "multiplier": 2 },
     { "key": "spouseBereavementLeave.cap3Days", "fromKey": "spouseBereavementLeave.dailyCap", "multiplier": 3 },
     { "key": "infertilityLeave.capTotal", "fromKey": "infertilityLeave.dailyCap", "multiplier": 4 },
-    { "key": "infertilityLeave.prevCapTotal", "fromKey": "infertilityLeave.dailyCap", "multiplier": 2 },
+    { "key": "nationalEmploymentSupport2027.allowanceTotal", "fromKey": "nationalEmploymentSupport2027.allowanceMonthly", "multiplier": 6 },
+    { "key": "nationalEmploymentSupport2027.selfIncomeLimit", "fromKey": "medianIncome2027.person1", "multiplier": 0.6 },
+    { "key": "spouseBereavementLeave2027.cap2Days", "fromKey": "spouseBereavementLeave2027.dailyCap", "multiplier": 2 },
+    { "key": "spouseBereavementLeave2027.cap3Days", "fromKey": "spouseBereavementLeave2027.dailyCap", "multiplier": 3 },
+    { "key": "infertilityLeave2027.capTotal", "fromKey": "infertilityLeave2027.dailyCap", "multiplier": 4 },
+    { "key": "spouseBirthLeave2027.capTotal20Days", "fromKey": "spouseBirthLeave2027.dailyCap", "multiplier": 20 },
+    { "key": "housingBenefit2027.income.1", "fromKey": "medianIncome2027.person1", "multiplier": 0.48 },
+    { "key": "housingBenefit2027.income.2", "fromKey": "medianIncome2027.person2", "multiplier": 0.48 },
+    { "key": "housingBenefit2027.income.3", "fromKey": "medianIncome2027.person3", "multiplier": 0.48 },
+    { "key": "housingBenefit2027.income.4", "fromKey": "medianIncome2027.person4", "multiplier": 0.48 },
+    { "key": "housingBenefit2027.income.5", "fromKey": "medianIncome2027.person5", "multiplier": 0.48 },
+    { "key": "housingBenefit2027.income.6", "fromKey": "medianIncome2027.person6", "multiplier": 0.48 },
+    { "key": "educationBenefit2027.income.1", "fromKey": "medianIncome2027.person1", "multiplier": 0.5 },
+    { "key": "educationBenefit2027.income.2", "fromKey": "medianIncome2027.person2", "multiplier": 0.5 },
+    { "key": "educationBenefit2027.income.3", "fromKey": "medianIncome2027.person3", "multiplier": 0.5 },
+    { "key": "educationBenefit2027.income.4", "fromKey": "medianIncome2027.person4", "multiplier": 0.5 },
     { "key": "foodVoucher.annualTotal.1", "fromKey": "foodVoucher.byHousehold.1", "multiplier": 12 },
     { "key": "foodVoucher.annualTotal.4", "fromKey": "foodVoucher.byHousehold.4", "multiplier": 12 },
     { "key": "foodVoucher.carryoverLimit2", "fromKey": "foodVoucher.byHousehold.2", "multiplier": 0.2 }

@@ -14,9 +14,9 @@
     "constants.minimumWage2027": {
       "label": "최저임금 (2027년)",
       "sourceName": "고용노동부 2026.08.05 고시 (2027년 적용 최저임금)",
-      "sourceUrl": null,
+      "sourceUrl": "https://www.minimumwage.go.kr/minWage/policy/decisionMain.do",
       "baseYear": 2027,
-      "verifiedAt": null
+      "verifiedAt": "2027-01-01"
     },
     "constants.basicPension": {
       "label": "기초연금 지급액·선정기준",
@@ -171,6 +171,76 @@
       "sourceUrl": "https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20261100886",
       "baseYear": 2026,
       "verifiedAt": "2026-11-29"
+    },
+    "constants.nationalEmploymentSupport2027": {
+      "label": "국민취업지원제도 구직촉진수당 (2027년)",
+      "sourceName": "고용24 국민취업지원제도 안내(2027.1.1 조회)",
+      "sourceUrl": "https://www.work24.go.kr/ua/z/z/1300/selectEmssRqutIntro.do",
+      "baseYear": 2027,
+      "verifiedAt": "2027-01-01"
+    },
+    "constants.spouseBereavementLeave2027": {
+      "label": "배우자 유산·사산휴가 급여 상한액 (2027년)",
+      "sourceName": "고용노동부고시 제2026-118호 「출산전후휴가 급여등 상한액 고시」",
+      "sourceUrl": "https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20261201811",
+      "baseYear": 2027,
+      "verifiedAt": "2027-01-01"
+    },
+    "constants.infertilityLeave2027": {
+      "label": "난임치료휴가 급여 상한액 (2027년)",
+      "sourceName": "고용노동부고시 제2026-118호 「출산전후휴가 급여등 상한액 고시」",
+      "sourceUrl": "https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20261201811",
+      "baseYear": 2027,
+      "verifiedAt": "2027-01-01"
+    },
+    "constants.spouseBirthLeave2027": {
+      "label": "배우자 출산휴가 급여 상한액 (2027년)",
+      "sourceName": "고용노동부고시 제2026-118호 「출산전후휴가 급여등 상한액 고시」",
+      "sourceUrl": "https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20261201811",
+      "baseYear": 2027,
+      "verifiedAt": "2027-01-01"
+    },
+    "constants.childcare2027": {
+      "label": "보육료·부모급여·아이돌봄 요금 (2027년)",
+      "sourceName": "교육부 2027년도 보육사업안내(2026.12.30), 아이돌봄서비스 2027년 이용요금표",
+      "sourceUrl": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=312&boardSeq=108211&lev=0&searchType=null&statusYN=W&page=1&s=moe&m=0305&opType=N",
+      "baseYear": 2027,
+      "verifiedAt": "2027-01-01"
+    },
+    "constants.youthSmeTax2027": {
+      "label": "중소기업 취업자 소득세 감면 (2027년)",
+      "sourceName": "국가법령정보센터 - 조세특례제한법 제30조·부칙 제12조(법률 제22152호)",
+      "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=292935&efYd=20270101",
+      "baseYear": 2027,
+      "verifiedAt": "2027-01-01"
+    },
+    "constants.housingBenefit2027": {
+      "label": "주거급여 기준임대료·선정기준 (2027년)",
+      "sourceName": "국토교통부고시 제2026-455호",
+      "sourceUrl": "https://www.molit.go.kr/USR/I0204/m_45/dtl.jsp?idx=18946",
+      "baseYear": 2027,
+      "verifiedAt": "2027-01-01"
+    },
+    "constants.educationBenefit2027": {
+      "label": "교육급여 교육활동지원비·선정기준 (2027년)",
+      "sourceName": "교육부고시 제2026-21호",
+      "sourceUrl": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=141&boardSeq=107233&lev=0&searchType=null&statusYN=W&page=4&s=moe&m=0304&opType=N",
+      "baseYear": 2027,
+      "verifiedAt": "2027-01-01"
+    },
+    "constants.youthMonthlyRent2027": {
+      "label": "청년월세 지원 기준 변경 (2027년)",
+      "sourceName": "재정경제부 「2027년부터 이렇게 달라집니다」",
+      "sourceUrl": null,
+      "baseYear": 2027,
+      "verifiedAt": "2027-01-01"
+    },
+    "constants.eitcFrom2027Income": {
+      "label": "근로장려금 소득 상한·최대 지급액 (2027년 소득분부터)",
+      "sourceName": "국가법령정보센터 - 조세특례제한법 제100조의3·제100조의5·부칙 제61조(법률 제22152호)",
+      "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=292935&efYd=20270101",
+      "baseYear": 2027,
+      "verifiedAt": "2027-01-01"
     },
     "income-tax.insurance": {
       "label": "4대보험 근로자 부담 요율",
