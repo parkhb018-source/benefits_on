@@ -236,8 +236,8 @@
       "verifiedAt": "2027-01-01"
     },
     "constants.childcare2027": {
-      "label": "보육료·부모급여·아이돌봄 요금 (2027년)",
-      "sourceName": "교육부 2027년도 보육사업안내(2026.12.30), 아이돌봄서비스 2027년 이용요금표",
+      "label": "보육료·유치원 지원금·부모급여·아이돌봄 요금 (2027년)",
+      "sourceName": "교육부 2027년도 보육사업안내(2026.12.30), 아이돌봄서비스 2027년 이용요금표, 재정경제부 「2027년부터 이렇게 달라집니다」 77쪽",
       "sourceUrl": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=312&boardSeq=108211&lev=0&searchType=null&statusYN=W&page=1&s=moe&m=0305&opType=N",
       "baseYear": 2027,
       "verifiedAt": "2027-01-01"

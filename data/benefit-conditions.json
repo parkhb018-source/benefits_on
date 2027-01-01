@@ -8966,17 +8966,6 @@
             "한부모가정"
           ],
           "required": false
-        },
-        {
-          "type": "incomeLevel",
-          "op": "in",
-          "value": [
-            "중위0-50",
-            "중위51-75",
-            "중위76-100",
-            "중위101-200"
-          ],
-          "required": false
         }
       ],
       "period": {

@@ -517,7 +517,14 @@
     "idolbomComprehensiveHourly": 17450,
     "idolbomHoursYear": 960,
     "idolbomHoursYearPriority": 1080,
-    "source": "교육부 2027년도 보육사업안내(2026.12.30), 아이돌봄서비스 2027년 이용요금표(2026.12.17)·소득 재판정 안내(2026.12.30)"
+    "kinderPublic": 100000,
+    "kinderPrivate": 280000,
+    "kinderAfterPublic": 50000,
+    "kinderAfterPrivate": 70000,
+    "kinderAfterPublicFromMarch": 70000,
+    "extraPrivateKinder": 110000,
+    "extraDaycare": 70000,
+    "source": "교육부 2027년도 보육사업안내(2026.12.30), 아이돌봄서비스 2027년 이용요금표(2026.12.17)·소득 재판정 안내(2026.12.30), 재정경제부 「2027년부터 이렇게 달라집니다」 77쪽(2027.3 유치원·어린이집 추가 지원)"
   },
   "youthSmeTax2027": {
     "rateYouth": 90,
