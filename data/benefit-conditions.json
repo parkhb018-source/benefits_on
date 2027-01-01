@@ -784,7 +784,7 @@
         }
       ],
       "period": {
-        "raw": "저소득층(6.8.-7.3.), 비저소득층(7.13.-8.7.), 홈페이지는 5.26.부터 신청 가능",
+        "raw": "2026년 신청 마감 · 다음 일정은 발표 후 확인",
         "start": null,
         "end": null,
         "always": false
@@ -1178,7 +1178,7 @@
         }
       ],
       "period": {
-        "raw": "상시신청",
+        "raw": "상시신청 · 시범지역 8곳만",
         "start": null,
         "end": null,
         "always": false
@@ -1227,7 +1227,7 @@
         }
       ],
       "period": {
-        "raw": "상시신청",
+        "raw": "예산 소진 때까지 수시 신청 · 2027년 접수 시작일은 발표 후 확인",
         "start": null,
         "end": null,
         "always": false
@@ -1518,7 +1518,7 @@
         }
       ],
       "period": {
-        "raw": "매 학기 시작 전 신청",
+        "raw": "2026년 2학기 신청 마감 · 다음 일정은 발표 후 확인",
         "start": null,
         "end": null,
         "always": false
@@ -2293,7 +2293,7 @@
         }
       ],
       "period": {
-        "raw": "매 학기 시작 전 신청",
+        "raw": "2026년 2학기 신청 마감 · 다음 일정은 발표 후 확인",
         "start": null,
         "end": null,
         "always": false
@@ -3034,9 +3034,9 @@
         }
       ],
       "period": {
-        "raw": "매년 연초(12월 나라사랑신문, 국가보훈부 누리집 별도 안내)",
+        "raw": "2027.1.4 ~ 2027.1.15 (토·일 제외)",
         "start": null,
-        "end": null,
+        "end": "2027-01-15",
         "always": false
       }
     },
@@ -3328,82 +3328,6 @@
         "raw": "건강진단 종료일부터 3년 이내",
         "start": null,
         "end": null,
-        "always": false
-      }
-    },
-    "129000000008": {
-      "serviceId": "129000000008",
-      "conditions": [
-        {
-          "type": "age",
-          "op": "between",
-          "value": [
-            0,
-            120
-          ],
-          "required": true
-        },
-        {
-          "type": "household",
-          "op": "in",
-          "value": [
-            "1인가구",
-            "다자녀가구",
-            "한부모가정",
-            "다문화가족",
-            "무주택세대"
-          ],
-          "required": false
-        },
-        {
-          "type": "incomeLevel",
-          "op": "in",
-          "value": [
-            "중위0-50",
-            "중위51-75",
-            "중위76-100",
-            "중위101-200",
-            "중위200초과"
-          ],
-          "required": false
-        }
-      ],
-      "period": {
-        "raw": "접수 종료 (법정 신청기한 ~ 2026. 3. 31.)",
-        "start": null,
-        "end": "2026-03-31",
-        "always": false
-      }
-    },
-    "129000000014": {
-      "serviceId": "129000000014",
-      "conditions": [
-        {
-          "type": "age",
-          "op": "between",
-          "value": [
-            18,
-            120
-          ],
-          "required": true
-        },
-        {
-          "type": "incomeLevel",
-          "op": "in",
-          "value": [
-            "중위0-50",
-            "중위51-75",
-            "중위76-100",
-            "중위101-200",
-            "중위200초과"
-          ],
-          "required": false
-        }
-      ],
-      "period": {
-        "raw": "접수 종료 (법정 신청기한 ~ 2026. 3. 31.)",
-        "start": null,
-        "end": "2026-03-31",
         "always": false
       }
     },
@@ -4671,7 +4595,7 @@
         }
       ],
       "period": {
-        "raw": "접수기관 별 상이",
+        "raw": "매년 1월 1일 ~ 12월 31일 (예산 소진 시 조기 마감)",
         "start": null,
         "end": null,
         "always": false
@@ -6472,7 +6396,7 @@
         }
       ],
       "period": {
-        "raw": "생식세포 채취일로부터 6개월 (2025.1.1. 을 포함하여 그 이후에 생식세포를 채취한 자일 것)",
+        "raw": "생식세포 채취일로부터 6개월 이내 (2025.1.1. 이후 채취한 경우)",
         "start": null,
         "end": null,
         "always": false
@@ -7248,7 +7172,7 @@
         }
       ],
       "period": {
-        "raw": "자세한 날짜는 주민센터에 따라 다를 수 있음",
+        "raw": "추가 지정은 원칙적으로 금지 · 15세 이상이 후견인을 선임하는 경우만 가능 (주민센터 확인)",
         "start": null,
         "end": null,
         "always": false
@@ -7398,7 +7322,7 @@
         }
       ],
       "period": {
-        "raw": "상시신청",
+        "raw": "예산 소진 시 마감 · 수술 전 관할 보건소에 신청",
         "start": null,
         "end": null,
         "always": false
@@ -7783,7 +7707,7 @@
         }
       ],
       "period": {
-        "raw": "상시신청",
+        "raw": "2027년 집중 모집 12월 24일 마감 · 추가 모집은 수행기관 확인",
         "start": null,
         "end": null,
         "always": false
@@ -8730,7 +8654,7 @@
         }
       ],
       "period": {
-        "raw": "2026.05.04~2026.05.20",
+        "raw": "2026년 신청 5. 4. ~ 5. 20. 마감 · 다음 일정은 발표 후 확인",
         "start": null,
         "end": "2026-05-20",
         "always": false
@@ -8889,59 +8813,7 @@
         }
       ],
       "period": {
-        "raw": "상시신청",
-        "start": null,
-        "end": null,
-        "always": false
-      }
-    },
-    "SD0000011848": {
-      "serviceId": "SD0000011848",
-      "conditions": [
-        {
-          "type": "age",
-          "op": "between",
-          "value": [
-            15,
-            34
-          ],
-          "required": true
-        },
-        {
-          "type": "household",
-          "op": "in",
-          "value": [
-            "1인가구",
-            "다자녀가구",
-            "한부모가정",
-            "다문화가족",
-            "무주택세대"
-          ],
-          "required": false
-        },
-        {
-          "type": "employment",
-          "op": "in",
-          "value": [
-            "직장인"
-          ],
-          "required": false
-        },
-        {
-          "type": "incomeLevel",
-          "op": "in",
-          "value": [
-            "중위0-50",
-            "중위51-75",
-            "중위76-100",
-            "중위101-200",
-            "중위200초과"
-          ],
-          "required": false
-        }
-      ],
-      "period": {
-        "raw": "-",
+        "raw": "지역별 운영기관 모집 일정 확인 · 2027년 운영 지역은 1월 18일까지 공모 중",
         "start": null,
         "end": null,
         "always": false
@@ -9052,9 +8924,9 @@
         }
       ],
       "period": {
-        "raw": "사업별 공고 확인",
+        "raw": "2027년 1학기 1차: 2026.11.24 09시 ~ 2027.1.7 18시",
         "start": null,
-        "end": null,
+        "end": "2027-01-07",
         "always": false
       }
     },
@@ -9090,7 +8962,7 @@
         }
       ],
       "period": {
-        "raw": "해마다 다르며 대략적으로 5-7월 사이",
+        "raw": "2027년 시행 여부는 가족센터에 확인",
         "start": null,
         "end": null,
         "always": false
@@ -9728,7 +9600,7 @@
         }
       ],
       "period": {
-        "raw": "접수기관 별 상이",
+        "raw": "2027년 취업자 1차: 취업 후 1~6개월 · 예산 소진 시 조기 마감",
         "start": null,
         "end": null,
         "always": false
@@ -9833,7 +9705,7 @@
         }
       ],
       "period": {
-        "raw": "상시신청",
+        "raw": "지역별 운영기관 모집 일정 확인 · 2027년 운영 지역은 1월 18일까지 공모 중",
         "start": null,
         "end": null,
         "always": false
@@ -9877,9 +9749,9 @@
         }
       ],
       "period": {
-        "raw": "한국장학재단 누리집(www.kosaf.go.kr) 별도 공지",
+        "raw": "2027년 1학기 1차: 2027.1.5 ~ 1.20 · 2차: 2027.2.1 ~ 2.26",
         "start": null,
-        "end": null,
+        "end": "2027-02-26",
         "always": false
       }
     },
@@ -10032,7 +9904,7 @@
         }
       ],
       "period": {
-        "raw": "상시신청",
+        "raw": "참여 대학별 공지 확인",
         "start": null,
         "end": null,
         "always": false
@@ -10224,38 +10096,6 @@
       ],
       "period": {
         "raw": "상시신청",
-        "start": null,
-        "end": null,
-        "always": false
-      }
-    },
-    "O00053300001": {
-      "serviceId": "O00053300001",
-      "conditions": [
-        {
-          "type": "age",
-          "op": "between",
-          "value": [
-            18,
-            35
-          ],
-          "required": true
-        },
-        {
-          "type": "incomeLevel",
-          "op": "in",
-          "value": [
-            "중위0-50",
-            "중위51-75",
-            "중위76-100",
-            "중위101-200",
-            "중위200초과"
-          ],
-          "required": false
-        }
-      ],
-      "period": {
-        "raw": "접수기관 별 상이",
         "start": null,
         "end": null,
         "always": false
@@ -10547,9 +10387,9 @@
         }
       ],
       "period": {
-        "raw": "농어촌희망재단 누리집에 별도 공지",
+        "raw": "2027년 1학기: 2026.12.1 10시 ~ 2027.1.5 17시",
         "start": null,
-        "end": null,
+        "end": "2027-01-05",
         "always": false
       }
     },
