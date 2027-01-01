@@ -410,6 +410,27 @@
       "baseYear": 2027,
       "verifiedAt": "2027-01-01"
     },
+    "constants.rentTaxCredit2026": {
+      "label": "월세 세액공제 (2026년에 낸 월세)",
+      "sourceName": "국세청 월세액 세액공제",
+      "sourceUrl": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239025&mi=",
+      "baseYear": 2026,
+      "verifiedAt": "2027-01-01"
+    },
+    "constants.rentTaxCredit2027": {
+      "label": "월세 세액공제 (2027년에 낸 월세)",
+      "sourceName": "국가법령정보센터 조세특례제한법 제95조의2",
+      "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsNm=%EC%A1%B0%EC%84%B8%ED%8A%B9%EB%A1%80%EC%A0%9C%ED%95%9C%EB%B2%95&efYd=20270101",
+      "baseYear": 2027,
+      "verifiedAt": "2027-01-01"
+    },
+    "constants.nationalScholarship2027": {
+      "label": "국가장학금 지원구간·지원금액·성적 기준 (2027년 1학기)",
+      "sourceName": "한국장학재단 학자금 지원구간 경곗값",
+      "sourceUrl": "https://www.kosaf.go.kr/ko/tuition.do?pg=tuition04_09_07&type=scholar",
+      "baseYear": 2027,
+      "verifiedAt": "2027-01-01"
+    },
     "employer-insurance.pension": {
       "label": "국민연금 보험료율·기준소득월액 상하한 (사업주 부담)",
       "sourceName": "국민연금공단 알기 쉬운 국민연금: 연금보험료",

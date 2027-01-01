@@ -592,6 +592,59 @@
     "shipbuildingConstructionExtra": 6000000,
     "source": "재정경제부 「2027년부터 이렇게 달라집니다」 123쪽. 청년 몫 2년 합계, 대기업 취업 청년 제외"
   },
+  "rentTaxCredit2026": {
+    "year": 2026,
+    "wageLimit": 80000000,
+    "incomeLimit": 70000000,
+    "lowWageLimit": 55000000,
+    "lowIncomeLimit": 45000000,
+    "priceLimit": 400000000,
+    "rentLimit": 10000000,
+    "ratePctLow": 17,
+    "ratePctHigh": 15,
+    "maxLow": 1700000,
+    "maxHigh": 1500000,
+    "source": "국세청 월세액 세액공제 안내. 2026년에 낸 월세(2027년 초 연말정산)"
+  },
+  "rentTaxCredit2027": {
+    "year": 2027,
+    "rentLimit": 14000000,
+    "ratePctLow": 17,
+    "ratePctHigh": 15,
+    "ratePctYouth": 17,
+    "youthUntil": "2029년 12월 31일",
+    "maxLow": 2380000,
+    "maxHigh": 2100000,
+    "maxYouth": 2380000,
+    "source": "조세특례제한법 제95조의2(2027.1.1 시행). 2027.1.1 이후 낸 월세부터. 청년 나이는 시행령 위임, 2027-01-01 현재 확정 내용 확인 못 함"
+  },
+  "nationalScholarship2027": {
+    "year": 2027,
+    "semester": "2027년 1학기",
+    "bracketMax4": {
+      "ga": 4850920,
+      "na": 9008851,
+      "da": 13859770,
+      "ra": 20789655
+    },
+    "type1Annual": {
+      "ga": 6000000,
+      "na": 4400000,
+      "da": 3600000,
+      "ra": 1000000
+    },
+    "multiChildAnnual": {
+      "ga": 6100000,
+      "na": 5050000,
+      "da": 4650000,
+      "ra": 1350000
+    },
+    "multiChildThirdRa": 2000000,
+    "minCredits": "12학점",
+    "minScore": "80점",
+    "minScoreLow": "70점",
+    "source": "한국장학재단 2027년 학자금 지원구간 경곗값·개편 안내, 국가장학금 Ⅰ유형 안내. 금액은 1년 기준"
+  },
   "calcYearTabs": {
     "note": "계산기 연도 탭. 각 계산기는 effectiveFrom이 오늘(한국 시간) 이하인 마지막 연도를 기본으로 고르고, 목록의 마지막 show개만 탭으로 보여 준다. 새 해 값이 확정되면 값 키를 추가하고 여기에 한 줄을 더한다(페이지 제목·본문 표의 연도 문구는 그때 함께 고친다).",
     "show": 2,
@@ -669,6 +722,15 @@
     { "key": "foodVoucher.annualTotal.1", "fromKey": "foodVoucher.byHousehold.1", "multiplier": 12 },
     { "key": "foodVoucher.annualTotal.4", "fromKey": "foodVoucher.byHousehold.4", "multiplier": 12 },
     { "key": "foodVoucher.carryoverLimit2", "fromKey": "foodVoucher.byHousehold.2", "multiplier": 0.2 },
-    { "key": "marriageGrant2027.couple", "fromKey": "marriageGrant2027.perPerson", "multiplier": 2 }
+    { "key": "marriageGrant2027.couple", "fromKey": "marriageGrant2027.perPerson", "multiplier": 2 },
+    { "key": "rentTaxCredit2026.maxLow", "fromKey": "rentTaxCredit2026.rentLimit", "multiplier": 0.17 },
+    { "key": "rentTaxCredit2026.maxHigh", "fromKey": "rentTaxCredit2026.rentLimit", "multiplier": 0.15 },
+    { "key": "rentTaxCredit2027.maxLow", "fromKey": "rentTaxCredit2027.rentLimit", "multiplier": 0.17 },
+    { "key": "rentTaxCredit2027.maxHigh", "fromKey": "rentTaxCredit2027.rentLimit", "multiplier": 0.15 },
+    { "key": "rentTaxCredit2027.maxYouth", "fromKey": "rentTaxCredit2027.rentLimit", "multiplier": 0.17 },
+    { "key": "nationalScholarship2027.bracketMax4.ga", "fromKey": "medianIncome2027.person4", "multiplier": 0.7 },
+    { "key": "nationalScholarship2027.bracketMax4.na", "fromKey": "medianIncome2027.person4", "multiplier": 1.3 },
+    { "key": "nationalScholarship2027.bracketMax4.da", "fromKey": "medianIncome2027.person4", "multiplier": 2 },
+    { "key": "nationalScholarship2027.bracketMax4.ra", "fromKey": "medianIncome2027.person4", "multiplier": 3 }
   ]
 }

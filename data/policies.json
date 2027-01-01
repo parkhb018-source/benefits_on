@@ -2349,7 +2349,7 @@
       "sourceUrl": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/999000000090",
       "summary": "다자녀 가정에 대한 대학 교육비 부담 경감을 통해 다자녀 가정에 대한 사회적 우대 분위기 조성",
       "benefit": "다자녀(세 자녀 이상) 국가장학금",
-      "detailUrl": null,
+      "detailUrl": "pages/article-national-scholarship",
       "popularity": 0
     },
     {
@@ -3550,7 +3550,7 @@
       "sourceUrl": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/SD0000004508",
       "summary": "경제적 여건과 관계없이 능력과 의지가 있는 학생이면 누구나 대학교육의 혜택을 누릴 수 있는 여건 마련",
       "benefit": "국가장학금 Ⅰ유형 (학생직접지원형)",
-      "detailUrl": null,
+      "detailUrl": "pages/article-national-scholarship",
       "popularity": 0
     },
     {
@@ -4277,7 +4277,7 @@
       "sourceUrl": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239025&mi=",
       "summary": "총급여 8,000만원 이하 무주택 근로자가 낸 월세의 일부를 소득세에서 빼 줍니다. 2026년에 낸 월세는 1,000만원까지, 2027년에 낸 월세는 1,400만원까지 계산합니다.",
       "benefit": "월세 세액공제",
-      "detailUrl": null,
+      "detailUrl": "pages/article-rent-tax-credit",
       "popularity": 0
     },
     {

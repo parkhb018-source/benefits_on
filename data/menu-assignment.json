@@ -2228,6 +2228,16 @@
       "slug": "article-first-pension",
       "menu": "노후·연금",
       "addedAt": "2026-12-23"
+    },
+    {
+      "slug": "article-rent-tax-credit",
+      "menu": "주거·금융",
+      "addedAt": "2027-01-01"
+    },
+    {
+      "slug": "article-national-scholarship",
+      "menu": "육아·교육",
+      "addedAt": "2027-01-01"
     }
   ]
 }
