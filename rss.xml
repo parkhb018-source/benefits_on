@@ -190,6 +190,48 @@
       <description>2027년 기준으로 연봉을 입력하면 4대보험과 세금을 뺀 실수령액을 바로 계산해드려요.</description>
     </item>
     <item>
+      <title>실업급여 계산기 2027 — 수급액·수급기간 계산</title>
+      <link>https://benefitson.org/pages/calc-unemployment</link>
+      <guid>https://benefitson.org/pages/calc-unemployment</guid>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+      <description>2027년 퇴사자 기준까지 반영했어요. 월급과 하루 근무시간, 고용보험 가입기간을 입력하면 실업급여 하루 금액과 받는 기간을 바로 계산해드려요.</description>
+    </item>
+    <item>
+      <title>퇴직금 실수령액 계산기 2026 — 퇴직소득세·지방소득세 자동계산</title>
+      <link>https://benefitson.org/pages/calc-retirement-pay</link>
+      <guid>https://benefitson.org/pages/calc-retirement-pay</guid>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+      <description>입사일·퇴직일·급여만 입력하면 예상 퇴직금과 퇴직소득세·지방소득세를 제외한 실수령액을 30초 만에 확인하세요.</description>
+    </item>
+    <item>
+      <title>최저임금 월급 계산기 2026·2027 — 2027년 시급 10,700원 월급 환산</title>
+      <link>https://benefitson.org/pages/calc-minimum-wage</link>
+      <guid>https://benefitson.org/pages/calc-minimum-wage</guid>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+      <description>2027년 최저시급 10,700원(1월 1일부터)과 2026년 10,320원 기준으로 주휴수당 포함 월급과 209시간 환산액을 바로 계산하세요.</description>
+    </item>
+    <item>
+      <title>육아휴직 급여 계산기 2026 — 개월별 지급액·6+6 부모육아휴직제</title>
+      <link>https://benefitson.org/pages/calc-parental-leave</link>
+      <guid>https://benefitson.org/pages/calc-parental-leave</guid>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+      <description>월 통상임금과 사용 개월 수를 입력하면 2027년 기준 육아휴직 급여를 개월별로 계산해드려요. 일반·6+6 부모육아휴직제·한부모 모두 지원해요.</description>
+    </item>
+    <item>
+      <title>근로장려금 계산기 2026 — 지급액 자동 계산</title>
+      <link>https://benefitson.org/pages/calc-eitc</link>
+      <guid>https://benefitson.org/pages/calc-eitc</guid>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+      <description>2026년 가구유형과 총소득을 입력하면 근로장려금 예상 지급액을 바로 계산해드려요. 맞벌이 최대 330만원.</description>
+    </item>
+    <item>
+      <title>사장님 부가세 계산기 — 예상 납부액·놓친 공제·매달 모을 돈</title>
+      <link>https://benefitson.org/pages/tools/vat-calc/</link>
+      <guid>https://benefitson.org/pages/tools/vat-calc/</guid>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+      <description>일반·간이과세자 사장님이 이번 부가세 신고 때 낼 예상 납부액을 의제매입·카드 발행 공제·예정고지까지 넣어 계산하고, 놓친 공제와 납부기한까지 매달 모을 돈을 알려 드려요.</description>
+    </item>
+    <item>
       <title>육아·교육 지원 정책 2027 — 출산·보육·육아휴직·학비 지원 모음</title>
       <link>https://benefitson.org/pages/parenting-education</link>
       <guid>https://benefitson.org/pages/parenting-education</guid>
@@ -230,20 +272,6 @@
       <guid>https://benefitson.org/pages/policy-135200005003</guid>
       <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
       <description>갑작스러운 위기상황에 처하여 생계유지 등이 어려운 저소득 가구를 신속하게 지원하여 위기상황에서 벗어나게 함</description>
-    </item>
-    <item>
-      <title>근로장려금 계산기 2026 — 지급액 자동 계산</title>
-      <link>https://benefitson.org/pages/calc-eitc</link>
-      <guid>https://benefitson.org/pages/calc-eitc</guid>
-      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
-      <description>2026년 가구유형과 총소득을 입력하면 근로장려금 예상 지급액을 바로 계산해드려요. 맞벌이 최대 330만원.</description>
-    </item>
-    <item>
-      <title>실업급여 계산기 2027 — 수급액·수급기간 계산</title>
-      <link>https://benefitson.org/pages/calc-unemployment</link>
-      <guid>https://benefitson.org/pages/calc-unemployment</guid>
-      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
-      <description>2027년 퇴사자 기준까지 반영했어요. 월급과 하루 근무시간, 고용보험 가입기간을 입력하면 실업급여 하루 금액과 받는 기간을 바로 계산해드려요.</description>
     </item>
     <item>
       <title>노후·연금 지원 정책 2027 — 기초연금·국민연금·노인일자리 모음</title>
@@ -288,13 +316,6 @@
       <description>복지급여 신청주의 개선 법률이 2026년 10월 20일 공포돼 2027년 1월 21일부터 시행돼요. 아동수당·부모급여·첫만남이용권은 별도 신청 없이, 장애인연금 수급자의 기초연금은 신청한 것으로 보고 지급합니다. 시행 전까지는 지금처럼 신청해야 해요.</description>
     </item>
     <item>
-      <title>육아휴직 급여 계산기 2026 — 개월별 지급액·6+6 부모육아휴직제</title>
-      <link>https://benefitson.org/pages/calc-parental-leave</link>
-      <guid>https://benefitson.org/pages/calc-parental-leave</guid>
-      <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
-      <description>월 통상임금과 사용 개월 수를 입력하면 2027년 기준 육아휴직 급여를 개월별로 계산해드려요. 일반·6+6 부모육아휴직제·한부모 모두 지원해요.</description>
-    </item>
-    <item>
       <title>버팀목전세자금대출 신청 자격·지원금액·신청방법</title>
       <link>https://benefitson.org/pages/policy-161300000076</link>
       <guid>https://benefitson.org/pages/policy-161300000076</guid>
@@ -302,25 +323,11 @@
       <description>근로자 및 서민의 주거안정을 위한 전세자금 대출</description>
     </item>
     <item>
-      <title>사장님 부가세 계산기 — 예상 납부액·놓친 공제·매달 모을 돈</title>
-      <link>https://benefitson.org/pages/tools/vat-calc/</link>
-      <guid>https://benefitson.org/pages/tools/vat-calc/</guid>
-      <pubDate>Tue, 08 Dec 2026 09:00:00 +0900</pubDate>
-      <description>일반·간이과세자 사장님이 이번 부가세 신고 때 낼 예상 납부액을 의제매입·카드 발행 공제·예정고지까지 넣어 계산하고, 놓친 공제와 납부기한까지 매달 모을 돈을 알려 드려요.</description>
-    </item>
-    <item>
       <title>주휴수당 계산기 2026·2027 — 요일별 근무시간으로 주휴수당·주급 계산</title>
       <link>https://benefitson.org/pages/calc-weekly-holiday-pay</link>
       <guid>https://benefitson.org/pages/calc-weekly-holiday-pay</guid>
       <pubDate>Fri, 04 Dec 2026 09:00:00 +0900</pubDate>
       <description>요일별 근무시간과 시급을 넣으면 주휴수당·주급·월급을 계산해요. 2027년 최저시급 10,700원 기준, 주휴수당 포함 시급(12,840원) 확인과 못 받은 주휴수당 계산까지.</description>
-    </item>
-    <item>
-      <title>최저임금 월급 계산기 2026·2027 — 2027년 시급 10,700원 월급 환산</title>
-      <link>https://benefitson.org/pages/calc-minimum-wage</link>
-      <guid>https://benefitson.org/pages/calc-minimum-wage</guid>
-      <pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
-      <description>2027년 최저시급 10,700원(1월 1일부터)과 2026년 10,320원 기준으로 주휴수당 포함 월급과 209시간 환산액을 바로 계산하세요.</description>
     </item>
     <item>
       <title>기준중위소득 계산기 2026·2027 — 생계급여·의료급여·주거급여·교육급여 자격 확인</title>

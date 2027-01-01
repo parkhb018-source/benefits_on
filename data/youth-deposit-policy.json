@@ -2,7 +2,7 @@
   "meta": {
     "policyName": "서울시 청년 임차보증금 이자지원사업",
     "version": "2026.1",
-    "lastUpdated": "2026-08-13",
+    "lastUpdated": "2027-01-01",
     "note": "정책 숫자가 바뀌면 이 파일만 수정한다. 계산 로직(engine/youth-deposit-calculator.js)은 건드리지 않는다."
   },
   "sources": [
@@ -10,13 +10,13 @@
       "id": "housing-seoul-overview",
       "title": "서울주거포털 - 사업개요(청년임차보증금)",
       "url": "https://housing.seoul.go.kr/site/main/content/sh01_040901",
-      "checkedDate": "2026-08-13"
+      "checkedDate": "2027-01-01"
     },
     {
       "id": "kebhana-product",
       "title": "하나은행 - 서울특별시 청년 임차보증금대출 상품안내",
       "url": "https://www.kebhana.com/cont/mall/mall08/mall0802/mall080201/1465824_115194.jsp",
-      "checkedDate": "2026-08-13",
+      "checkedDate": "2027-01-01",
       "note": "대출한도 3중 min 조건, 금리(2026.05.18 기준), 한부모/자립준비청년 추가금리를 명시한 가장 상세한 출처"
     },
     {
@@ -41,7 +41,7 @@
   "eligibility": {
     "ageMin": 19,
     "ageMax": 39,
-    "ageMaxNote": "만 40세가 되는 날부터 이자지원이 중단됨",
+    "ageMaxNote": "2022년 4월 1일 이후 대출은 만 40세가 되는 날이 포함된 임대차 계약이 끝날 때까지 지원",
     "incomeSingleMax": 50000000,
     "incomeMarriedMax": 60000000,
     "depositMax": 300000000,

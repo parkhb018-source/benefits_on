@@ -58,8 +58,6 @@
     "year": 2026,
     "maxMonthly": 200000,
     "maxMonths": 24,
-    "depositLimit": 50000000,
-    "rentLimit": 600000,
     "source": "국토교통부 2026년 기준"
   },
 

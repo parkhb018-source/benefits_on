@@ -253,8 +253,6 @@
         <div class="fg">
           <div class="fv"><label class="fl">월 최대 지원금 <span class="req">*</span></label><input class="fi" type="number" id="f-yr-max" step="10000"><span class="fh">원</span></div>
           <div class="fv"><label class="fl">최장 지원기간</label><input class="fi" type="number" id="f-yr-months" step="1"><span class="fh">개월</span></div>
-          <div class="fv"><label class="fl">보증금 한도</label><input class="fi" type="number" id="f-yr-dep" step="1000000"><span class="fh">원</span></div>
-          <div class="fv"><label class="fl">월세 한도</label><input class="fi" type="number" id="f-yr-rent" step="10000"><span class="fh">원</span></div>
         </div>
       </div>
 
@@ -908,8 +906,6 @@ function renderConstantsForm() {
   set('f-ev-end',   c.energyVoucher?.usageEnd);
   set('f-yr-max',   c.youthMonthlyRent?.maxMonthly);
   set('f-yr-months',c.youthMonthlyRent?.maxMonths);
-  set('f-yr-dep',   c.youthMonthlyRent?.depositLimit);
-  set('f-yr-rent',  c.youthMonthlyRent?.rentLimit);
   set('f-mi-1',     c.medianIncome2026?.person1);
   set('f-mi-2',     c.medianIncome2026?.person2);
   set('f-mi-3',     c.medianIncome2026?.person3);
@@ -933,7 +929,7 @@ function collectConstants() {
   c.eitc           = { ...c.eitc, single: { incomeLimit: n('f-eitc-sl'), maxAmount: n('f-eitc-sm') }, singleEarner: { incomeLimit: n('f-eitc-sel'), maxAmount: n('f-eitc-sem') }, dualEarner: { ...c.eitc?.dualEarner, incomeLimit: n('f-eitc-del'), maxAmount: n('f-eitc-dem') } };
   c.unemployment   = { ...c.unemployment, dailyCeiling: n('f-ue-ceil'), dailyFloor: Math.round(rate*0.8*8), minWageBase: rate };
   c.energyVoucher  = { ...c.energyVoucher, usageStart: g('f-ev-start'), usageEnd: g('f-ev-end'), byHousehold: { '1': n('f-ev-1'), '2': n('f-ev-2'), '3': n('f-ev-3'), '4plus': n('f-ev-4') } };
-  c.youthMonthlyRent = { ...c.youthMonthlyRent, maxMonthly: n('f-yr-max'), maxMonths: n('f-yr-months'), depositLimit: n('f-yr-dep'), rentLimit: n('f-yr-rent') };
+  c.youthMonthlyRent = { ...c.youthMonthlyRent, maxMonthly: n('f-yr-max'), maxMonths: n('f-yr-months') };
   c.medianIncome2026 = { ...c.medianIncome2026, person1: n('f-mi-1'), person2: n('f-mi-2'), person3: n('f-mi-3'), person4: n('f-mi-4') };
   c.meta.lastUpdated = TODAY;
 }

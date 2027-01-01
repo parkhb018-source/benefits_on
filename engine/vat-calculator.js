@@ -178,7 +178,7 @@ export function calcVat(state, policy, today) {
         { l: '예정고지', a: -v.g17, b: 'ok' },
       ],
       basis: [
-        `카드 발행 공제 ${card.rate / 10}% · 연 ${man(card.cap)}원 (${card.until ? `${card.until}까지 우대, ${policy.cardDeduction.statusNote}` : '우대 종료 시 기본값'})`,
+        `카드 발행 공제 ${card.rate / 10}% · 연 ${man(card.cap)}원 (${card.until ? `${card.until}까지 우대, ${policy.cardDeduction.basis}` : '우대 종료 시 기본값'})`,
         dr ? `의제매입 ${dr[0]}/${dr[1]}, 한도율 ${lim.pct}% (${lim.special ? `${lim.until}까지 특례` : '기본 한도율'})` : '의제매입 해당 없음',
       ],
     };

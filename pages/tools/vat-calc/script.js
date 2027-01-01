@@ -4,9 +4,9 @@
 
 import {
   calcVat, sortWarnings, periodsFor, findPeriod, defaultPeriodId, findBusiness, won, man, krw,
-} from '../../../engine/vat-calculator.js';
+} from '../../../engine/vat-calculator.js?v=20270101';
 
-const POLICY_URL = '../../../data/vat-policy.json';
+const POLICY_URL = '../../../data/vat-policy.json?v=20270101';
 
 // ===== GA4 맞춤 이벤트 (assets/js/analytics.js) =====
 // analytics.js 미로딩(광고차단 등)에서도 계산기는 정상 동작해야 하므로 항상 try/catch로 감싼다.

@@ -278,7 +278,7 @@ data-ad-height = "100"></ins>
       }
     }, { once: true });
 
-    fetch('../data/youth-deposit-policy.json')
+    fetch('../data/youth-deposit-policy.json?v=20270101')
       .then((res) => res.json())
       .then((data) => { policy = data; })
       .catch(() => {
@@ -332,6 +332,7 @@ data-ad-height = "100"></ins>
         ['임차보증금', won(deposit)],
         ['예상 대출 가능금액 (추정 최대)', won(loanResult.estimatedMaxLoan)],
         ['필요 자기자금', won(loanResult.requiredSelfFunds)],
+        ['예시 은행 금리 (' + policy.interestSubsidy.exampleBankRateDate.replace(/-0?/g, '.') + ' 하나은행 기준)', percent(policy.interestSubsidy.exampleBankRate)],
         ['예상 본인부담금리', percent(loanResult.selfRate)],
         ['예상 연간 이자', won(loanResult.annualInterest)],
         ['예상 월 이자', won(loanResult.monthlyInterest)],
