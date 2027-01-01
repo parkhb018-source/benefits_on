@@ -60,6 +60,13 @@
       "baseYear": 2027,
       "verifiedAt": "2027-01-01"
     },
+    "constants.nationalPensionTiming": {
+      "label": "국민연금 일찍 받기 감액률·늦게 받기 가산율",
+      "sourceName": "국민연금법 제62조·제63조, 국민연금공단 알기 쉬운 국민연금",
+      "sourceUrl": "https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0095M0.do",
+      "baseYear": 2026,
+      "verifiedAt": "2027-01-01"
+    },
     "constants.youthMonthlyRent": {
       "label": "청년월세 지원 금액·기간",
       "sourceName": "복지로 2026년 청년월세 지원 신청 안내, 국토교통부 청년월세 지원",

@@ -554,6 +554,15 @@
     "repairHeavy": 16010000,
     "source": "국토교통부고시 제2026-455호(2026.8.31) 2027년 주거급여 선정기준 및 최저보장수준"
   },
+  "nationalPensionTiming": {
+    "earlyCutPerYearPct": 6,
+    "earlyMaxCutPct": 30,
+    "deferAddPerMonthPct": 0.6,
+    "deferMaxAddPct": 36,
+    "earlyIncomeLimit2026": 3193511,
+    "source": "국민연금법 제62조·제63조, 국민연금공단 알기 쉬운 국민연금(2026년 A값)"
+  },
+
   "educationBenefit2027": {
     "year": 2027,
     "activityElementary": 513000,

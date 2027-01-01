@@ -85,11 +85,11 @@
       <description>2027년 3월·5월에 신청하는 근로장려금은 2026년 소득으로 계산합니다. 혼자 1,500만원을 벌었다면 약 88만원입니다. 가구별 소득 기준과 예상 금액, 신청 방법을 정리했습니다.</description>
     </item>
     <item>
-      <title>중소기업 취업 청년 소득세 감면 2027 — 지역에 따라 5~10년, 90% 감면</title>
+      <title>중소기업 취업 청년 소득세 감면 2027 — 90% 깎아 주지만 한 해 200만원까지</title>
       <link>https://benefitson.org/pages/article-youth-sme-tax</link>
       <guid>https://benefitson.org/pages/article-youth-sme-tax</guid>
       <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
-      <description>2027년 중소기업 취업 청년 소득세 감면 제도 총정리. 만 15~34세 청년이 중소기업에 취업하면 소득세 90% 감면, 회사가 있는 지역에 따라 5~10년, 연 200만원 한도.</description>
+      <description>만 15~34세에 중소기업에 취업하면 소득세를 90%, 한 해 200만원까지 깎아 줍니다. 지역별 감면 기간 5~10년과 제외 업종, 신청 방법을 적었습니다.</description>
     </item>
     <item>
       <title>육아휴직 급여 2027 — 월급 300만원이면 1년에 2,310만원</title>
@@ -120,18 +120,18 @@
       <description>2026년에 쓴 자녀 교육비의 15%를 세금에서 빼 줍니다. 한도는 초·중·고 1인당 연 300만원, 대학생 900만원입니다. 학원비가 되는 나이와 안 되는 항목을 나눠 정리했습니다.</description>
     </item>
     <item>
-      <title>청소년 교육활동비 지원 2027 — 저소득 가정 초중고 학생 지원 총정리</title>
+      <title>교육급여 2027 — 초 513,000원, 중 714,000원, 고 945,000원</title>
       <link>https://benefitson.org/pages/article-teen-edu</link>
       <guid>https://benefitson.org/pages/article-teen-edu</guid>
       <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
-      <description>2027년 청소년 교육급여(교육활동지원비·고등학교 학비) 지원 대상, 금액, 신청 방법을 한 번에 정리했어요. 기준 중위소득 50% 이하 초중고 학생이라면 꼭 확인하세요.</description>
+      <description>2027년 교육급여 교육활동지원비는 초등학생 513,000원, 중학생 714,000원, 고등학생 945,000원입니다. 소득 기준과 신청 방법을 적었습니다.</description>
     </item>
     <item>
-      <title>방과후학교 자유수강권 2026 — 저소득 학생 방과후 수업료 전액 지원</title>
+      <title>방과후학교 자유수강권 — 연 60만원으로 얼마나 들을 수 있나</title>
       <link>https://benefitson.org/pages/article-after-school</link>
       <guid>https://benefitson.org/pages/article-after-school</guid>
       <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
-      <description>2026년 방과후학교 자유수강권 신청 자격, 지원 금액(연 최대 60만원), 신청 방법, 교육급여와의 차이점을 완벽하게 정리했어요. 저소득 가구 학생이라면 꼭 확인하세요.</description>
+      <description>방과후학교 자유수강권은 저소득 가구 초·중·고등학생의 방과후 수업료를 연 60만원까지 내 줍니다. 수강료별로 들을 수 있는 기간과 대상, 신청 방법을 적었습니다.</description>
     </item>
     <item>
       <title>에너지바우처 2026 — 1인 가구 295,200원, 2027년 5월 31일까지 쓰세요</title>
@@ -146,6 +146,13 @@
       <guid>https://benefitson.org/pages/article-basic-pension</guid>
       <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
       <description>2026년 기초연금은 소득인정액이 단독 247만원 이하이면 받을 수 있고 최대 349,700원입니다. 월급 200만원에 대도시 3억원짜리 집이 있는 사람의 소득인정액을 계산해 봤습니다.</description>
+    </item>
+    <item>
+      <title>국민연금 예상 수령액 조회 2027 — 5년 일찍·늦게 받으면 얼마나 다를까</title>
+      <link>https://benefitson.org/pages/article-national-pension</link>
+      <guid>https://benefitson.org/pages/article-national-pension</guid>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+      <description>국민연금 예상 수령액을 조회하는 방법과 출생연도별 받는 나이, 월 100만원을 받을 사람이 5년 일찍 받거나 늦게 받을 때의 금액을 비교했습니다.</description>
     </item>
     <item>
       <title>노인일자리 2027 — 월 29만원과 77만원, 나는 어디에 해당할까</title>
@@ -335,13 +342,6 @@
       <guid>https://benefitson.org/pages/calc-median-income</guid>
       <pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
       <description>2026년·2027년 기준으로, 가구원수와 월 소득을 입력하면 기준중위소득 대비 몇 %인지, 생계급여·의료급여·주거급여·교육급여 각각의 소득 기준을 충족하는지 바로 확인할 수 있습니다.</description>
-    </item>
-    <item>
-      <title>국민연금 예상 수령액 조회 2026 — 내 연금 얼마나 받을 수 있을까?</title>
-      <link>https://benefitson.org/pages/article-national-pension</link>
-      <guid>https://benefitson.org/pages/article-national-pension</guid>
-      <pubDate>Fri, 19 Jun 2026 09:00:00 +0900</pubDate>
-      <description>2026년 국민연금 예상 수령액 조회 방법, 출생연도별 수령 개시 나이(63~65세), 조기·연기 노령연금 비교, 감액 기준을 완벽하게 정리했어요.</description>
     </item>
   </channel>
 </rss>
