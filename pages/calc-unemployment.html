@@ -4,8 +4,8 @@
   <meta name="naver-site-verification" content="7275bfd241a8eaef8de75ca865a8e2a6a6093555" />
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>실업급여 계산기 2026 — 수급액·수급기간 계산 — 혜택on</title>
-  <meta name="description" content="2026년 기준 퇴직 전 평균임금과 고용보험 가입기간을 입력하면 실업급여 수급액과 기간을 바로 계산해드려요.">
+  <title>실업급여 계산기 2027 — 수급액·수급기간 계산 — 혜택on</title>
+  <meta name="description" content="2027년 퇴사자 기준까지 반영했어요. 퇴직 전 평균임금과 고용보험 가입기간을 입력하면 실업급여 수급액과 기간을 바로 계산해드려요.">
   <link rel="stylesheet" href="../style.css?v=20261202">
   <link rel="stylesheet" href="pages.css?v=20260914b">
   <style>
@@ -56,6 +56,10 @@
     @media (max-width: 480px) { .result-3col { grid-template-columns: 1fr; } }
     .calc-btn-reset { width: 100%; padding: 12px; background: transparent; color: var(--text-muted); border: 1.5px solid var(--border); border-radius: 10px; font-size: 0.95rem; font-weight: 600; cursor: pointer; margin-top: 8px; transition: all .2s; }
     .calc-btn-reset:hover { background: var(--bg-soft); color: var(--text-dark); border-color: var(--text-muted); }
+    .year-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .year-tabs button { flex: 1 1 auto; padding: 10px 14px; background: transparent; color: var(--text-muted); border: 1.5px solid var(--border); border-radius: 10px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all .2s; }
+    .year-tabs button:hover { background: var(--bg-soft); color: var(--text-dark); border-color: var(--text-muted); }
+    .year-tabs button[aria-pressed="true"] { background: var(--primary); color: #fff; border-color: var(--primary); }
   </style>
   <link rel="canonical" href="https://benefitson.org/pages/calc-unemployment">
   <meta property="og:url" content="https://benefitson.org/pages/calc-unemployment">
@@ -64,8 +68,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:site_name" content="혜택on">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="실업급여 계산기 2026 — 수급액·수급기간 계산 — 혜택on">
-  <meta name="twitter:description" content="2026년 기준 퇴직 전 평균임금과 고용보험 가입기간을 입력하면 실업급여 수급액과 기간을 바로 계산해드려요.">
+  <meta name="twitter:title" content="실업급여 계산기 2027 — 수급액·수급기간 계산 — 혜택on">
+  <meta name="twitter:description" content="2027년 퇴사자 기준까지 반영했어요. 퇴직 전 평균임금과 고용보험 가입기간을 입력하면 실업급여 수급액과 기간을 바로 계산해드려요.">
   <meta name="twitter:image" content="https://benefitson.org/og-image.png">
   <meta name="robots" content="index, follow">
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -125,13 +129,18 @@ data-ad-height = "100"></ins>
   <main>
     <div class="calc-page-wrap">
       <p class="breadcrumb"><a href="../">홈</a> &rsaquo; <a href="calculators">계산기</a> &rsaquo; 실업급여 계산기</p>
-      <div class="policy-data-badge">✅ <strong data-policy-date>2026-06-18</strong> 기준 최신 데이터</div>
+      <div class="policy-data-badge">✅ <strong data-policy-date>2027-01-01</strong> 기준 최신 데이터</div>
       <h1 class="calc-page-title">실업급여 계산기</h1>
       <p class="calc-page-sub">퇴직 전 평균임금과 고용보험 가입기간을 입력하면 실업급여 수급액과 수급기간을 계산해드려요.</p>
 
+      <div class="year-tabs" id="yearTabs" role="group" aria-label="퇴사 연도 선택">
+        <button type="button" data-year="2026" aria-pressed="false">2026년 퇴사</button>
+        <button type="button" data-year="2027" aria-pressed="true">2027년 퇴사</button>
+      </div>
       <div class="info-box">
         💡 <strong>실업급여 수급 조건</strong>: ① 비자발적 퇴직 (권고사직·계약만료 포함) ② 퇴직 전 18개월 중 고용보험 피보험기간 180일 이상 ③ 적극적인 재취업 활동<br>
-        📌 <strong>2026년 변경</strong>: 일 상한액 <strong>68,100원</strong>, 하한액 <strong>66,048원</strong> (최저임금 10,320원 × 80% × 8시간)
+        <span id="limitNotice">📌 <strong>2027년 퇴사</strong>: 일 상한액 <strong>70,568원</strong>, 하한액 <strong>68,480원</strong> (최저임금 10,700원 × 80% × 8시간)</span><br>
+        🗓️ 신청한 날이 아니라 <strong>퇴사일(이직일)</strong>로 정해집니다. 2026년 12월 31일까지 다니고 그만뒀다면 2027년에 신청해도 2026년 금액을 받습니다.
       </div>
 
       <div class="calc-card">
@@ -177,7 +186,7 @@ data-ad-height = "100"></ins>
           <p class="policy-fallback-notice" id="policyFallbackNotice">※ 최신 기준값을 불러오지 못해 저장된 기준으로 계산했습니다. 정확한 최신 기준은 새로고침 후 다시 확인해주세요.</p>
           <div class="detail-rows" id="detailRows"></div>
           <p class="result-note-small">
-            ※ 2026년 기준: 일 상한액 68,100원, 하한액 최저임금(10,320원)×80%×8시간 = 66,048원<br>
+            <span id="limitNote">※ 2027년 퇴사 기준: 일 상한액 70,568원, 하한액 최저임금(10,700원)×80%×8시간 = 68,480원</span><br>
             ※ 실제 수급액은 근로복지공단 또는 고용보험 홈페이지에서 정확히 확인하세요.<br>
             ※ 자발적 퇴직의 경우 수급이 제한될 수 있습니다 (정당한 사유 예외 있음).
           </p>
@@ -194,11 +203,12 @@ data-ad-height = "100"></ins>
           <tbody>
             <tr><td>① 일 평균임금</td><td>퇴직 전 3개월 평균 월급 ÷ 30</td></tr>
             <tr><td>② 일 실업급여(구직급여일액)</td><td>일 평균임금 × 60%</td></tr>
-            <tr><td>③ 상한·하한 적용</td><td>2026년 상한 68,100원 / 하한 66,048원(최저임금×80%×8시간)</td></tr>
+            <tr><td>③ 상한·하한 적용</td><td>2027년 퇴사: 상한 70,568원 / 하한 68,480원<br>2026년 퇴사: 상한 68,100원 / 하한 66,048원</td></tr>
             <tr><td>④ 소정급여일수</td><td>나이 + 고용보험 가입기간에 따라 120~270일</td></tr>
             <tr><td>⑤ 총 수령액</td><td>③ × ④</td></tr>
           </tbody>
         </table>
+        <p>하한액은 최저임금 × 80% × 8시간입니다. 상한액은 2027년 퇴사자부터 최저임금 × 8시간 × 1.374 × 60%로 계산합니다. 이 식으로 나온 70,568.64원에서 원 미만을 뺀 값을 썼습니다.</p>
         <h3>소정급여일수표 (가입기간별)</h3>
         <table>
           <thead><tr><th>가입기간</th><th>50세 미만</th><th>50세 이상·장애인</th></tr></thead>
@@ -221,14 +231,14 @@ data-ad-height = "100"></ins>
           <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
         </div>
 
-        <h2>계산 예시</h2>
+        <h2>계산 예시 (2027년 퇴사)</h2>
         <table>
           <thead><tr><th>구분</th><th>평균월급 300만원 · 가입 2년 · 35세</th><th>평균월급 400만원 · 가입 5년 · 55세</th></tr></thead>
           <tbody>
             <tr><td>일 평균임금 × 60%</td><td>60,000원 → 하한액 적용</td><td>80,000원 → 상한액 적용</td></tr>
-            <tr><td>일 실업급여</td><td>66,048원</td><td>68,100원</td></tr>
+            <tr><td>일 실업급여</td><td>68,480원</td><td>70,568원</td></tr>
             <tr><td>소정급여일수</td><td>150일</td><td>240일</td></tr>
-            <tr><td>예상 총 수령액</td><td>약 991만원</td><td>약 1,634만원</td></tr>
+            <tr><td>예상 총 수령액</td><td>약 1,027만원</td><td>약 1,694만원</td></tr>
           </tbody>
         </table>
         <p>평균임금이 낮으면 하한액이, 평균임금이 높으면 상한액이 적용되어 실제 지급률이 60%보다 낮아지는 경우가 많습니다. 또한 50세 이상은 같은 가입기간이라도 소정급여일수가 더 깁니다.</p>
@@ -245,6 +255,7 @@ data-ad-height = "100"></ins>
           <p><strong>이 계산기의 기준</strong></p>
           <ul>
             <li>구직급여(실업급여) 일 상한액·하한액 — 고용노동부 2026년 기준 · 기준 연도 2026</li>
+            <li>구직급여(실업급여) 일 상한액·하한액 (2027년 퇴사) — 고용보험법 시행령 제68조(대통령령 제37052호). 상한액은 법령 산식으로 계산 · 기준 연도 2027 · 확인일 2027-01-01 · <a href="https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=293995&amp;efYd=20270101&amp;chrClsCd=010202" target="_blank" rel="noopener" style="color: var(--primary);">출처 ↗</a></li>
           </ul>
           <p style="margin-bottom:0;">계산 결과는 참고용입니다. 바로잡은 내용은 <a href="updates" style="color: var(--primary);">업데이트 기록</a>에서 볼 수 있습니다.</p>
         </div>
@@ -297,11 +308,69 @@ data-ad-height = "100"></ins>
           clearInterval(timer);
           calcBtn.disabled = false;
           calcBtn.textContent = calcBtnDefaultLabel;
+          applyYear();
         }
       }, 50);
     }());
 
-    document.getElementById('calcBtn').addEventListener('click', function () {
+    // ===== 퇴사 연도 탭 (data/constants.json 의 calcYearTabs) =====
+    // 상·하한액은 신청일이 아니라 퇴사일(이직일)이 속한 해로 정해진다.
+    // 아래 폴백은 constants.json 불러오기 실패·관리자 localStorage에 옛 constants가 남은 경우에만 쓴다.
+    const YEAR_TABS_FALLBACK = [
+      { year: 2026, effectiveFrom: '2026-01-01', limits: 'unemployment' },
+      { year: 2027, effectiveFrom: '2027-01-01', limits: 'unemployment2027' },
+    ];
+    const LIMITS_FALLBACK = {
+      unemployment:     { dailyCeiling: 68100, dailyFloor: 66048, minWageBase: 10320 },
+      unemployment2027: { dailyCeiling: 70568, dailyFloor: 68480, minWageBase: 10700 },
+    };
+    const yearTabsEl = document.getElementById('yearTabs');
+    // 오늘(한국 시간). 확인용으로 ?calc_date=YYYY-MM-DD 를 주면 그 날짜를 오늘로 본다.
+    const today = (function () {
+      const q = new URLSearchParams(location.search).get('calc_date');
+      if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) return q;
+      return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    }());
+    let selectedYear = null;
+
+    function won(n) { return n.toLocaleString('ko-KR') + '원'; }
+    function limitsOf(t) { return (window.POLICY_DATA && window.POLICY_DATA[t.limits]) || LIMITS_FALLBACK[t.limits]; }
+    function visibleTabs() {
+      const cfg  = window.POLICY_DATA && window.POLICY_DATA.calcYearTabs;
+      const list = cfg && Array.isArray(cfg[TOOL_ID]) && cfg[TOOL_ID].length ? cfg[TOOL_ID] : YEAR_TABS_FALLBACK;
+      return list.slice(-((cfg && cfg.show) || 2));
+    }
+    function currentTab() {
+      const tabs = visibleTabs();
+      const picked = tabs.find(function (t) { return t.year === selectedYear; });
+      if (picked) return picked;
+      let def = tabs[0];
+      tabs.forEach(function (t) { if (t.effectiveFrom <= today) def = t; });
+      return def;
+    }
+    function applyYear() {
+      const cur = currentTab();
+      const l = limitsOf(cur);
+      yearTabsEl.innerHTML = visibleTabs().map(function (t) {
+        return '<button type="button" data-year="' + t.year + '" aria-pressed="' + (t.year === cur.year) + '">' + t.year + '년 퇴사</button>';
+      }).join('');
+      document.getElementById('limitNotice').innerHTML =
+        '📌 <strong>' + cur.year + '년 퇴사</strong>: 일 상한액 <strong>' + won(l.dailyCeiling) + '</strong>, 하한액 <strong>' + won(l.dailyFloor) +
+        '</strong> (최저임금 ' + won(l.minWageBase) + ' × 80% × 8시간)';
+      document.getElementById('limitNote').textContent =
+        '※ ' + cur.year + '년 퇴사 기준: 일 상한액 ' + won(l.dailyCeiling) + ', 하한액 최저임금(' + won(l.minWageBase) + ')×80%×8시간 = ' + won(l.dailyFloor);
+      // 이미 계산한 결과가 있으면 같은 입력으로 다시 계산 (GA 실행 이벤트는 보내지 않음)
+      if (document.getElementById('calcResult').classList.contains('show')) calculate();
+    }
+    yearTabsEl.addEventListener('click', function (e) {
+      const btn = e.target.closest('button[data-year]');
+      if (!btn) return;
+      selectedYear = Number(btn.dataset.year);
+      applyYear();
+    });
+    applyYear();
+
+    function calculate() {
       const avgMonthly   = (parseFloat(document.getElementById('avg-salary').value) || 0) * 10000;
       const insureMonths = parseInt(document.getElementById('insure-months').value)  || 0;
       const ageGroup     = parseInt(document.getElementById('worker-age').value);
@@ -325,24 +394,22 @@ data-ad-height = "100"></ins>
         detailRows.innerHTML = '';
         fallbackNotice.classList.remove('show');
         calcResult.classList.add('show');
-        safeTrack(() => window.trackToolRun && window.trackToolRun(TOOL_ID));
         return;
       }
 
       eligBox.className = 'eligibility-box ok';
       eligBox.innerHTML = '✅ <strong>수급 자격 요건을 충족</strong>합니다. 퇴직 후 12개월 이내에 거주지 관할 고용센터에 방문하여 신청하세요.';
 
-      const usedFallback = !(window.POLICY_DATA && window.POLICY_DATA.unemployment);
+      const tab = currentTab();
+      const usedFallback = !(window.POLICY_DATA && window.POLICY_DATA[tab.limits]);
       fallbackNotice.classList.toggle('show', usedFallback);
 
       // 일 평균임금
       const dailyAvg = avgMonthly / 30;
       // 일 실업급여 = 일 평균임금 × 60%
       let dailyBenefit = Math.round(dailyAvg * 0.6);
-      // 상한·하한 적용 (policy-data.json에서 자동 갱신)
-      const _upd         = window.POLICY_DATA && window.POLICY_DATA.unemployment;
-      const dailyCeiling = _upd ? _upd.dailyCeiling : 68100;
-      const dailyFloor   = _upd ? _upd.dailyFloor   : Math.round(10320 * 0.8 * 8);
+      // 상한·하한 적용 (선택한 퇴사 연도 기준)
+      const { dailyCeiling, dailyFloor } = limitsOf(tab);
       dailyBenefit = Math.min(dailyCeiling, Math.max(dailyFloor, dailyBenefit));
 
       // 수급 기간 (가입기간 × 나이 기준)
@@ -395,7 +462,8 @@ data-ad-height = "100"></ins>
         ['퇴직 전 3개월 평균 월급', avgMonthly.toLocaleString() + '원'],
         ['일 평균임금', Math.round(dailyAvg).toLocaleString() + '원'],
         ['일 실업급여 (평균임금×60%)', dailyBenefit.toLocaleString() + '원'],
-        ['일 상한액 (2026)', dailyCeiling.toLocaleString() + '원'],
+        ['적용 기준', tab.year + '년 퇴사'],
+        ['일 상한액', dailyCeiling.toLocaleString() + '원'],
         ['일 하한액 (최저임금×80%×8h)', dailyFloor.toLocaleString() + '원'],
         ['고용보험 가입기간', insureMonths + '개월 (' + Math.floor(insureMonths / 12) + '년 ' + (insureMonths % 12) + '개월)'],
         ['수급 기간', benefitDays + '일'],
@@ -406,7 +474,11 @@ data-ad-height = "100"></ins>
       ).join('');
 
       calcResult.classList.add('show');
-      calcResult.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      return true;
+    }
+
+    calcBtn.addEventListener('click', function () {
+      if (calculate()) document.getElementById('calcResult').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       safeTrack(() => window.trackToolRun && window.trackToolRun(TOOL_ID));
     });
 

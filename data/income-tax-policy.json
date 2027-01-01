@@ -28,11 +28,11 @@
       "note": "2026-11-29 조문 제목만 확인(이전에는 제55조로 잘못 연결). 공제율·한도 값은 아직 원문과 대조하지 않음"
     },
     {
-      "id": "insurance-rates-2026",
-      "title": "국민연금공단·국민건강보험공단 - 2026년 4대보험 요율 고시",
+      "id": "insurance-rates-2027",
+      "title": "국민연금법 부칙(제20903호)·국민건강보험법 시행령 제44조·노인장기요양보험법 시행령 제4조·고용산재보험료징수법 시행령 제12조 (2027년 적용)",
       "url": "https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0038M0.do",
-      "checkedDate": "2026-12-22",
-      "note": "국민연금 4.75%(기준소득월액 상한 659만원, 2026년 7월~2027년 6월 적용 — 2026-12-22 국민연금공단 연금보험료 안내로 확인), 건강보험 3.595%, 장기요양보험(건강보험료×13.14%), 고용보험 0.9%"
+      "checkedDate": "2027-01-01",
+      "note": "2027년 근로자 부담: 국민연금 5%(기준소득월액 상한 659만원, 2026년 7월~2027년 6월), 건강보험 3.595%, 장기요양보험(건강보험료×13.90%), 고용보험(실업급여) 1.0%. 2026년은 4.75% / 3.595% / 13.14% / 0.9%"
     },
     {
       "id": "law-local-income-tax",
@@ -43,12 +43,12 @@
     }
   ],
   "insurance": {
-    "pensionRate": 0.0475,
+    "pensionRate": 0.05,
     "pensionCap": 6590000,
     "healthRate": 0.03595,
-    "ltCareRate": 0.1314,
-    "employmentRate": 0.009,
-    "sourceId": "insurance-rates-2026"
+    "ltCareRate": 0.1390,
+    "employmentRate": 0.01,
+    "sourceId": "insurance-rates-2027"
   },
   "wageDeduction": {
     "note": "공제액 = base + (annualGross - threshold) * rate, 최종값은 cap으로 상한 적용",

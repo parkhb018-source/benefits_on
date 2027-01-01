@@ -1414,7 +1414,11 @@ function currencyCandidates(num) {
 function percentCandidates(num) {
   const candidates = [num + '%'];
   const scaled = Number((num * 100).toPrecision(12));
-  if (scaled !== num) candidates.push(scaled + '%');
+  if (scaled !== num) {
+    candidates.push(scaled + '%');
+    // 고시 표기처럼 끝자리 0을 살려 쓴 경우(13.90%, 1.0%)도 같은 값으로 본다.
+    [1, 2].forEach((d) => { if (Number(scaled.toFixed(d)) === scaled) candidates.push(scaled.toFixed(d) + '%'); });
+  }
   return candidates;
 }
 

@@ -39,6 +39,13 @@
       "baseYear": 2026,
       "verifiedAt": null
     },
+    "constants.unemployment2027": {
+      "label": "구직급여(실업급여) 일 상한액·하한액 (2027년 퇴사)",
+      "sourceName": "고용보험법 시행령 제68조(대통령령 제37052호). 상한액은 법령 산식으로 계산",
+      "sourceUrl": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=293995&efYd=20270101&chrClsCd=010202",
+      "baseYear": 2027,
+      "verifiedAt": "2027-01-01"
+    },
     "constants.youthMonthlyRent": {
       "label": "청년월세 지원 금액·기간",
       "sourceName": "복지로 2026년 청년월세 지원 신청 안내, 국토교통부 청년월세 지원",
@@ -167,10 +174,10 @@
     },
     "income-tax.insurance": {
       "label": "4대보험 근로자 부담 요율",
-      "sourceName": "국민연금공단·국민건강보험공단 - 2026년 4대보험 요율 고시. 국민연금 기준소득월액 상한 659만원(2026.7~2027.6)은 국민연금공단 연금보험료 안내로 확인",
+      "sourceName": "국민연금법·국민건강보험법·노인장기요양보험법·고용산재보험료징수법 시행령의 2027년 요율. 국민연금 기준소득월액 상한 659만원은 2027년 6월까지",
       "sourceUrl": "https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0038M0.do",
-      "baseYear": 2026,
-      "verifiedAt": "2026-12-22"
+      "baseYear": 2027,
+      "verifiedAt": "2027-01-01"
     },
     "income-tax.wageDeduction": {
       "label": "근로소득공제",
@@ -353,7 +360,7 @@
     "calc-median-income": ["constants.medianIncome2026", "constants.medianIncomeBenefitRatios2026", "constants.medianIncome2027", "constants.medianIncomeBenefitRatios2027"],
     "calc-minimum-wage": ["constants.minimumWage", "constants.minimumWage2027"],
     "calc-weekly-holiday-pay": ["constants.minimumWage", "constants.minimumWage2027", "constants.weeklyHolidayPay"],
-    "calc-unemployment": ["constants.unemployment"],
+    "calc-unemployment": ["constants.unemployment", "constants.unemployment2027"],
     "calc-net-salary": ["income-tax.insurance", "income-tax.wageDeduction", "income-tax.basicDeductionPerPerson", "income-tax.incomeTaxBrackets", "income-tax.wageIncomeTaxCredit", "income-tax.localIncomeTax"],
     "calc-tax-refund": ["income-tax.wageDeduction", "income-tax.basicDeductionPerPerson", "income-tax.incomeTaxBrackets", "income-tax.wageIncomeTaxCredit"],
     "calc-parental-leave": ["parental-leave.general", "parental-leave.benefitFloor", "parental-leave.parents66", "parental-leave.singleParent", "parental-leave.eligibility"],

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-09-27",
+    "lastUpdated": "2027-01-01",
     "version": "2026.1",
     "note": "이 파일만 수정하면 전체 계산기·아티클에 즉시 반영됩니다."
   },
@@ -97,6 +97,16 @@
     "minWageBase": 10320,
     "prevDailyCeiling": 66000,
     "source": "고용노동부 2026년 기준"
+  },
+  "unemployment2027": {
+    "year": 2027,
+    "note": "퇴사일(이직일)이 2027-01-01 이후인 사람에게 적용. 상한액은 최저임금 × 8시간 × 1.374 × 60% 산식으로 계산한 70,568.64원을 원 미만 버림한 값(원 단위 금액을 따로 적은 고시는 2027-01-01 현재 확인하지 못함).",
+    "dailyCeiling": 70568,
+    "dailyCeilingExact": 70568.64,
+    "dailyFloor": 68480,
+    "replaceRate": 0.6,
+    "minWageBase": 10700,
+    "source": "고용보험법 시행령 제68조(대통령령 제37052호, 2027.1.1 시행)"
   },
   "youthMonthlyRent": {
     "year": 2026,
@@ -443,6 +453,10 @@
     "calc-weekly-holiday-pay": [
       { "year": 2026, "effectiveFrom": "2026-01-01", "wage": "minimumWage" },
       { "year": 2027, "effectiveFrom": "2027-01-01", "wage": "minimumWage2027" }
+    ],
+    "calc-unemployment": [
+      { "year": 2026, "effectiveFrom": "2026-01-01", "limits": "unemployment" },
+      { "year": 2027, "effectiveFrom": "2027-01-01", "limits": "unemployment2027" }
     ]
   },
   "invariants": [
@@ -454,6 +468,8 @@
     { "key": "weeklyHolidayPay.includedHourly2026", "fromKey": "minimumWage.hourlyRate", "multiplier": 1.2 },
     { "key": "weeklyHolidayPay.includedHourly2027", "fromKey": "minimumWage2027.hourlyRate", "multiplier": 1.2 },
     { "key": "unemployment.dailyFloor", "fromKey": "unemployment.minWageBase", "multiplier": 6.4 },
+    { "key": "unemployment2027.dailyFloor", "fromKey": "unemployment2027.minWageBase", "multiplier": 6.4 },
+    { "key": "unemployment2027.dailyCeilingExact", "fromKey": "unemployment2027.minWageBase", "multiplier": 6.5952 },
     { "key": "youthFutureSavings.principalMax", "fromKey": "youthFutureSavings.monthlyMax", "multiplier": 36 },
     { "key": "youthFutureSavings.contribMonthlyMaxGeneral", "fromKey": "youthFutureSavings.monthlyMax", "multiplier": 0.06 },
     { "key": "youthFutureSavings.contribMonthlyMaxPreferred", "fromKey": "youthFutureSavings.monthlyMax", "multiplier": 0.12 },
