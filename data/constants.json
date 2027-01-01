@@ -336,6 +336,21 @@
     "callCenter": "1544-3388",
     "source": "보건복지부 보도자료(2025.11.27) 붙임1 2026년 노인 일자리 및 사회활동 지원사업 개요, 정책브리핑(2026.2.2). 모집 일정(recruitStart·recruitEnd)은 2027년 참여자 모집: 보건복지부 보도자료(2026.11.26), total2027은 보건복지부 보도자료(2026.12.3)"
   },
+  "seniorJobs2027": {
+    "year": 2027,
+    "total": 1300000,
+    "publicMonthly": 290000,
+    "publicHours": 30,
+    "publicMonths": 11,
+    "capacityMonthly": 770000,
+    "capacityHours": 60,
+    "capacityMonths": 10,
+    "communityAnnual": 2670000,
+    "internMonthlyFirst3": 400000,
+    "internMonthlyNext3": 500000,
+    "internSupportMax": 2700000,
+    "source": "보건복지부 2027년 노인일자리 참여자 모집 보도자료(2026.11.26) 붙임1 사업 개요(2027년 정부안 기준), 총 일자리 수는 보건복지부 보도자료(2026.12.3)"
+  },
   "childcare": {
     "year": 2026,
     "fee0": 584000,

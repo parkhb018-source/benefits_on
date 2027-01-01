@@ -319,7 +319,9 @@ function formatDeadline(deadline) {
   const { buildPeriod } = require('./fetch-conditions.js'); // 실행 가드 있음 — require 만으로는 API 호출·쓰기 없음
   const end = buildPeriod(deadline).end;
   const ended = !!end && end < todayKst();
-  return { ended, text: '신청기한 ' + deadline + (ended ? ' (마감) · 다음 일정은 공식 사이트에서 확인' : '') };
+  // 카드 문구에 이미 '접수 종료'·'발표 후 확인'이 있으면 뒤에 안내를 덧붙이지 않는다.
+  const noted = /접수 종료|발표 후 확인/.test(deadline);
+  return { ended, text: '신청기한 ' + deadline + (ended && !noted ? ' (마감) · 다음 일정은 공식 사이트에서 확인' : '') };
 }
 
 /* 카드 링크 2개: 주 링크(.pl-link)와 보조 링크(.pl-link-sub). 카드 전체를 링크로 만들지 않는다.

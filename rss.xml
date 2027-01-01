@@ -5,8 +5,57 @@
     <link>https://benefitson.org/</link>
     <description>나이, 소득, 가구 형태만 입력하면 받을 수 있는 정부지원금을 바로 알려드려요.</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 23 Dec 2026 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 09:00:00 +0900</lastBuildDate>
     <atom:link href="https://benefitson.org/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>에너지바우처 신청 방법 2026 — 대상·금액·사용처 총정리</title>
+      <link>https://benefitson.org/pages/article-energy-voucher</link>
+      <guid>https://benefitson.org/pages/article-energy-voucher</guid>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+      <description>2026년 에너지바우처 신청은 12월 31일에 마감됐어요. 받은 바우처는 2027년 5월 31일까지 쓸 수 있어요. 지원 대상, 가구원수별 금액(4인 이상 최대 701,300원), 사용 방법을 정리했어요.</description>
+    </item>
+    <item>
+      <title>노인일자리 2027 — 유형별 활동비와 신청 방법</title>
+      <link>https://benefitson.org/pages/article-senior-jobs</link>
+      <guid>https://benefitson.org/pages/article-senior-jobs</guid>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+      <description>2027년 노인일자리 130만 개, 공익활동 월 29만원·역량활용 월 77만원 등 유형별 활동비와 참여 대상, 신청 방법을 보건복지부 공식 자료 기준으로 정리했어요.</description>
+    </item>
+    <item>
+      <title>육아·교육 지원 정책 2026 — 출산·보육·육아휴직·학비 지원 모음</title>
+      <link>https://benefitson.org/pages/parenting-education</link>
+      <guid>https://benefitson.org/pages/parenting-education</guid>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+      <description>임신·출산, 보육료, 육아휴직, 학비·장학금처럼 아이를 키우고 배우는 데 필요한 정부 지원을 한곳에 모았어요.</description>
+    </item>
+    <item>
+      <title>일자리·소득 지원 정책 2026 — 실업급여·취업 지원·근로장려금 모음</title>
+      <link>https://benefitson.org/pages/jobs-income</link>
+      <guid>https://benefitson.org/pages/jobs-income</guid>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+      <description>실업급여, 취업 지원, 직업훈련, 근로장려금처럼 일과 소득에 관련된 정부 지원을 한곳에 모았어요.</description>
+    </item>
+    <item>
+      <title>생활·의료 지원 정책 2026 — 생계·의료비·에너지바우처 모음</title>
+      <link>https://benefitson.org/pages/living-medical</link>
+      <guid>https://benefitson.org/pages/living-medical</guid>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+      <description>생계 지원, 의료비 지원, 에너지바우처처럼 일상생활과 건강을 지키는 정부 지원을 한곳에 모았어요.</description>
+    </item>
+    <item>
+      <title>노후·연금 지원 정책 2026 — 기초연금·국민연금·노인일자리 모음</title>
+      <link>https://benefitson.org/pages/senior-pension</link>
+      <guid>https://benefitson.org/pages/senior-pension</guid>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+      <description>기초연금, 국민연금, 노인일자리, 어르신 돌봄처럼 노후 생활에 관련된 정부 지원을 한곳에 모았어요.</description>
+    </item>
+    <item>
+      <title>장애·보훈·다문화 지원 정책 2026 — 장애인·국가유공자·다문화가족 지원 모음</title>
+      <link>https://benefitson.org/pages/special-support</link>
+      <guid>https://benefitson.org/pages/special-support</guid>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+      <description>장애인, 국가유공자·보훈대상자, 다문화가족과 북한이탈주민을 위한 정부 지원을 한곳에 모았어요.</description>
+    </item>
     <item>
       <title>2027 농식품 바우처, 우리 집도 받을 수 있을까?</title>
       <link>https://benefitson.org/pages/article-food-voucher</link>
@@ -20,27 +69,6 @@
       <guid>https://benefitson.org/pages/article-first-pension</guid>
       <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
       <description>2027년에 18세가 되는 2009년생부터 국민연금 첫 달 보험료 4만 1천원을 나라가 대신 내줍니다. 2008년생이 받을 수 없는 이유, 추후납부와의 관계, 신청 기간과 부모 대리 신청 방법을 정리했어요.</description>
-    </item>
-    <item>
-      <title>생활·의료 지원 정책 2026 — 생계·의료비·에너지바우처 모음</title>
-      <link>https://benefitson.org/pages/living-medical</link>
-      <guid>https://benefitson.org/pages/living-medical</guid>
-      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
-      <description>생계 지원, 의료비 지원, 에너지바우처처럼 일상생활과 건강을 지키는 정부 지원을 한곳에 모았어요.</description>
-    </item>
-    <item>
-      <title>노후·연금 지원 정책 2026 — 기초연금·국민연금·노인일자리 모음</title>
-      <link>https://benefitson.org/pages/senior-pension</link>
-      <guid>https://benefitson.org/pages/senior-pension</guid>
-      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기초연금, 국민연금, 노인일자리, 어르신 돌봄처럼 노후 생활에 관련된 정부 지원을 한곳에 모았어요.</description>
-    </item>
-    <item>
-      <title>육아·교육 지원 정책 2026 — 출산·보육·육아휴직·학비 지원 모음</title>
-      <link>https://benefitson.org/pages/parenting-education</link>
-      <guid>https://benefitson.org/pages/parenting-education</guid>
-      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
-      <description>임신·출산, 보육료, 육아휴직, 학비·장학금처럼 아이를 키우고 배우는 데 필요한 정부 지원을 한곳에 모았어요.</description>
     </item>
     <item>
       <title>청년도약계좌 가입자, 청년미래적금으로 갈아탈까?</title>
@@ -125,13 +153,6 @@
       <guid>https://benefitson.org/pages/article-basic-pension</guid>
       <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
       <description>2026년 기초연금 신청 자격, 선정기준액(단독 247만원), 지급 금액(최대 349,700원), 신청 방법을 완벽하게 정리했어요. 소득 하위 70% 어르신 대상.</description>
-    </item>
-    <item>
-      <title>노인일자리 2026 — 유형별 활동비와 신청 방법</title>
-      <link>https://benefitson.org/pages/article-senior-jobs</link>
-      <guid>https://benefitson.org/pages/article-senior-jobs</guid>
-      <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
-      <description>2026년 노인일자리 115만 2천 개, 공익활동 월 29만원·역량활용 월 761,000원 등 유형별 활동비와 참여 대상, 신청 방법을 보건복지부 공식 자료 기준으로 정리했어요.</description>
     </item>
     <item>
       <title>육아휴직 급여 계산기 2026 — 개월별 지급액·6+6 부모육아휴직제</title>
@@ -230,13 +251,6 @@
       <guid>https://benefitson.org/pages/article-youth-rent</guid>
       <pubDate>Wed, 30 Sep 2026 09:00:00 +0900</pubDate>
       <description>2026년 청년월세 지원(월 최대 20만원, 최대 24개월) 자격, 소득·재산 기준, 신청 일정을 정리했어요. 2026년 신청은 5월 29일에 마감됐어요.</description>
-    </item>
-    <item>
-      <title>에너지바우처 신청 방법 2026 — 대상·금액·사용처 총정리</title>
-      <link>https://benefitson.org/pages/article-energy-voucher</link>
-      <guid>https://benefitson.org/pages/article-energy-voucher</guid>
-      <pubDate>Wed, 30 Sep 2026 09:00:00 +0900</pubDate>
-      <description>2026년 에너지바우처 지원 대상, 가구원수별 지원 금액(4인 이상 최대 701,300원), 신청 기간, 사용 방법을 공식 기준으로 정리했어요.</description>
     </item>
     <item>
       <title>2026 신혼부부 지원금 총정리 — 결혼세액공제부터 전세자금 대출까지</title>
