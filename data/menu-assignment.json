@@ -2051,6 +2051,41 @@
       "serviceField": "생활안정",
       "basis": "수동 지정",
       "addedAt": "2026-12-23"
+    },
+    {
+      "id": "MOHW00000001",
+      "menu": "생활·의료",
+      "serviceField": "생활안정",
+      "basis": "수동 지정",
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "MOEL00000001",
+      "menu": "일자리·소득",
+      "serviceField": "고용·창업",
+      "basis": "수동 지정",
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "MOFE00000001",
+      "menu": "주거·금융",
+      "serviceField": "주거·자립",
+      "basis": "수동 지정",
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "MOGF00000001",
+      "menu": "주거·금융",
+      "serviceField": "생활안정",
+      "basis": "수동 지정",
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "MOEL00000002",
+      "menu": "육아·교육",
+      "serviceField": "보육·교육",
+      "basis": "수동 지정",
+      "addedAt": "2027-01-01"
     }
   ],
   "articles": [

@@ -572,6 +572,26 @@
     "income": { "1": 1368021, "2": 2240323, "3": 2859046, "4": 3464943, "5": 4031510, "6": 4564601, "7": 5076333 },
     "source": "보건복지부 2027년 기준 중위소득의 50%"
   },
+  "marriageGrant2027": {
+    "year": 2027,
+    "perPerson": 500000,
+    "couple": 1000000,
+    "source": "재정경제부 「2027년부터 이렇게 달라집니다」 86쪽. 2027.1.1 이후 혼인신고, 나이·소득 제한 없음, 2027년 하반기 신청·지급 시작 예정"
+  },
+  "selfEmployedChildcareAllowance2027": {
+    "year": 2027,
+    "amount": 1500000,
+    "childMonths": 12,
+    "source": "재정경제부 「2027년부터 이렇게 달라집니다」 122쪽. 2027년 6월 시행 예정. 소득 기준 금액은 원문에 없음"
+  },
+  "youthJobLeap2027": {
+    "year": 2027,
+    "youthMetro": 4800000,
+    "youthNonMetroMin": 14400000,
+    "youthNonMetroMax": 18000000,
+    "shipbuildingConstructionExtra": 6000000,
+    "source": "재정경제부 「2027년부터 이렇게 달라집니다」 123쪽. 청년 몫 2년 합계, 대기업 취업 청년 제외"
+  },
   "calcYearTabs": {
     "note": "계산기 연도 탭. 각 계산기는 effectiveFrom이 오늘(한국 시간) 이하인 마지막 연도를 기본으로 고르고, 목록의 마지막 show개만 탭으로 보여 준다. 새 해 값이 확정되면 값 키를 추가하고 여기에 한 줄을 더한다(페이지 제목·본문 표의 연도 문구는 그때 함께 고친다).",
     "show": 2,
@@ -648,6 +668,7 @@
     { "key": "nearPoorMedical2027.income.7", "fromKey": "medianIncome2027.person7", "multiplier": 0.5 },
     { "key": "foodVoucher.annualTotal.1", "fromKey": "foodVoucher.byHousehold.1", "multiplier": 12 },
     { "key": "foodVoucher.annualTotal.4", "fromKey": "foodVoucher.byHousehold.4", "multiplier": 12 },
-    { "key": "foodVoucher.carryoverLimit2", "fromKey": "foodVoucher.byHousehold.2", "multiplier": 0.2 }
+    { "key": "foodVoucher.carryoverLimit2", "fromKey": "foodVoucher.byHousehold.2", "multiplier": 0.2 },
+    { "key": "marriageGrant2027.couple", "fromKey": "marriageGrant2027.perPerson", "multiplier": 2 }
   ]
 }

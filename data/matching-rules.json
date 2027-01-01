@@ -4009,6 +4009,11 @@
       "icon": "✨",
       "desc": "예비창업자를 대상으로 교육 및 멘토링, 사업화 등을 지원하는 사업",
       "url": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/142000000038"
+    },
+    "청년 첫취업지원제도": {
+      "icon": "💼",
+      "desc": "15~34세 미취업 청년 취업지원. 저소득 청년은 월 65만원씩 최대 6개월",
+      "url": "pages/article-youth-job-support"
     }
   }
 }
