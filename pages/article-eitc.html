@@ -93,7 +93,7 @@
   </script>
 </head>
 <body>
-<!-- policy-deps: constants:eitc.single.incomeLimit, constants:eitc.single.maxAmount, constants:eitc.singleEarner.incomeLimit, constants:eitc.singleEarner.maxAmount, constants:eitc.dualEarner.incomeLimit, constants:eitc.dualEarner.maxAmount, constants:eitc.dualEarner.prevIncomeLimit, constants:eitc.assetLimit, constants:eitc.assetReductionThreshold, constants:eitc.halfYearMinPayment -->
+<!-- policy-deps: constants:eitc.single.incomeLimit, constants:eitc.single.maxAmount, constants:eitc.singleEarner.incomeLimit, constants:eitc.singleEarner.maxAmount, constants:eitc.dualEarner.incomeLimit, constants:eitc.dualEarner.maxAmount, constants:eitc.assetLimit, constants:eitc.assetReductionThreshold, constants:eitc.halfYearMinPayment -->
 <ins class="kakao_ad_area" style="display:none;"
 data-ad-unit = "DAN-ntJWItYnhuyVV5W8"
 data-ad-width = "320"
@@ -174,10 +174,10 @@ data-ad-height = "100"></ins>
             <p>근로장려금(EITC, Earned Income Tax Credit)은 열심히 일은 하지만 소득이 적은 근로자, 사업자 가구를 지원하는 세금 환급형 제도입니다. 세금을 내지 않아도 받을 수 있으며, 국세청이 지급합니다.</p>
 
             <div class="highlight-box">
-              💡 <strong>2026년 근로장려금 지급 기준 (맞벌이 소득기준 확대)</strong><br>
+              💡 <strong>2026년에 번 소득에 적용되는 기준</strong><br>
               • 단독가구: 소득 2,200만원 미만 → 최대 165만원<br>
               • 홑벌이가구: 소득 3,200만원 미만 → 최대 285만원<br>
-              • 맞벌이가구: 소득 <strong><span data-policy="eitc.dualEarner.incomeLimit" data-policy-format="currency-man">4,400만원</span> 미만</strong> → 최대 <span data-policy="eitc.dualEarner.maxAmount" data-policy-format="currency-man">330만원</span> (2025년 3,800만원에서 상향)<br>
+              • 맞벌이가구: 소득 <strong><span data-policy="eitc.dualEarner.incomeLimit" data-policy-format="currency-man">4,400만원</span> 미만</strong> → 최대 <span data-policy="eitc.dualEarner.maxAmount" data-policy-format="currency-man">330만원</span><br>
               • 재산 요건: 가구원 재산 합계 2억 4,000만원 미만
             </div>
             <p>2027년에 번 소득부터 기준이 넓어집니다. 소득 기준은 단독 2,600만원, 홑벌이 3,700만원, 맞벌이 5,200만원 미만이고, 최대 금액은 180만·310만·360만원입니다. 올해 3월과 5월 신청은 2026년 소득을 보기 때문에 지금 기준이 적용되고, 새 기준은 9월 반기 신청부터입니다.</p>
@@ -197,11 +197,13 @@ data-ad-height = "100"></ins>
             <table>
               <thead><tr><th>가구 유형</th><th>정의</th></tr></thead>
               <tbody>
-                <tr><td>단독가구</td><td>배우자, 부양자녀, 70세 이상 직계존속이 없는 가구</td></tr>
-                <tr><td>홑벌이가구</td><td>배우자(연소득 300만원 미만) 또는 부양자녀가 있는 가구</td></tr>
-                <tr><td>맞벌이가구</td><td>신청자와 배우자 모두 근로·사업·종교인 소득이 있는 가구</td></tr>
+                <tr><td>단독가구</td><td>배우자, 부양자녀, 함께 사는 70세 이상 부모·조부모가 모두 없는 가구</td></tr>
+                <tr><td>홑벌이가구</td><td>다음 중 하나에 해당하는 가구<br>• 배우자가 있고, 배우자의 소득이 300만원 미만<br>• 배우자 없이 부양자녀가 있음<br>• 배우자 없이 70세 이상 부모·조부모를 모시고 삶</td></tr>
+                <tr><td>맞벌이가구</td><td>신청자와 배우자의 소득이 각각 300만원 이상인 가구</td></tr>
               </tbody>
             </table>
+
+            <p>부모님을 모셔서 홑벌이가구가 되려면 부모님 한 분 한 분의 연간 소득금액이 100만원 이하이고, 주민등록상 같이 살며 생계를 함께해야 합니다. 부모님이 중증장애인이면 70세가 안 돼도 됩니다. 여기서 소득은 근로·사업·종교인 소득을 말합니다.</p>
 
             <h3>② 소득 기준</h3>
             <table>
@@ -209,7 +211,7 @@ data-ad-height = "100"></ins>
               <tbody>
                 <tr><td>단독가구</td><td>2,200만원</td><td>165만원</td></tr>
                 <tr><td>홑벌이가구</td><td>3,200만원</td><td>285만원</td></tr>
-                <tr><td>맞벌이가구</td><td><strong><span data-policy="eitc.dualEarner.incomeLimit" data-policy-format="currency-man">4,400만원</span></strong> ↑ (2025년 3,800만원에서 상향)</td><td><span data-policy="eitc.dualEarner.maxAmount" data-policy-format="currency-man">330만원</span></td></tr>
+                <tr><td>맞벌이가구</td><td><strong><span data-policy="eitc.dualEarner.incomeLimit" data-policy-format="currency-man">4,400만원</span></strong></td><td><span data-policy="eitc.dualEarner.maxAmount" data-policy-format="currency-man">330만원</span></td></tr>
               </tbody>
             </table>
 
@@ -218,9 +220,10 @@ data-ad-height = "100"></ins>
 
             <div class="warn-box">
               ⚠️ <strong>받을 수 없는 경우:</strong><br>
-              • 2025년 중 다른 거주자의 부양자녀인 자<br>
-              • 전문직 사업자 (변호사, 의사, 약사 등)<br>
-              • 국내에 체류하는 외국인 (단, 내국인과 혼인한 경우 제외)
+              • 소득이 있던 해에 다른 사람의 부양자녀였던 경우<br>
+              • 본인이나 배우자가 전문직 사업자인 경우 (변호사, 의사, 약사 등)<br>
+              • 연말에 계속 일하고 있는 상용근로자로 월평균 급여가 500만원 이상인 경우<br>
+              • 대한민국 국적이 없는 경우 (한국인과 결혼했거나 한국 국적의 부양자녀가 있으면 신청 가능)
             </div>
 
             <h2>신청 기간과 지급 일정</h2>
@@ -259,7 +262,8 @@ data-ad-height = "100"></ins>
             <p>네, 사업소득(프리랜서 포함)이 있는 경우에도 신청 가능합니다. 단, 전문직 사업자는 제외됩니다.</p>
 
             <h3>Q. 사업이 적자면 어떻게 되나요?</h3>
-            <p>사업 수입금액 기준으로 판단하므로, 지출이 많아 순손실이 발생해도 수입금액이 기준 이내이면 신청 가능합니다.</p>
+            <p>적자인지 흑자인지는 보지 않습니다. 매출(수입금액)에 업종별 조정률을 곱한 금액을 소득으로 봅니다. 조정률은 도매업 20%, 소매업 25%, 음식점업 40%, 운수업·숙박업 55%, 프리랜서 같은 인적용역 90%입니다.</p>
+            <p>예를 들어 음식점 매출이 5,000만원이면 소득은 2,000만원으로 계산합니다. 같은 매출이라도 프리랜서라면 4,500만원입니다.</p>
 
             <h3>Q. 장려금을 받으면 다른 복지 혜택에 영향이 있나요?</h3>
             <p>근로장려금은 기초생활급여 산정 시 소득으로 반영되지 않습니다. 다른 복지 혜택 수급에 영향을 주지 않아요.</p>
@@ -321,6 +325,6 @@ data-ad-height = "100"></ins>
     </div>
   </footer>
   <script src="../data/policy-loader.js?v=20270101"></script>
-  <script src="../main.js?v=20270101"></script>
+  <script src="../main.js?v=20270101a"></script>
 </body>
 </html>

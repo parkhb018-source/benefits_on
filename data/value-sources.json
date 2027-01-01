@@ -95,12 +95,26 @@
       "baseYear": 2026,
       "verifiedAt": null
     },
+    "constants.youthFutureSavings2027": {
+      "label": "청년미래적금 납입 한도·정부기여금 (2027년)",
+      "sourceName": "금융위원회 보도자료(2026.12.3) 「2027회계연도 금융위원회 소관 예산 확정」",
+      "sourceUrl": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792200",
+      "baseYear": 2027,
+      "verifiedAt": "2027-01-01"
+    },
     "constants.youthLeapAccount": {
       "label": "청년도약계좌 납입 한도·정부기여금",
       "sourceName": "금융위원회 「'25년 1월부터 청년도약계좌 기여금이 확대됩니다」",
       "sourceUrl": null,
       "baseYear": null,
       "verifiedAt": null
+    },
+    "constants.firstHomeTaxCut2027": {
+      "label": "생애최초 주택 취득세 감면 (2027년)",
+      "sourceName": "국가법령정보센터 - 지방세특례제한법 제36조의3(법률 제22178호)",
+      "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=294285&efYd=20270101",
+      "baseYear": 2027,
+      "verifiedAt": "2027-01-01"
     },
     "constants.youthTomorrowSavings": {
       "label": "청년내일저축계좌 적립 금액",

@@ -295,7 +295,6 @@
       ],
       "articles": [
         "article-youth-rent",
-        "article-youth-account",
         "article-youth-dream-account",
         "article-youth-savings",
         "article-youth-tomorrow-savings",
@@ -2091,11 +2090,6 @@
   "articles": [
     {
       "slug": "article-youth-rent",
-      "menu": "주거·금융",
-      "addedAt": null
-    },
-    {
-      "slug": "article-youth-account",
       "menu": "주거·금융",
       "addedAt": null
     },

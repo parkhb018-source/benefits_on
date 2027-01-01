@@ -141,7 +141,7 @@ data-ad-height = "100"></ins>
             <option value="4">4명</option>
             <option value="5">5명 이상</option>
           </select>
-          <p class="field-hint">부양가족 수에 따라 소득세 간이세액이 달라집니다.</p>
+          <p class="field-hint">부양가족 수에 따라 소득세 간이세액이 달라집니다. 소득이 있는 가족은 2027년에 번 소득부터 연간 소득금액 300만원(근로소득만 있으면 총급여 750만원) 이하이면 넣을 수 있습니다. 2026년까지는 100만원(총급여 500만원)이었습니다.</p>
         </div>
         <button class="calc-btn" id="calcBtn">실수령액 계산하기</button>
         <button class="calc-btn-reset" id="resetBtn">초기화</button>
@@ -266,7 +266,7 @@ data-ad-height = "100"></ins>
     </div>
   </footer>
 
-  <script src="../main.js?v=20270101"></script>
+  <script src="../main.js?v=20270101a"></script>
   <script type="module">
     import { calcNetSalary } from '../engine/income-tax-calculator.js';
 
