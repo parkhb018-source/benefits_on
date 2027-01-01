@@ -54,7 +54,7 @@
       <link>https://benefitson.org/pages/article-unemployment-guide</link>
       <guid>https://benefitson.org/pages/article-unemployment-guide</guid>
       <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
-      <description>2027년에 퇴사하면 실업급여는 하루 68,480원~70,568원입니다. 월급 200만원과 350만원의 하루 금액이 같은 이유, 퇴사 후 신청 순서, 받을 수 있는 조건을 정리했습니다.</description>
+      <description>2027년에 퇴사하면 실업급여는 하루 68,480원~70,568원입니다. 월급이 달라도 하루 금액이 비슷한 이유와 퇴사 후 신청 순서, 받을 수 있는 조건을 정리했습니다.</description>
     </item>
     <item>
       <title>국민취업지원제도 2027 — 월 65만원 받는 Ⅰ유형, Ⅱ유형과 무엇이 다를까</title>
@@ -71,11 +71,11 @@
       <description>국민내일배움카드는 5년 동안 훈련비 300만원을 지원하고, 추가 지원 대상이면 500만원까지 받습니다. 직장인·자영업자가 신청할 수 있는 조건과 자부담 비율을 정리했습니다.</description>
     </item>
     <item>
-      <title>퇴직금 계산 방법 — 월급 300만원으로 3년 일하면 약 890만원</title>
+      <title>퇴직금 계산 방법 — 평균임금과 통상임금 중 큰 쪽으로</title>
       <link>https://benefitson.org/pages/article-severance</link>
       <guid>https://benefitson.org/pages/article-severance</guid>
       <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
-      <description>퇴직금은 하루 평균임금 30일분에 일한 햇수를 곱합니다. 월급 300만원으로 3년 일하면 약 890만원입니다. 받을 수 있는 조건과 IRP로 받는 규칙, 중간정산 사유를 정리했습니다.</description>
+      <description>퇴직금은 하루치 임금 30일분에 일한 햇수를 곱합니다. 하루치는 평균임금과 통상임금 중 큰 쪽입니다. 월급 300만원 예시와 받을 수 있는 조건, IRP로 받는 규칙, 중간정산 사유를 정리했습니다.</description>
     </item>
     <item>
       <title>근로장려금 2027년 3월·5월 신청 — 소득별로 얼마나 받을까</title>
@@ -183,6 +183,13 @@
       <description>2027년 1학기 국가장학금 2차 신청은 2월 2일부터 3월 16일까지입니다. 재학생이 2차에 신청하면 쓰게 되는 구제 기회 2회와 바뀐 지원구간, 성적 기준을 확인하세요.</description>
     </item>
     <item>
+      <title>조기재취업수당 신청 자격·지원금액·신청방법</title>
+      <link>https://benefitson.org/pages/policy-149200000063</link>
+      <guid>https://benefitson.org/pages/policy-149200000063</guid>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+      <description>소정급여일수를 1/2 이상 남기고 조기에 재취업한 경우로서 12개월 이상 계속하여 고용되거나 사업을 영위한 경우 남아 있는 소정급여의 절반을 인센티브를 지급하여</description>
+    </item>
+    <item>
       <title>권리금 보호 자가진단 — 1분 만에 확인하기</title>
       <link>https://benefitson.org/pages/tools/goodwill-protection-check/</link>
       <guid>https://benefitson.org/pages/tools/goodwill-protection-check/</guid>
@@ -225,7 +232,7 @@
       <description>사회보험료(고용보험·국민연금)의 일부를 국가에서 지원함으로써 사회보험 사각지대를 해소</description>
     </item>
     <item>
-      <title>연말정산 환급 계산기 2026 — 예상 환급액 미리 확인</title>
+      <title>연말정산 환급 계산기 — 2026년 소득, 2027년 초 정산분</title>
       <link>https://benefitson.org/pages/calc-tax-refund</link>
       <guid>https://benefitson.org/pages/calc-tax-refund</guid>
       <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
@@ -246,7 +253,7 @@
       <description>2027년 퇴사자 기준까지 반영했어요. 월급과 하루 근무시간, 고용보험 가입기간을 입력하면 실업급여 하루 금액과 받는 기간을 바로 계산해드려요.</description>
     </item>
     <item>
-      <title>퇴직금 실수령액 계산기 2026 — 퇴직소득세·지방소득세 자동계산</title>
+      <title>퇴직금 실수령액 계산기 2027 — 퇴직소득세·지방소득세 자동계산</title>
       <link>https://benefitson.org/pages/calc-retirement-pay</link>
       <guid>https://benefitson.org/pages/calc-retirement-pay</guid>
       <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
@@ -260,18 +267,18 @@
       <description>2027년 최저시급 10,700원(1월 1일부터)과 2026년 10,320원 기준으로 주휴수당 포함 월급과 209시간 환산액을 바로 계산하세요.</description>
     </item>
     <item>
-      <title>육아휴직 급여 계산기 2026 — 개월별 지급액·6+6 부모육아휴직제</title>
+      <title>육아휴직 급여 계산기 2027 — 개월별 지급액·6+6 부모육아휴직제</title>
       <link>https://benefitson.org/pages/calc-parental-leave</link>
       <guid>https://benefitson.org/pages/calc-parental-leave</guid>
       <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
       <description>월 통상임금과 사용 개월 수를 입력하면 2027년 기준 육아휴직 급여를 개월별로 계산해드려요. 일반·6+6 부모육아휴직제·한부모 모두 지원해요.</description>
     </item>
     <item>
-      <title>근로장려금 계산기 2026 — 지급액 자동 계산</title>
+      <title>근로장려금 계산기 — 2026년 소득, 2027년 신청분 계산</title>
       <link>https://benefitson.org/pages/calc-eitc</link>
       <guid>https://benefitson.org/pages/calc-eitc</guid>
       <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
-      <description>2026년 가구유형과 총소득을 입력하면 근로장려금 예상 지급액을 바로 계산해드려요. 맞벌이 최대 330만원.</description>
+      <description>가구유형과 2026년 총소득을 입력하면 2027년에 신청할 근로장려금을 계산해드려요. 맞벌이 최대 330만원.</description>
     </item>
     <item>
       <title>사장님 부가세 계산기 — 예상 납부액·놓친 공제·매달 모을 돈</title>
